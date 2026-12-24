@@ -1,0 +1,78 @@
+/* A quiet navigation bar and a single reading column for the findings stream. */
+html.folio .ux-switch {max-width:none;gap:1.25rem;padding:.45rem max(1rem,calc((100% - 1120px)/2));background:var(--ui-bg);min-height:44px;box-shadow:none;position:relative;z-index:5}
+html.folio .ux-switch .ux-pages {gap:1rem}
+html.folio .ux-switch a[aria-current] {text-decoration:none;color:var(--ui-text);border-bottom:2px solid var(--ui-accent)}
+html.folio .ux-switch .ux-more,html.folio .stream-views {position:relative;background:none;padding:0;border:0}
+html.folio .ux-more>summary,html.folio .stream-views>summary {cursor:pointer;font:inherit;font-weight:500}
+html.folio .ux-switch .jump-trigger {display:inline-flex;align-items:center;gap:.45rem;margin-left:auto;background:none;color:var(--ui-secondary);border:0;box-shadow:none;font:inherit}
+.jump-trigger kbd {font:500 .72rem ui-monospace,monospace;padding:.06rem .26rem;border:1px solid var(--ui-border);border-radius:3px}
+html.folio .visibility-controls .ux-editions {display:flex;margin:0;border-top:1px solid var(--ui-border);padding-top:.4rem}
+html.folio .ux-more .snapshot-summary {max-width:16rem;white-space:normal;font-size:.75rem}
+html.folio .folio-panel {width:min(540px,92vw);max-height:82dvh;overflow:auto;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);color:var(--ui-text);padding:1.15rem;box-shadow:0 20px 80px #0004}
+html.folio .folio-panel::backdrop {background:#14151766}
+html.folio .folio-panel>header {display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:0 0 1rem;padding:0;background:transparent;border:0;position:static}
+html.folio .folio-panel>header h2 {margin:0;font:500 1.45rem var(--folio-serif)}
+html.folio .jump-panel input {width:100%;padding:.65rem}
+.jump-results {margin-top:.5rem;display:grid}
+.jump-results a {display:flex;justify-content:space-between;padding:.5rem;text-decoration:none;color:var(--ui-text);border-bottom:1px solid var(--ui-border)}
+.jump-results small {color:var(--ui-secondary)}
+html.folio .progress-editor {padding:.4rem 0;background:none;border:0}
+html.folio .progress-editor>summary {font-size:.88rem;color:var(--ui-link,var(--ui-accent));width:max-content;cursor:pointer}
+html.folio .folio-stream>main,html.folio .folio-stream>.network-header {width:min(100%,1120px);box-sizing:border-box;margin:auto;padding:0 clamp(1rem,3vw,2rem)}
+html.folio .folio-stream>.network-header {padding-top:clamp(.9rem,2vw,1.65rem);padding-bottom:.5rem;border:0}
+html.folio .folio-stream .network-title {display:flex;align-items:baseline;gap:.8rem}
+html.folio .folio-stream .network-title h1 {font:500 clamp(1.7rem,3vw,2.7rem)/1.1 var(--folio-serif);letter-spacing:-.035em;margin:0}
+html.folio .stream-profile {font-size:.82rem;color:var(--ui-secondary)}
+html.folio .stream-views {margin-left:auto;font-size:.87rem}
+.stream-view-menu {position:absolute;right:0;top:100%;width:max-content;max-width:85vw;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:6px;padding:.65rem .85rem;z-index:4;box-shadow:0 8px 26px #0002}
+.stream-view-menu .ux-tasks,.stream-view-menu nav[aria-label="Review views"] {display:grid;justify-items:start;margin:.25rem 0;gap:.35rem}
+html.folio .folio-stream #findings-view .toolbar {position:static;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+html.folio .folio-stream #findings-view .primary-filters {display:flex;align-items:center;gap:.6rem;margin:0;padding:0}
+html.folio .folio-stream .primary-filters .search-field {flex:1;min-width:0}
+html.folio .folio-stream .search-field .label-line {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+html.folio .folio-stream #findings-view .primary-filters :is(input,button) {height:2.35rem;min-height:2.35rem;box-sizing:border-box;font:inherit;font-size:.9rem;margin:0}
+html.folio .folio-stream #findings-view #search {width:100%;padding:0 .7rem;background:var(--ui-surface);border:1px solid var(--ui-border)}
+html.folio .folio-stream #findings-view>.tabs {display:flex;gap:.95rem;align-items:baseline;border-bottom:1px solid var(--ui-border);margin:.6rem 0 0;overflow:auto;scrollbar-width:thin}
+html.folio .folio-stream #findings-view>.tabs button {flex:none;min-height:32px;padding:.3rem 0;background:transparent;color:var(--ui-secondary);border:0;border-radius:0;box-shadow:none;font-size:0}
+html.folio .folio-stream #findings-view>.tabs button::after {content:attr(data-short);font:500 .84rem var(--folio-sans)}
+html.folio .folio-stream #findings-view>.tabs button[aria-pressed=true] {color:var(--ui-text);border-bottom:2px solid var(--ui-accent)}
+html.folio .folio-stream [hidden] {display:none!important}
+html.folio .folio-stream #active-filters:empty,html.folio .folio-stream #pagination-top>* {display:none}
+html.folio .folio-stream #pagination-top {margin:0;height:0;min-height:0}
+html.folio .folio-stream #count {margin:.55rem 0;color:var(--ui-secondary);font-size:.79rem}
+html.folio .folio-stream .stream-list {display:block}
+html.folio .folio-stream #results {display:block}
+html.folio .folio-stream #results article.card {margin:0;padding:.9rem .15rem;border:0;border-bottom:1px solid var(--ui-border);border-radius:0;box-shadow:none;background:none}
+html.folio .folio-stream #results article.card:focus {outline:2px solid var(--ui-accent);outline-offset:2px}
+html.folio .folio-stream #results article.card>h2 {font:500 clamp(1.05rem,1.8vw,1.35rem)/1.3 var(--folio-serif);max-width:84ch;margin:0 0 .3rem}
+html.folio .folio-stream .filter-panel .person-filter,html.folio .filter-panel .review-view-controls {margin:.55rem 0}
+html.folio .filter-panel .person-popup {position:static;width:auto}
+html.folio .filter-panel #finding-filters>div {margin:.6rem 0}
+html.folio .filter-panel .search-tip {position:static;margin:.5rem 0 0}
+html.folio .filter-panel .search-tip summary::after {content:' Search help'}
+html.folio .filter-panel .search-tip p {position:static;max-width:none}
+@media(max-width:650px){
+ html.folio .ux-switch {gap:.4rem .7rem;align-items:center}
+ html.folio .ux-switch .ux-pages {order:1;flex-basis:100%;gap:1.1rem}
+ html.folio .folio-stream .network-title {gap:.5rem}
+ html.folio .folio-stream .stream-profile {font-size:.75rem}
+ html.folio .filter-panel {box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;border-radius:14px 14px 0 0}
+}
+html.folio .folio-stream #results .ledger-row:not(.row-expanded)>.card-header {display:none}
+html.folio .folio-stream #results .ledger-line {display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;color:var(--ui-secondary);font:400 .77rem/1.4 var(--folio-sans);margin-bottom:.18rem}
+html.folio .folio-stream #results .ledger-kind {font-weight:650;color:var(--ui-text);text-transform:capitalize}
+html.folio .folio-stream #results .ledger-status {color:var(--ui-accent)}
+html.folio .folio-stream #results .ledger-line button {margin:0;padding:.1rem .2rem;min-height:24px;background:transparent;border:0;box-shadow:none;font:inherit;color:var(--ui-link,var(--ui-accent));cursor:pointer}
+html.folio .folio-stream #results .ledger-line [data-source-ref] {margin-left:auto}
+html.folio .folio-stream #results .ledger-line .ledger-actions {font-weight:700;letter-spacing:.1em;color:var(--ui-secondary)}
+html.folio .folio-stream #results .ledger-line .ledger-actions:only-of-type {margin-left:auto}
+html.folio .folio-stream #results article.ledger-row {padding:.72rem 0 .82rem}
+html.folio .folio-stream #results .ledger-row>h2 {margin:0}
+@media(pointer:coarse){html.folio .folio-stream #results .ledger-line button{min-height:32px;min-width:36px}}
+html.folio .folio-stream #results details.untitled-group {background:none;box-shadow:none;border:0;border-bottom:1px solid var(--ui-border);border-radius:0;padding:.65rem 0}
+html.folio .folio-stream #results .untitled-group>summary {font:500 .88rem var(--folio-sans);cursor:pointer;color:var(--ui-secondary)}
+.untitled-group>summary small {font-weight:400;margin-left:.7rem}
+html.folio .folio-stream #results .linked-resource:not(.row-expanded)>.resource-links {display:none}
+html.folio .folio-stream #results .ledger-row>h2 a {color:var(--ui-text);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--ui-border);text-underline-offset:.18em}
+
+html.folio .jump-keys {font-size:.78rem;color:var(--ui-secondary);margin:.65rem 0 0}

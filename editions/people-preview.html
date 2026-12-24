@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;; script-src &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People — Asks &amp; residual knowledge (concept preview, local prototype)</title>
+<style>
+  /* Tokens from the production People (FriendCRM v2) UI */
+  :root {
+    --bg: #f7f7f9; --surface: #fff; --surface-2: #f2f2f5; --hover: #f5f5f8; --selected: #eef0fd;
+    --border: #e4e4ea; --border-strong: #d3d3dc;
+    --text: #18181d; --text-2: #4b4d57; --text-3: #80828e;
+    --accent: #5b5bd6; --accent-hover: #4a4ac4; --accent-soft: #eef0fd;
+    --red: #d1453b; --red-soft: #fdeeed; --amber: #b7791f; --amber-soft: #fdf5e6; --green: #2f855a; --green-soft: #e9f6ef;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --radius: 8px; --shadow-pop: 0 8px 28px -8px rgba(20,20,40,.18), 0 1px 3px rgba(20,20,40,.08);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px; }
+  .muted { color: var(--text-3); } .sm { font-size: 12.5px; }
+
+  .appbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .appbar-inner { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .brand-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; flex-wrap: wrap; }
+  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .brand { font-weight: 600; font-size: 15px; }
+  .badge { font-size: 11.5px; color: var(--text-3); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; background: var(--surface); white-space: nowrap; }
+  .badge.proto { color: var(--amber); border-color: var(--amber); background: var(--amber-soft); font-weight: 600; }
+  .sources { margin-left: auto; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sources b { color: var(--text-2); font-weight: 500; }
+
+  .screen-title { display: flex; align-items: baseline; gap: 12px; }
+  .screen-title h2 { font-size: 20px; font-weight: 600; letter-spacing: -.2px; }
+  .screen-title .meta { color: var(--text-3); font-size: 13px; }
+  .screen-sub { color: var(--text-2); margin: 4px 0 18px; max-width: 760px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .card.list { padding: 2px 0; }
+  .section-label { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .6px; margin: 22px 0 8px; display: flex; gap: 8px; align-items: baseline; }
+  .section-label .n { color: var(--text-2); }
+  .empty { padding: 14px 16px; color: var(--text-3); font-size: 13px; }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 6px; }
+  .search { flex: 1 1 260px; min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 7px 12px; }
+  .search:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
+  .filter:hover { background: var(--hover); }
+  .filter.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .filter span { color: var(--text-3); margin-left: 4px; }
+  .filter.on span { color: var(--accent); }
+
+  .row { display: flex; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--border); align-items: flex-start; }
+  .row:first-child { border-top: none; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-who { font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row-text { color: var(--text); margin-top: 1px; overflow-wrap: anywhere; }
+  .row-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-3); margin-top: 3px; align-items: center; }
+  .kind { font-size: 11.5px; font-weight: 600; border-radius: 4px; padding: 1px 6px; flex-shrink: 0; }
+  .k-ask { background: var(--accent-soft); color: var(--accent); }
+  .k-knowledge { background: var(--green-soft); color: var(--green); }
+
+  .link-btn { background: none; border: none; padding: 0; color: var(--accent); cursor: pointer; font-weight: 500; text-align: left; }
+  .link-btn:hover { color: var(--accent-hover); text-decoration: underline; }
+  .row-btn { display: block; width: 100%; background: none; border: none; text-align: left; padding: 0; cursor: pointer; }
+  .row.clickable:hover { background: var(--hover); }
+
+  .group-head { display: flex; align-items: baseline; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius) var(--radius) 0 0; }
+  .result-group { margin-bottom: 14px; }
+
+  .scrim { position: fixed; inset: 0; background: rgba(20,20,40,.32); z-index: 40; border: none; padding: 0; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 460px; max-width: 100vw; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-pop); z-index: 41; overflow-y: auto; padding: 0 20px 40px; }
+  .drawer-head { position: sticky; top: 0; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 16px 0 10px; border-bottom: 1px solid var(--border); z-index: 1; }
+  .drawer-head h3 { font-size: 17px; font-weight: 600; letter-spacing: -.2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .close-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; color: var(--text-2); line-height: 1; flex-shrink: 0; }
+  .close-btn:hover { background: var(--hover); }
+  .drawer .section-label { margin: 18px 0 6px; }
+  @media (max-width: 600px) {
+    .wrap, .appbar-inner { padding-left: 14px; padding-right: 14px; }
+    .drawer { width: 100vw; border-left: none; }
+    .sources { margin-left: 0; width: 100%; }
+  }
+
+  .flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0% { background: var(--selected); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .flash { animation: none; background: var(--selected); } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+  .footnote { margin-top: 26px; font-size: 12px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<header class="appbar"><div class="appbar-inner">
+  <div class="brand-row">
+    <div class="logo" aria-hidden="true">P</div>
+    <div class="brand">People</div>
+    <span class="badge proto">Local prototype</span>
+
+    <div class="sources"><b id="src-counts">No data</b> · <a href="People-integration.html">Integration plan</a></div>
+  </div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<div id="overlay"></div>
+
+<script id="sample" type="application/json">__PAYLOAD__</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- data: read the embedded payload exactly once ---------- */
+  function str(v) { return typeof v === 'string' ? v : ''; }
+  function normItem(it) {
+    if (!it || typeof it !== 'object') return null;
+    var id = str(it.id), title = str(it.title);
+    var kind = (it.kind === 'ask' || it.kind === 'knowledge') ? it.kind : null;
+    if (!id || !title || !kind) return null;
+    var direction = (it.direction === 'incoming' || it.direction === 'outgoing') ? it.direction : 'incoming';
+    return { id: id, title: title, kind: kind, direction: direction, date: str(it.date), url: str(it.url), routine:it.routine===true, through:it.through, decision:it.decision, status:it.status };
+  }
+  function normPerson(p) {
+    if (!p || typeof p !== 'object') return null;
+    var id = str(p.id), name = str(p.name);
+    if (!id || !name) return null;
+    var items = Array.isArray(p.items) ? p.items.map(normItem).filter(Boolean) : [];
+    return { id: id, name: name, items: items };
+  }
+
+  var people = [];
+  try {
+    var raw = JSON.parse(document.getElementById('sample').textContent);
+    if (Array.isArray(raw)) people = raw.map(normPerson).filter(Boolean);
+  } catch (e) { people = []; }
+
+  const directory=people;
+  let allPairs=[];
+  var state={query:'',filter:'all',drawer:null,lastFocus:null,history:false};
+  function selectVisible(){
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    let edits={};
+    try{edits=JSON.parse(localStorage.getItem('my-network-ask-edits-v1:You'))||{};}catch{}
+    people=directory.map(p=>({...p,items:p.items.filter(it=>{
+      if(state.history||it.kind!=='ask')return true;
+      const e=edits[it.decision]||{}, through=e.expiry==='none'?null:e.expiry==='date'?e.date:it.through;
+      return !(through&&through<today) && (!it.routine||(e.status||it.status)==='open');
+    })}));
+    allPairs=people.flatMap(p=>p.items.map(it=>({p,it})));
+  }
+
+  /* ---------- small helpers ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fmtDate(s) {
+    if (!s) return '';
+    var d = new Date(s.length===10 ? s+'T12:00:00' : s);
+    if (isNaN(d.getTime())) return s;
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function dateVal(s) { var d = new Date(s.length===10 ? s+'T12:00:00' : s); return isNaN(d.getTime()) ? 0 : d.getTime(); }
+  // Same-origin relative links only: refuse any scheme, protocol-relative, or UNC-style target.
+  function safeUrl(u) {
+    if (!u) return null;
+    if (/^[a-zA-Z][a-zA-Z0-9+.\-]*:/.test(u) || u.slice(0, 2) === '//' || u.charAt(0) === '\\') return null;
+    return u;
+  }
+  function kindBadge(it) {
+    return el('span', 'kind ' + (it.kind === 'ask' ? 'k-ask' : 'k-knowledge'),
+      it.kind === 'ask' ? 'Ask' : 'Knowledge');
+  }
+  function askDirLabel(it) {
+    if (it.kind !== 'ask') return null;
+    return it.direction === 'incoming' ? 'Their ask' : 'Request to them';
+  }
+  function counts(p) {
+    var c = { asksIn: 0, asksOut: 0, know: 0 };
+    p.items.forEach(function (it) {
+      if (it.kind === 'knowledge') c.know++;
+      else if (it.direction === 'incoming') c.asksIn++;
+      else c.asksOut++;
+    });
+    return c;
+  }
+  function plur(n, s) { return n + ' ' + s + (n === 1 ? '' : 's'); }
+
+  /* ---------- search / filter ---------- */
+  function queryMatches(pair, q) {
+    return pair.it.title.toLowerCase().indexOf(q) !== -1 ||
+           pair.p.name.toLowerCase().indexOf(q) !== -1;
+  }
+  function kindOk(it) {
+    if (state.filter === 'asks') return it.kind === 'ask';
+    if (state.filter === 'knowledge') return it.kind === 'knowledge';
+    return true;
+  }
+
+  /* ---------- main view ---------- */
+  var app = document.getElementById('app');
+
+  function render() {
+    selectVisible();
+    app.textContent = '';
+    document.getElementById('src-counts').textContent = people.length
+      ? people.length.toLocaleString('en-US') + ' people · ' + allPairs.length.toLocaleString('en-US') + ' items'
+      : 'No data';
+
+    if (!people.length) {
+      var box = el('div', 'card');
+      box.append(el('div', 'empty',
+        'No ordinary contacts are available in this preview.'));
+      app.append(headerBlock());
+      app.append(box);
+
+      return;
+    }
+
+    app.append(headerBlock());
+
+    var q = state.query.trim().toLowerCase();
+    var matched = q ? allPairs.filter(function (pr) { return queryMatches(pr, q); }) : allPairs;
+
+    // toolbar
+    var toolbar = el('div', 'toolbar');
+    var input = el('input', 'search');
+    input.id = 'search';
+    input.type = 'search';
+    input.placeholder = 'Search asks and knowledge…  ( / )';
+    input.setAttribute('aria-label', 'Search asks and knowledge by text or person name');
+    input.autocomplete = 'off';
+    input.value = state.query;
+    input.addEventListener('input', function () { state.query = input.value; render(); keepFocus(input); });
+    toolbar.append(input);
+
+    var nAsk = 0, nKnow = 0;
+    matched.forEach(function (pr) { if (pr.it.kind === 'ask') nAsk++; else nKnow++; });
+    var filters = el('div', 'filters');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', 'Filter results by type');
+    [['all', 'All', matched.length], ['asks', 'Asks', nAsk], ['knowledge', 'Knowledge', nKnow]].forEach(function (f) {
+      var b = el('button', 'filter' + (state.filter === f[0] ? ' on' : ''), f[1] + ' ');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.filter === f[0] ? 'true' : 'false');
+      b.append(el('span', null, String(f[2])));
+      b.addEventListener('click', function () { state.filter = f[0]; render(); });
+      filters.append(b);
+    });
+    var historyToggle=el('button','filter',state.history?'Hide coordination and past dates':'Include coordination and past dates');
+    historyToggle.type='button';historyToggle.setAttribute('aria-pressed',String(state.history));
+    historyToggle.addEventListener('click',()=>{state.history=!state.history;render();});
+    toolbar.append(filters,historyToggle);
+    app.append(toolbar);
+
+    var visible = matched.filter(function (pr) { return kindOk(pr.it); });
+
+    var status = el('p', 'screen-sub');
+    status.setAttribute('role', 'status');
+    status.textContent = q
+      ? (visible.length+' '+(visible.length===1?'match':'matches')) + ' for \u201C' + state.query.trim() + '\u201D across asks and knowledge.'
+      : 'Find a request, a shared resource or something you learned in conversation.';
+    app.append(status);
+
+    if (q || state.filter !== 'all') renderResults(visible);
+    else renderBrowse(visible);
+
+
+  }
+
+  function headerBlock() {
+    var frag = document.createDocumentFragment();
+    var t = el('div', 'screen-title');
+    t.append(el('h2', null, 'Asks & knowledge'));
+    frag.append(t);
+    return frag;
+  }
+
+
+  /* ---------- browse (no query): people with counts + recent samples ---------- */
+  function renderBrowse(visiblePairs) {
+    var lbl = el('div', 'section-label');
+    lbl.append(el('span', null, 'People'), el('span', 'n', String(people.length)));
+    app.append(lbl);
+
+    var card = el('div', 'card list');
+    people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
+      var c = counts(p);
+      var row = el('div', 'row clickable');
+      var btn = el('button', 'row-btn');
+      btn.type = 'button';
+      btn.addEventListener('click', function () { openDrawer(p.id, null, false); });
+      var main = el('div', 'row-main');
+      var who = el('div', 'row-who');
+      who.append(el('span', 'link-btn', p.name));
+      main.append(who);
+      var meta = el('div', 'row-meta');
+      if(c.asksIn) meta.append(el('span', null, plur(c.asksIn, 'ask')+' from them'));
+      if(c.asksOut) meta.append(el('span', null, plur(c.asksOut, 'request') + ' to them'));
+      if(c.know) meta.append(el('span', null, plur(c.know,'knowledge item')));
+      main.append(meta);
+      btn.append(main);
+      row.append(btn);
+      card.append(row);
+    });
+    app.append(card);
+
+    var recent = visiblePairs.slice().sort(function (a, b) { return dateVal(b.it.date) - dateVal(a.it.date); }).slice(0, 8);
+    var lbl2 = el('div', 'section-label');
+    lbl2.append(el('span', null, 'Recent'), el('span', 'n', String(recent.length)));
+    app.append(lbl2);
+    var card2 = el('div', 'card list');
+    if (!recent.length) card2.append(el('div', 'empty', 'No items match the current filter.'));
+    recent.forEach(function (pr) { card2.append(itemRow(pr, true)); });
+    app.append(card2);
+  }
+
+  /* ---------- search results, grouped by person ---------- */
+  function renderResults(visiblePairs) {
+    if (!visiblePairs.length) {
+      var c = el('div', 'card');
+      c.append(el('div', 'empty', 'No matches. Try another word, or switch the type filter back to All.'));
+      app.append(c);
+      return;
+    }
+    var byPerson = new Map();
+    visiblePairs.forEach(function (pr) {
+      if (!byPerson.has(pr.p.id)) byPerson.set(pr.p.id, { p: pr.p, items: [] });
+      byPerson.get(pr.p.id).items.push(pr);
+    });
+    var groups = Array.from(byPerson.values()).sort(function (a, b) {
+      return b.items.length - a.items.length || a.p.name.localeCompare(b.p.name);
+    });
+    groups.forEach(function (g) {
+      var wrap = el('section', 'result-group card');
+      var head = el('div', 'group-head');
+      var nameBtn = el('button', 'link-btn', g.p.name);
+      nameBtn.type = 'button';
+      nameBtn.addEventListener('click', function () { openDrawer(g.p.id, null, false); });
+      head.append(nameBtn);
+      head.append(el('span', 'muted sm', plur(g.items.length, 'match')));
+      wrap.append(head);
+      g.items.slice().sort(function (a, b) { return dateVal(b.it.date) - dateVal(a.it.date); })
+        .forEach(function (pr) { wrap.append(itemRow(pr, false)); });
+      app.append(wrap);
+    });
+  }
+
+  /* one item row; clicking it opens the person's drawer with the item in view */
+  function itemRow(pr, showWho) {
+    var row = el('div', 'row clickable');
+    var btn = el('button', 'row-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Open ' + pr.p.name + ' — ' + pr.it.title);
+    btn.addEventListener('click', function () { openDrawer(pr.p.id, pr.it.id, false); });
+    var main = el('div', 'row-main');
+    var who = el('div', 'row-who');
+    who.append(kindBadge(pr.it));
+    if (showWho) who.append(el('span', 'link-btn', pr.p.name));
+    var dir = askDirLabel(pr.it);
+    if (dir) who.append(el('span', 'muted sm', dir));
+    main.append(who);
+    main.append(el('div', 'row-text', pr.it.title));
+    var meta = el('div', 'row-meta');
+    if (pr.it.date) meta.append(el('span', null, fmtDate(pr.it.date)));
+    main.append(meta);
+    btn.append(main);
+    row.append(btn);
+    return row;
+  }
+
+  /* ---------- drawer ---------- */
+  var overlay = document.getElementById('overlay');
+
+  function openDrawer(personId, itemId, viaPop) {
+    var p = people.find(function (x) { return x.id === personId; });
+    if (!p) return;
+    if (!viaPop) {
+      state.lastFocus = document.activeElement;
+      history.pushState({ d: personId, i: itemId || null }, '', '#person');
+    }
+    state.drawer = { personId: personId, itemId: itemId || null };
+    renderDrawer(p, itemId || null);
+  }
+
+  function renderDrawer(p, itemId) {
+    overlay.textContent = '';
+
+    var scrim = el('button', 'scrim');
+    scrim.type = 'button';
+    scrim.setAttribute('aria-label', 'Close ' + p.name);
+    scrim.addEventListener('click', requestClose);
+    overlay.append(scrim);
+
+    var d = el('aside', 'drawer');
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', p.name);
+
+    var head = el('div', 'drawer-head');
+    head.append(el('h3', null, p.name));
+    var close = el('button', 'close-btn', '\u00D7');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.addEventListener('click', requestClose);
+    head.append(close);
+    d.append(head);
+
+    var c = counts(p);
+    d.append(el('p', 'muted sm',
+      plur(c.asksIn, 'ask') + ' · ' + plur(c.asksOut, 'request') + ' to them · ' + c.know + ' knowledge'));
+
+    document.title=p.name+' · Asks and knowledge · People preview';
+    var theirAsks = p.items.filter(function (it) { return it.kind === 'ask' && it.direction === 'incoming'; });
+    var toThem   = p.items.filter(function (it) { return it.kind === 'ask' && it.direction === 'outgoing'; });
+    var know     = p.items.filter(function (it) { return it.kind === 'knowledge'; });
+    d.append(drawerGroup('Their asks', theirAsks));
+    d.append(drawerGroup('Requests to them', toThem));
+    d.append(drawerGroup('Knowledge', know));
+
+    overlay.append(d);
+    close.focus();
+
+    if (itemId) {
+      var rows = d.querySelectorAll('[data-item-id]');
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].getAttribute('data-item-id') === itemId) {
+          rows[i].classList.add('flash');
+          rows[i].scrollIntoView({ block: 'center' });
+          break;
+        }
+      }
+    }
+  }
+
+  function drawerGroup(label, items) {
+    var sec = el('section');
+    var h = el('div', 'section-label');
+    h.append(el('span', null, label), el('span', 'n', String(items.length)));
+    sec.append(h);
+    var card = el('div', 'card list');
+    if (!items.length) card.append(el('div', 'empty', 'None in this sample.'));
+    items.slice().sort(function (a, b) { return dateVal(b.date) - dateVal(a.date); }).forEach(function (it) {
+      var row = el('div', 'row');
+      row.setAttribute('data-item-id', it.id);
+      var main = el('div', 'row-main');
+      var who = el('div', 'row-who');
+      who.append(kindBadge(it));
+      main.append(who);
+      main.append(el('div', 'row-text', it.title));
+      var meta = el('div', 'row-meta');
+      if (it.date) meta.append(el('span', null, fmtDate(it.date)));
+      var u = safeUrl(it.url);
+      if (u) {
+        var a = el('a', null, 'View source');
+        a.href = u;
+        meta.append(a);
+      }
+      main.append(meta);
+      row.append(main);
+      card.append(row);
+    });
+    sec.append(card);
+    return sec;
+  }
+
+  function closeUi() {
+    document.title='Asks and knowledge · People preview';
+    state.drawer = null;
+    overlay.textContent = '';
+    if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus();
+    state.lastFocus = null;
+  }
+  // Close via Back so Escape, the × button, the scrim, and the browser Back button all behave the same.
+  function requestClose() {
+    if (history.state && history.state.d) history.back();
+    else closeUi();
+  }
+
+  window.addEventListener('popstate', function (e) {
+    if (e.state && e.state.d) openDrawer(e.state.d, e.state.i, true);
+    else closeUi();
+  });
+
+  /* ---------- keyboard ---------- */
+  function keepFocus(input) {
+    var n = document.getElementById('search');
+    if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (state.drawer) { e.preventDefault(); requestClose(); }
+      else if (state.query) { state.query = ''; render(); var s = document.getElementById('search'); if (s) s.focus(); }
+      return;
+    }
+    if (e.key === '/' && !state.drawer) {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      var s2 = document.getElementById('search');
+      if (s2) { e.preventDefault(); s2.focus(); }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -15,6 +15,9 @@ Rebuild the sample with `python3 demo_dashboard.py`. Run `python3 check_examples
 Run `python3 check_demo.py` with Playwright and Chromium installed to test desktop and mobile layouts.
 The standalone sample stores edits in the browser. The full local viewer uses SQLite for decisions.
 
+The [People index](editions/people_findings.py) groups asks and knowledge by stable ID.
+The sample runs independently. Rendering a real workspace requires the owner’s external snapshot adapters.
+
 ## Existing workspace and setup
 
 A private, offline starter for turning conversations into source-linked profiles, asks, open Gestalts and knowledge. Python 3.8+ and a browser are enough. The demo uses fictional people and works without accounts or API keys.

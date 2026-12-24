@@ -1,0 +1,16 @@
+.ux-switch,.ux-profile-jumps{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;padding:.65rem clamp(.8rem,3vw,2.7rem);background:var(--ui-surface,Canvas);color:var(--ui-text,CanvasText);border-bottom:1px solid var(--ui-border,#aaa7);font:500 .9rem/1.45 -apple-system,BlinkMacSystemFont,sans-serif}
+.ux-switch a,.ux-profile-jumps a{color:inherit;text-decoration:none;padding:.3rem .2rem}.ux-switch a:hover,.ux-profile-jumps a:hover{text-decoration:underline}.ux-switch a[aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.24rem}.ux-pages,.ux-editions{display:flex;align-items:center;gap:.8rem}.ux-editions{margin-inline-start:auto;font-size:.82rem}.ux-switch strong{font-weight:680}.ux-more{position:relative}.ux-more summary{cursor:pointer;padding:.3rem}.ux-more .visibility-controls{position:absolute;right:0;z-index:40;min-width:max-content;display:grid;gap:.5rem;padding:.8rem 1rem;background:var(--ui-surface,Canvas);color:var(--ui-text,CanvasText);border:1px solid var(--ui-border,#8888);box-shadow:0 5px 18px #0002}.ux-more .visibility-controls a{display:block}.ux-profile-jumps{font-size:.85rem}.ux-version{white-space:nowrap}.ux-switch :focus-visible,.ux-profile-jumps :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:580px){.ux-switch{gap:.3rem .65rem}.ux-pages{order:1;flex-basis:100%}.ux-more .visibility-controls{max-width:90vw;min-width:12em}}
+.ux-switch~header .browse-nav,.ux-switch~header .project-nav,.ux-switch~header .network-browse,.ux-switch~.site-nav[hidden]{display:none}
+.ux-tasks{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.55rem 0 .35rem;font-size:.88rem}
+.ux-tasks a{color:var(--ui-link,LinkText);text-underline-offset:.2rem}
+.ux-more hr{width:100%;margin:.1rem 0;border:0;border-top:1px solid #8885}
+
+.workspace-toggle{display:inline-flex;align-items:center;gap:.45em;min-height:2.2rem;padding:.3rem .7rem;margin:.3rem 0 .65rem;font:inherit;font-size:.85rem;color:var(--ui-text);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:.4rem;cursor:pointer}
+.workspace-toggle::before{content:'▸';font-size:.85em}.workspace-toggle[aria-expanded=true]::before{content:'▾'}
+.workspace-toggle[hidden],#finding-filters[hidden]{display:none}
+html.folio .folio-layout[data-directory=closed],.review-split[data-chat-list=closed]{grid-template-columns:minmax(0,1fr)}
+html.folio .folio-layout[data-directory=closed] .folio-directory,.review-split[data-chat-list=closed] .chat-list{display:none}
+html.folio body.person-selected .folio-layout[data-directory=open] .folio-directory{display:block}
+.card .entry-details{margin:.4rem 0;font-size:.9em;color:var(--ui-secondary)}
+.card .entry-details summary{cursor:pointer;width:fit-content}

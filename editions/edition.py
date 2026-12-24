@@ -39,7 +39,7 @@ def build_people(target, source_page, review, names, history):
     for person in payload['people']:
         person['name'] = names.get(person['person_id'], person['name'])
     # Recompute the index in every scope, including the inclusive snapshot.
-    from people_findings import build_people_findings
+    from .people_findings import build_people_findings
     previous = payload['findings']['entries']
     profile_items = []
     for row in review['items']:
