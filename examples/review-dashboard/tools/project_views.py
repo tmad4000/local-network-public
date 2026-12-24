@@ -4,7 +4,7 @@ from urllib.parse import quote
 import json
 from beads_viewer.build import render
 
-PAGES = [('Findings','Review.html'),('People','People.html'),('Lists and networks','Lists.html'),
+PAGES = [('Findings','Review.html'),('People','People.html'),('Asks & to-dos','Requests.html'),('Lists','Lists.html'),('Networks','Networks.html'),
          ('Goals','Goals.html'),('Projects & ideas','Projects.html'),('Integration','Integration.html')]
 
 

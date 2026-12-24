@@ -4,6 +4,8 @@ from collections import Counter
 from html import escape
 from urllib.parse import quote
 
+from people_findings import build_people_findings
+from person_identity import identity_label
 from project_views import PAGES, navigation
 
 
@@ -35,6 +37,9 @@ def build_browse(root, data):
                            conversations=len({cid for row in rows for cid in row['conversation_ids']}),
                            channels=sorted({channels[sources[sid]['service']] for sid in refs}),
                            latest=max((sources[sid]['date'][:10] for sid in refs), default=''),
+                           offers=sum(row['kind'] == 'offer' and not row.get('routine_coordination') for row in rows),
+                           introductions=sum(bool(row.get('introduction')) for row in rows),
+                           identity=identity_label(person)['identity'],
                            roles=sorted(roles), profile_href='wiki/' + quote(pid) + '.html'))
         direct = [(latest_by_chat.get(cid, ''), c['channel']) for cid, c in chats.items()
                   if cid == c['channel']+'-'+pid]
@@ -45,6 +50,8 @@ def build_browse(root, data):
         if person.get('relationship_strength') in ('close', 'weak'):
             people[-1]['relationship_strength'] = person['relationship_strength']
             people[-1]['relationship_as_of'] = person.get('relationship_as_of', '')
+
+    filenames = dict(PAGES, Memberships='Memberships.html')
 
     def write_page(title, intro, body, payload=None, script=None):
         nav = navigation(title)
@@ -61,14 +68,33 @@ def build_browse(root, data):
 <title>{escape(title)} · My Network demo</title><style>{(assets / "browse.css").read_text()}</style></head><body>
 <header><a href="index.html">Project index</a><h1>{escape(title)}</h1><p>{escape(intro)}</p><nav class="browse-nav" aria-label="Browse network">{nav}</nav></header>
 <main id="main">{body}</main><footer>Fictional demonstration · <a href="design.html">Data boundaries</a></footer>{js}</body></html>'''
-        if title == 'People':
-            from incremental_network.vip_owner import decorate_people
-            page = decorate_people(page)
-        (root / 'site' / dict(PAGES)[title]).write_text(page)
+        # This standalone synthetic build has no owner-only controls or storage iframe.
+        (root / 'site' / filenames[title]).write_text(page)
 
     write_page('People', 'Explore six fictional people and the findings attributed to them.',
                (assets / 'people.html').read_text(),
-               {'people': people, 'channels': sorted({c for person in people for c in person['channels']})}, 'people.js')
+               {'people': people, 'channels': sorted({c for person in people for c in person['channels']}),
+                'findings': build_people_findings(data, {p['person_id']: p['finding_ids'] for p in data['people']})}, 'people.js')
+
+    import requests_view
+    write_page('Asks & to-dos', 'Who asked for what, and whose move it is.',
+               (assets / 'requests.html').read_text(), requests_view.build(data), 'requests.js')
+
+    # Lists and networks share one collection record. A list is people the owner chose;
+    # a network exists without them and needs evidence of membership.
+    from membership_fixture import fictional_catalog
+    from membership_pages import emit_assets, body as membership_body
+    manifest = emit_assets(root / 'site', fictional_catalog(data))
+    from incremental_network.collection_exports import roster_payload
+    for collection in manifest['collections']:
+        collection['export'] = 'person-profiles/exports/collections/rosters/' + roster_payload(root / 'site', collection)[0]
+    for mode, title, intro in [('lists', 'Memberships', 'People chosen for a purpose, such as an invitation, and rosters saved from a source.'),
+                               ('networks', 'Networks', 'Communities that exist on their own, and how we know who belongs.')]:
+        write_page(title, intro, '<style>'+(assets/'collection-folders.css').read_text()+'</style><script>'+
+                   (assets/'collection-folders.js').read_text()+'</script>'+membership_body(mode),
+                   dict(manifest, mode=mode, marktreeKeys={}), 'roster-lists.js')
+        target = root / 'site' / filenames[title]
+        target.write_text(target.read_text().replace("script-src 'unsafe-inline';", "script-src 'unsafe-inline' 'self';"))
 
     names = {p['person_id']: p['name'] for p in people}
     datasets = []
@@ -78,8 +104,9 @@ def build_browse(root, data):
     networks = [{'name': name, 'datasets': sum(name in d['networks'] for d in datasets),
                  'observations': sum(d['rows'] for d in datasets if name in d['networks'])}
                 for name in sorted({n for d in datasets for n in d['networks']})]
-    write_page('Lists and networks', 'Browse fictional rosters, their memberships, and the networks they describe.',
-               '<style>'+(assets / 'collection-folders.css').read_text()+'</style><script>'+(assets / 'collection-folders.js').read_text()+'</script>'+(assets / 'lists.html').read_text(), {'datasets': datasets, 'networks': networks}, 'lists.js')
+    write_page('Lists', 'Browse fictional rosters, their memberships, and the networks they describe.',
+               '<p><a href="Memberships.html">Personal lists and membership evidence</a> · <a href="Networks.html">Networks</a></p><style>'+(assets / 'collection-folders.css').read_text()+'</style><script>'+(assets / 'collection-folders.js').read_text()+'</script>'+(assets / 'lists.html').read_text(), dict(manifest, datasets=datasets, networks=networks), 'lists.js')
+
 
     definitions = [
         ('introductions', 'Follow up on introductions', 'connection', 'Review an offered introduction and check its recorded stage.', 'introductions'),

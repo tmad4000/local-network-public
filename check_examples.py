@@ -24,7 +24,7 @@ for row in corrections:
 library=root/'skills/ideaflow-network-workflow/references/prompt-library.md'
 assert re.findall(r'^\*\*P(\d+) ', library.read_text(),re.M)==[f'{i:02}' for i in range(1,45)]
 readme=root/'README.md'
-intro=readme.read_text().split('## Try Local Network 3.4.1',1)[1].split('\n## ',1)[0]
+intro=readme.read_text().split('## Try Local Network 3.5.0',1)[1].split('\n## ',1)[0]
 for source, text in ((library, library.read_text()), (readme, intro)):
     for link in re.findall(r'\]\(([^)]+)\)',text):
         if '://' not in link and not link.startswith('#'):
@@ -90,6 +90,9 @@ def portable_parts(repo):
         node, = [n for n in tree.body if getattr(n,'name',None) == name or
                  isinstance(n,ast.Assign) and any(getattr(t,'id',None)==name for t in n.targets)]
         pieces['profile.'+name] = ast.dump(node)
+    # Combined viewer controls and regression fixtures share a portable contract.
+    for part in 'src/browse/browse.css src/browse/lists.js src/browse/people.html src/browse/people.js src/browse/requests.html src/browse/requests.js src/browse/roster-lists.js src/profiles/directory.js src/profiles/paging.css src/profiles/paging.js tests/browse.cjs tests/directory.cjs tests/person_identity.py tests/profile_relations.py tests/profiles.cjs tests/requests.cjs tests/check_combined.py tools/appearance.py tools/build_browse.py tools/build_profiles.py tools/people_findings.py tools/person_identity.py tools/project_views.py tools/requests_view.py tools/incremental_network/collection_exports.py'.split():
+        pieces[part] = (base/part).read_bytes()
     return pieces
 
 

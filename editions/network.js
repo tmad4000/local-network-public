@@ -126,12 +126,27 @@ function board(items){
     grouped.map(([k,rs])=>'<section class="lane" data-drop="'+escape(k)+'"><h3>'+escape(stages[k]||'History')+'<span>'+count(rs.length)+'</span></h3>'+
       rs.slice(0,limit).map(card).join('')+(rs.length>limit?'<button data-more>Show more</button>':'')+'</section>').join('')+'</div>';
 }
+const memberships=new Map();
+for(const board of boards)for(const card of board.cards){
+  if(!card.pid||!Object.hasOwn(people,card.pid))continue;
+  if(!memberships.has(card.pid))memberships.set(card.pid,[]);
+  memberships.get(card.pid).push({board,card});
+}
+function profileBoards(pid){
+  const links=memberships.get(pid)||[];
+  if(!links.length)return '';
+  return '<section class="profile-links"><div class="heading"><h2>Pipelines</h2><small>Each pipeline tracks its own stage.</small></div><div class="list">'+links.map(({board,card})=>
+    '<article class="card"><div>'+link(board.label,{view:'pipelines',board:board.key,member:pid})+
+    ' · <strong>'+escape(card.stage)+'</strong><p>'+escape(card.detail?.hint||card.next||'')+
+    '</p><small>'+escape([card.detail?.channel,card.detail?.last].filter(Boolean).join(' · '))+'</small></div>'+
+    '<button data-member="'+escape(card.id)+'" data-pipeline="'+escape(board.key)+'">Details</button></article>').join('')+'</div></section>';
+}
 function directory(){
   const summary=members.map(pid=>({pid,name:people[pid].name,active:personRows.get(pid).filter(r=>r.active).length,
     total:personRows.get(pid).filter(r=>r.work).length,latest:people[pid].latest}));
   summary.sort((a,b)=>b.active-a.active||b.latest.localeCompare(a.latest));
   return '<div class="list">'+summary.filter(p=>queryMatch(p.name.toLowerCase())).map(p=>'<div class="card"><div>'+itemLink(p.pid)+
-    '<br><small>'+p.total+' work records · Latest contact '+escape(p.latest)+'</small></div>'+
+    '<br><small>'+[people[p.pid].local?'Pipeline profile':p.total+' work records',...(memberships.get(p.pid)||[]).map(m=>escape(m.board.label)),p.latest?'Latest contact '+escape(p.latest):''].filter(Boolean).join(' · ')+'</small></div>'+
     link(p.active+' active',{view:'list',pid:p.pid,stage:'active'})+'</div>').join('')+'</div>';
 }
 const panel=$('person-panel');
@@ -165,7 +180,8 @@ function openPerson(b,c){
   if(person){
     body+='<section><h3>People · '+escape(person.name)+'</h3>'+
       recent.map(r=>'<p><small>'+escape(r.day)+'</small><br>'+escape(r.title)+'</p>').join('')+
-      link('See all work',{view:'people',pid:c.pid})+(model.demo?'':' · <a href="People.html#person='+encodeURIComponent(c.pid)+'">Full profile →</a>')+'</section>';
+      [(view==='people'&&state.pid===c.pid)?'':link('View person',{view:'people',pid:c.pid}),
+       model.demo||person.local?'':'<a href="People.html#person='+encodeURIComponent(c.pid)+'">Full profile →</a>'].filter(Boolean).join(' · ')+'</section>';
   }
   if(!model.demo&&mode==='ordinary'&&b.key){
     const dest=model.links.all+hash({view:'pipelines',board:b.key,q:c.name});
@@ -198,11 +214,12 @@ function pipelines(){
   const groups=new Map(Object.keys(choices).map(k=>[k,[]]));
   for(const c of b.cards){
     const d=c.detail||{};
+    if(state.member&&c.pid!==state.member)continue;
     if(!queryMatch([c.name,c.stage,c.next,c.follow,d.hint,d.alias,d.channel,d.tag,d.noteDate,d.last,...(d.parties||[]).map(e=>e.title)].join(' ').toLowerCase()))continue;
     if(!groups.has(c.stage))groups.set(c.stage,[]);
     groups.get(c.stage).push(c);
   }
-  return warning+'<div class="tabs">'+boards.map(x=>link(x.label+' · '+count(x.cards.length),{view:'pipelines',board:x.key},b===x?'aria-current="page"':'')).join('')+'</div>'+
+  return warning+(state.member?link('Show entire pipeline',{view:'pipelines',board:b.key}):'')+'<div class="tabs">'+boards.map(x=>link(x.label+' · '+count(x.cards.length),{view:'pipelines',board:x.key},b===x?'aria-current="page"':'')).join('')+'</div>'+
     '<div class="inline">'+visibility+(b.launch?'<button data-launch="'+escape(b.key)+'">Open original board ↗</button>':'')+
     (b.event?'<a target="_blank" rel="noopener noreferrer" href="'+escape(b.event)+'">Invitation ↗</a>':'')+
     '<small>'+(b.event?escape(b.summary):b.readOnly?'Superconnector through '+escape(b.asOf)+' · Partiful through '+escape(b.eventsAsOf)+'. Select a name to check possible events. These groups show evidence, not attendance.':'Select a name for details. Stage changes stay local.')+'</small>'+eventsLink+(mode==='ordinary'?rosterLinks():'')+'</div><br>'+
@@ -323,6 +340,7 @@ function draw(){
       history.replaceState(null,'',hash(state));
     }
   }
+  if(model.profileAliases&&Object.hasOwn(model.profileAliases,state.pid))state.pid=model.profileAliases[state.pid];
   if(!Object.hasOwn(people,state.pid)||!['people','board','list'].includes(view))delete state.pid;
   const person=state.pid?people[state.pid]:null;
   const directoryMode=view==='people'&&!person;
@@ -339,12 +357,17 @@ function draw(){
     details.pipelines='Select a name for details. Moving a person changes only this pipeline.';
   }
   const items=(person?personRows.get(state.pid):rows).filter(fits);
-  const sub=person?(model.demo?'':'<a href="People.html#person='+encodeURIComponent(state.pid)+'&amp;section=asks&amp;history=1">Open profile</a> · ')+
+  const sub=person?(model.demo||person.local?'':'<a href="People.html#person='+encodeURIComponent(state.pid)+'&amp;section=asks&amp;history=1">Open profile</a> · ')+
     link('List',{...state,view:'list'})+' · '+link('Board',{...state,view:'board'})+' · '+link('All people',{view:'people'})+' · '+count(items.length)+' records':
     details[view]||count(items.length)+' matches'+(state.source==='archive'?' · October archive':'');
   description(person?person.name:labels[view],sub);
   const before=$('result').querySelector('.lanes')?.scrollLeft||0;
   $('result').innerHTML=view==='magnetize'?magnetize():view==='home'?home():view==='sources'?coverage():view==='pipelines'?pipelines():directoryMode?directory():view==='board'?board(items):list(items);
+  if(person&&view==='people'){
+    const result=$('result');
+    if(person.local&&!personRows.get(state.pid).length)result.innerHTML='<p class="hint">This profile comes from your pipelines. The current snapshot has no linked work records.</p>';
+    result.insertAdjacentHTML('afterbegin',profileBoards(state.pid));
+  }
   if(before&&$('result').querySelector('.lanes'))$('result').querySelector('.lanes').scrollLeft=before;
 }
 async function change(id,status,revision){
@@ -411,6 +434,10 @@ $('result').onclick=async e=>{
     const {board,row}=e.target.closest('article').dataset;
     const b=boards.find(x=>x.key===board);
     return openPerson(b,b.cards.find(c=>c.id===row));
+  }
+  if(e.target.hasAttribute('data-member')){
+    const b=boards.find(b=>b.key===e.target.dataset.pipeline);
+    return openPerson(b,b.cards.find(c=>c.id===e.target.dataset.member));
   }
   if(e.target.dataset.profile){
     const pid=e.target.dataset.profile;

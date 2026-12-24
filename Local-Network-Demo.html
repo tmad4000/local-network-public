@@ -113,7 +113,7 @@ button.source-link,.card>button[data-source-ref]{display:inline;background:trans
 <button id="reset">Reset</button>
 </div>
 <div id="result"></div>
-<div class="foot"><span>Local Network 3.4.1 · Fictional sample</span><button id="clear-demo">Reset sample edits</button></div>
+<div class="foot"><span>Local Network 3.5.0 · Fictional sample</span><button id="clear-demo">Reset sample edits</button></div>
 </main>
 <dialog id="person-panel" aria-labelledby="person-name">
 <header><div><small id="person-board"></small><h2 id="person-name"></h2></div><form method="dialog"><button aria-label="Close person details">Close</button></form></header>
@@ -121,7 +121,7 @@ button.source-link,.card>button[data-source-ref]{display:inline;background:trans
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script type="application/json" id="entry-decisions">{}</script>
-<script type="application/json" id="model">{"demo": true, "people": {"river": {"name": "River Example", "days": 0}, "sky": {"name": "Sky Vale", "days": 3}, "fern": {"name": "Fern Reed", "days": 1}, "ash": {"name": "Ash Brook", "days": 45}}, "rows": [{"id": "a1", "fid": "a1", "kind": "ask", "title": "Reserve the telescope", "state": "open", "days": 0, "people": ["river"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a2", "fid": "a2", "kind": "ask", "title": "Confirm the observatory opening hours", "state": "waiting", "days": 3, "people": ["sky"], "on": ["others"], "channel": "Sample conversation", "expired": false}, {"id": "a3", "fid": "a3", "kind": "task", "title": "Send the trail map to the guides", "state": "in_progress", "days": 1, "people": ["fern"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a4", "fid": "a4", "kind": "ask", "title": "Can the club host a school visit?", "state": "not_set", "days": 2, "people": ["river"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a5", "fid": "a5", "kind": "ask", "title": "Find a mentor for the astronomy club", "state": "open", "days": 45, "people": ["ash"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a6", "fid": "a6", "kind": "ask", "title": "Meet at the west entrance this afternoon", "state": "open", "days": 4, "people": ["fern"], "on": ["me"], "channel": "Sample conversation", "expired": true}, {"id": "a7", "fid": "a7", "kind": "ask", "title": "Review the equipment checklist", "state": "closed", "days": 6, "people": ["sky"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a8", "fid": "a8", "kind": "offer", "title": "Lend a pair of binoculars", "state": "archived", "days": 1, "people": ["fern"], "on": ["others"], "channel": "Sample conversation", "expired": false}, {"id": "a9", "fid": "a9", "kind": "introduction", "title": "Introduce the park guide to our science teacher", "state": "archived", "days": 3, "people": ["sky"], "on": ["others"], "channel": "Sample conversation", "expired": false}], "mode": "ordinary", "perspective": "fictional-demo", "boards": [{"key": "club", "label": "Astronomy night", "cards": [{"id": "river", "pid": "river", "name": "River Example", "stage": "Interested", "detail": {"channel": "Fictional club", "hint": "Coordinates telescope rentals."}}, {"id": "sky", "pid": "sky", "name": "Sky Vale", "stage": "Invited", "detail": {"channel": "Fictional club", "hint": "Volunteers at the observatory."}}, {"id": "fern", "pid": "fern", "name": "Fern Reed", "stage": "Confirmed", "detail": {"channel": "Fictional club", "hint": "Leads evening walks."}}], "stages": ["Interested", "Invited", "Confirmed"]}], "archive": [], "faults": [], "links": {}}</script>
+<script type="application/json" id="model">{"demo": true, "people": {"river": {"name": "River Example", "days": 0}, "sky": {"name": "Sky Vale", "days": 3}, "fern": {"name": "Fern Reed", "days": 1}, "ash": {"name": "Ash Brook", "days": 45}, "vale": {"name": "Vale Lake", "days": 6, "local": true}}, "rows": [{"id": "a1", "fid": "a1", "kind": "ask", "title": "Reserve the telescope", "state": "open", "days": 0, "people": ["river"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a2", "fid": "a2", "kind": "ask", "title": "Confirm the observatory opening hours", "state": "waiting", "days": 3, "people": ["sky"], "on": ["others"], "channel": "Sample conversation", "expired": false}, {"id": "a3", "fid": "a3", "kind": "task", "title": "Send the trail map to the guides", "state": "in_progress", "days": 1, "people": ["fern"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a4", "fid": "a4", "kind": "ask", "title": "Can the club host a school visit?", "state": "not_set", "days": 2, "people": ["river"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a5", "fid": "a5", "kind": "ask", "title": "Find a mentor for the astronomy club", "state": "open", "days": 45, "people": ["ash"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a6", "fid": "a6", "kind": "ask", "title": "Meet at the west entrance this afternoon", "state": "open", "days": 4, "people": ["fern"], "on": ["me"], "channel": "Sample conversation", "expired": true}, {"id": "a7", "fid": "a7", "kind": "ask", "title": "Review the equipment checklist", "state": "closed", "days": 6, "people": ["sky"], "on": ["me"], "channel": "Sample conversation", "expired": false}, {"id": "a8", "fid": "a8", "kind": "offer", "title": "Lend a pair of binoculars", "state": "archived", "days": 1, "people": ["fern"], "on": ["others"], "channel": "Sample conversation", "expired": false}, {"id": "a9", "fid": "a9", "kind": "introduction", "title": "Introduce the park guide to our science teacher", "state": "archived", "days": 3, "people": ["sky"], "on": ["others"], "channel": "Sample conversation", "expired": false}], "mode": "ordinary", "perspective": "fictional-demo", "boards": [{"key": "club", "label": "Astronomy night", "cards": [{"id": "river", "pid": "river", "name": "River Example", "stage": "Interested", "detail": {"channel": "Fictional club", "hint": "Coordinates telescope rentals."}}, {"id": "sky", "pid": "sky", "name": "Sky Vale", "stage": "Invited", "detail": {"channel": "Fictional club", "hint": "Volunteers at the observatory."}}, {"id": "fern", "pid": "fern", "name": "Fern Reed", "stage": "Confirmed", "detail": {"channel": "Fictional club", "hint": "Leads evening walks."}}, {"id": "vale", "pid": "vale", "name": "Vale Lake", "stage": "Interested", "detail": {"channel": "Fictional club", "hint": "Interested in the telescope workshop."}}], "stages": ["Interested", "Invited", "Confirmed"]}, {"key": "followups", "label": "Follow-ups", "stages": ["Reconnect", "Plans made"], "cards": [{"id": "visit", "pid": "vale", "name": "Vale Lake", "stage": "Reconnect", "detail": {"channel": "Fictional event", "hint": "Ask about a return visit."}}]}], "archive": [], "faults": [], "links": {}}</script>
 <script>// Browser-only store for the fictional sample. Never opens an owner workspace.
 globalThis.NetworkEntryStatus = (() => {
   const key='local-network-fictional-demo-v1';
@@ -311,12 +311,27 @@ function board(items){
     grouped.map(([k,rs])=>'<section class="lane" data-drop="'+escape(k)+'"><h3>'+escape(stages[k]||'History')+'<span>'+count(rs.length)+'</span></h3>'+
       rs.slice(0,limit).map(card).join('')+(rs.length>limit?'<button data-more>Show more</button>':'')+'</section>').join('')+'</div>';
 }
+const memberships=new Map();
+for(const board of boards)for(const card of board.cards){
+  if(!card.pid||!Object.hasOwn(people,card.pid))continue;
+  if(!memberships.has(card.pid))memberships.set(card.pid,[]);
+  memberships.get(card.pid).push({board,card});
+}
+function profileBoards(pid){
+  const links=memberships.get(pid)||[];
+  if(!links.length)return '';
+  return '<section class="profile-links"><div class="heading"><h2>Pipelines</h2><small>Each pipeline tracks its own stage.</small></div><div class="list">'+links.map(({board,card})=>
+    '<article class="card"><div>'+link(board.label,{view:'pipelines',board:board.key,member:pid})+
+    ' · <strong>'+escape(card.stage)+'</strong><p>'+escape(card.detail?.hint||card.next||'')+
+    '</p><small>'+escape([card.detail?.channel,card.detail?.last].filter(Boolean).join(' · '))+'</small></div>'+
+    '<button data-member="'+escape(card.id)+'" data-pipeline="'+escape(board.key)+'">Details</button></article>').join('')+'</div></section>';
+}
 function directory(){
   const summary=members.map(pid=>({pid,name:people[pid].name,active:personRows.get(pid).filter(r=>r.active).length,
     total:personRows.get(pid).filter(r=>r.work).length,latest:people[pid].latest}));
   summary.sort((a,b)=>b.active-a.active||b.latest.localeCompare(a.latest));
   return '<div class="list">'+summary.filter(p=>queryMatch(p.name.toLowerCase())).map(p=>'<div class="card"><div>'+itemLink(p.pid)+
-    '<br><small>'+p.total+' work records · Latest contact '+escape(p.latest)+'</small></div>'+
+    '<br><small>'+[people[p.pid].local?'Pipeline profile':p.total+' work records',...(memberships.get(p.pid)||[]).map(m=>escape(m.board.label)),p.latest?'Latest contact '+escape(p.latest):''].filter(Boolean).join(' · ')+'</small></div>'+
     link(p.active+' active',{view:'list',pid:p.pid,stage:'active'})+'</div>').join('')+'</div>';
 }
 const panel=$('person-panel');
@@ -350,7 +365,8 @@ function openPerson(b,c){
   if(person){
     body+='<section><h3>People · '+escape(person.name)+'</h3>'+
       recent.map(r=>'<p><small>'+escape(r.day)+'</small><br>'+escape(r.title)+'</p>').join('')+
-      link('See all work',{view:'people',pid:c.pid})+(model.demo?'':' · <a href="People.html#person='+encodeURIComponent(c.pid)+'">Full profile →</a>')+'</section>';
+      [(view==='people'&&state.pid===c.pid)?'':link('View person',{view:'people',pid:c.pid}),
+       model.demo||person.local?'':'<a href="People.html#person='+encodeURIComponent(c.pid)+'">Full profile →</a>'].filter(Boolean).join(' · ')+'</section>';
   }
   if(!model.demo&&mode==='ordinary'&&b.key){
     const dest=model.links.all+hash({view:'pipelines',board:b.key,q:c.name});
@@ -383,11 +399,12 @@ function pipelines(){
   const groups=new Map(Object.keys(choices).map(k=>[k,[]]));
   for(const c of b.cards){
     const d=c.detail||{};
+    if(state.member&&c.pid!==state.member)continue;
     if(!queryMatch([c.name,c.stage,c.next,c.follow,d.hint,d.alias,d.channel,d.tag,d.noteDate,d.last,...(d.parties||[]).map(e=>e.title)].join(' ').toLowerCase()))continue;
     if(!groups.has(c.stage))groups.set(c.stage,[]);
     groups.get(c.stage).push(c);
   }
-  return warning+'<div class="tabs">'+boards.map(x=>link(x.label+' · '+count(x.cards.length),{view:'pipelines',board:x.key},b===x?'aria-current="page"':'')).join('')+'</div>'+
+  return warning+(state.member?link('Show entire pipeline',{view:'pipelines',board:b.key}):'')+'<div class="tabs">'+boards.map(x=>link(x.label+' · '+count(x.cards.length),{view:'pipelines',board:x.key},b===x?'aria-current="page"':'')).join('')+'</div>'+
     '<div class="inline">'+visibility+(b.launch?'<button data-launch="'+escape(b.key)+'">Open original board ↗</button>':'')+
     (b.event?'<a target="_blank" rel="noopener noreferrer" href="'+escape(b.event)+'">Invitation ↗</a>':'')+
     '<small>'+(b.event?escape(b.summary):b.readOnly?'Superconnector through '+escape(b.asOf)+' · Partiful through '+escape(b.eventsAsOf)+'. Select a name to check possible events. These groups show evidence, not attendance.':'Select a name for details. Stage changes stay local.')+'</small>'+eventsLink+(mode==='ordinary'?rosterLinks():'')+'</div><br>'+
@@ -508,6 +525,7 @@ function draw(){
       history.replaceState(null,'',hash(state));
     }
   }
+  if(model.profileAliases&&Object.hasOwn(model.profileAliases,state.pid))state.pid=model.profileAliases[state.pid];
   if(!Object.hasOwn(people,state.pid)||!['people','board','list'].includes(view))delete state.pid;
   const person=state.pid?people[state.pid]:null;
   const directoryMode=view==='people'&&!person;
@@ -524,12 +542,17 @@ function draw(){
     details.pipelines='Select a name for details. Moving a person changes only this pipeline.';
   }
   const items=(person?personRows.get(state.pid):rows).filter(fits);
-  const sub=person?(model.demo?'':'<a href="People.html#person='+encodeURIComponent(state.pid)+'&amp;section=asks&amp;history=1">Open profile</a> · ')+
+  const sub=person?(model.demo||person.local?'':'<a href="People.html#person='+encodeURIComponent(state.pid)+'&amp;section=asks&amp;history=1">Open profile</a> · ')+
     link('List',{...state,view:'list'})+' · '+link('Board',{...state,view:'board'})+' · '+link('All people',{view:'people'})+' · '+count(items.length)+' records':
     details[view]||count(items.length)+' matches'+(state.source==='archive'?' · October archive':'');
   description(person?person.name:labels[view],sub);
   const before=$('result').querySelector('.lanes')?.scrollLeft||0;
   $('result').innerHTML=view==='magnetize'?magnetize():view==='home'?home():view==='sources'?coverage():view==='pipelines'?pipelines():directoryMode?directory():view==='board'?board(items):list(items);
+  if(person&&view==='people'){
+    const result=$('result');
+    if(person.local&&!personRows.get(state.pid).length)result.innerHTML='<p class="hint">This profile comes from your pipelines. The current snapshot has no linked work records.</p>';
+    result.insertAdjacentHTML('afterbegin',profileBoards(state.pid));
+  }
   if(before&&$('result').querySelector('.lanes'))$('result').querySelector('.lanes').scrollLeft=before;
 }
 async function change(id,status,revision){
@@ -596,6 +619,10 @@ $('result').onclick=async e=>{
     const {board,row}=e.target.closest('article').dataset;
     const b=boards.find(x=>x.key===board);
     return openPerson(b,b.cards.find(c=>c.id===row));
+  }
+  if(e.target.hasAttribute('data-member')){
+    const b=boards.find(b=>b.key===e.target.dataset.pipeline);
+    return openPerson(b,b.cards.find(c=>c.id===e.target.dataset.member));
   }
   if(e.target.dataset.profile){
     const pid=e.target.dataset.profile;

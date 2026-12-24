@@ -69,6 +69,8 @@ def frame(page, *, edition, mode, rel, route, menu, visible):
     )
     tools = (f'<a href="{route(mode, network/"Evidence.html", edition)}">Evidence review</a>'
              f'<a href="{route(mode, Path("MarkTree/Collection.html"), edition)}#graph">Network map</a>')
+    tools+=f'<a href="{route(mode,network/"Network.html",edition)}#view=people">People and pipeline profiles</a>'
+    tools+=f'<a href="{route(mode,network/"Network.html",edition)}#view=pipelines">Relationship pipelines</a>'
     if mode=='ordinary':
         tools+=f'<a href="{route(mode,network/"People-preview.html",edition)}">People integration preview</a>'
     menu = menu.replace('</div>', '<hr>'+tools+'</div>', 1)

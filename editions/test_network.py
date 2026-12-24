@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from editions.entry_status import status_request
-from editions.network import board_visibility, options, single_contact, stage_request, supplements
+from editions.network import board_data, connect_profiles, board_visibility, options, single_contact, stage_request, supplements
 
 
 class NetworkTest(unittest.TestCase):
@@ -116,10 +116,42 @@ class NetworkTest(unittest.TestCase):
             base='Ask',stage='Done'),'ordinary')[0])
         self.assertNotIn('Host',self.board.read_text())
 
+    def test_reviewed_identity(self):
+        name = 'Example'
+        mail = 'fiction@example.org'
+        source = dict(key='one', label='One', path=str(self.board),
+                      additions=[dict(id='c', name=name, email=mail),
+                                 dict(id='d', name=name, email='another@example.org')],
+                      profiles={'c':dict(id='a'*32, endpoint=mail)})
+        people = {}
+        def project(index):
+            data = dict(people=people, boards=[board_data(source,index,None,'ordinary')])
+            connect_profiles(data)
+            return data, data['boards'][0]['cards'][-2:]
+        data, (c,d) = project({})
+        self.assertFalse(d['pid'])
+        self.assertTrue(data['people'][c['pid']]['local'])
+        self.assertNotIn(mail,json.dumps(data))
+        self.assertEqual({},people)
+        key = c['pid']
+        source['additions'][0]['name'] = 'Renamed'
+        self.assertEqual(key,project({})[1][0]['pid'])
+        self.assertFalse(project({mail:{'p1','p2'}})[1][0]['pid'])
+        people['p1']=dict(name='Imported',latest='2025-04-02')
+        data, cards = project({mail:{'p1'}})
+        self.assertEqual({'p1'},set(data['people']))
+        self.assertEqual('p1',data['profileAliases'][key])
+        self.assertEqual('p1',cards[0]['pid'])
+        source['additions'][0]['email']='reassigned@example.org'
+        self.assertFalse(project({})[1][0]['pid'])
+        self.assertNotIn(key,project({})[0]['people'])
+
     def test_ambiguous(self):
         index={'+12345678901':{'one','two'},'a@example.org':{'one'}}
         self.assertEqual('',single_contact(['+1 234 567 8901'],index))
         self.assertEqual('',single_contact(['A'],index))
+        self.assertEqual('one',single_contact(['Messages · +12345678901'],{'+12345678901':{'one'}}))
+        self.assertEqual('',single_contact(['Misc · +12345678901'],{'+12345678901':{'one'}}))
         self.assertEqual('one',single_contact(['A@example.org'],index))
 
 

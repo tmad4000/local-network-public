@@ -29,8 +29,14 @@ def model():
            for i,(k,hint) in enumerate([('river','Coordinates telescope rentals.'),
                                         ('sky','Volunteers at the observatory.'),
                                         ('fern','Leads evening walks.')])]
+    people['vale']=dict(name='Vale Lake', days=6, local=True)
+    cards.append(dict(id='vale',pid='vale',name='Vale Lake',stage='Interested',
+                      detail=dict(channel='Fictional club',hint='Interested in the telescope workshop.')))
+    followups=dict(key='followups',label='Follow-ups',stages=['Reconnect','Plans made'],
+                   cards=[dict(id='visit',pid='vale',name='Vale Lake',stage='Reconnect',
+                               detail=dict(channel='Fictional event',hint='Ask about a return visit.'))])
     return dict(demo=True, people=people, rows=rows, mode='ordinary', perspective='fictional-demo',
-                boards=[dict(key='club', label='Astronomy night', cards=cards, stages=stages)],
+                boards=[dict(key='club', label='Astronomy night', cards=cards, stages=stages), followups],
                 archive=[], faults=[], links={})
 
 
@@ -43,7 +49,7 @@ def build():
     html=re.sub(r'<select [^>]*id="scope".*?</select>',
         '<select id="scope" hidden aria-label="Visibility"><option value="ordinary">Fictional demo</option></select>',html)
     html=re.sub(r'<div class="foot">.*?</div>',
-        '<div class="foot"><span>Local Network 3.4.1 · Fictional sample</span>'
+        '<div class="foot"><span>Local Network 3.5.0 · Fictional sample</span>'
         '<button id="clear-demo">Reset sample edits</button></div>',html)
     html=re.sub(r'<meta name="(?:entry-status|context)-endpoint".*?>','',html)
     scripts=source('demo.js')+'\n;\n'+source('network.js')

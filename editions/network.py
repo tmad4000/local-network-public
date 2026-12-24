@@ -16,6 +16,8 @@ PAGE = Path('My Network/Network.html')
 
 def endpoint(value):
     raw = str(value).strip().lower()
+    if raw.startswith('messages · '):
+        raw = raw[len('messages · '):].strip()
     if re.fullmatch(r'[^\s@]+@[^\s@]+', raw):
         return raw
     if re.fullmatch(r'\+[\d() .-]+', raw):
@@ -194,7 +196,7 @@ def card_detail(row, mode, hint=''):
     return detail
 
 
-def pipeline(path, index, blocked=((), ()), mode='all', hints=None, additions=()):
+def pipeline(path, index, blocked=((), ()), mode='all', hints=None, additions=(), profiles=None):
     # Parse only the embedded JSON. Never execute an imported board.
     raw = Path(path).read_text()
     seed = re.search(r'<script type="application/json" id="(seed|data)">(.*?)</script>', raw, re.S)
@@ -205,7 +207,22 @@ def pipeline(path, index, blocked=((), ()), mode='all', hints=None, additions=()
     data = [*data, *additions]
     if len({str(row['id']) for row in data})!=len(data):
         raise ValueError('Duplicate board identity')
-    return [dict(id=str(row['id']),name=row['name'], stage=row.get('stage') or row.get('mode') or 'Review',
+    def identity(row):
+        # A binding applies only to the reviewed row while its exact endpoint still matches.
+        binding = (profiles or {}).get(str(row['id']))
+        if not isinstance(binding, dict):
+            return {}
+        uid = binding.get('id')
+        key = endpoint(binding.get('endpoint', ''))
+        if not key or not isinstance(uid, str) or not re.fullmatch('[a-f0-9]{32}', uid):
+            return {}
+        fields = {endpoint(row.get(k,'')) for k in ('phone','email','contact')} - {''}
+        candidates = set().union(*(index.get(k, ()) for k in fields))
+        if key not in fields or len(candidates)>1 or candidates != set(index.get(key, ())):
+            return {}
+        return {'profileKey':'local-'+uid}
+
+    return [dict(**identity(row),id=str(row['id']),name=row['name'], stage=row.get('stage') or row.get('mode') or 'Review',
                  next=row.get('next',''), follow=row.get('follow',''),
                  detail=card_detail(row,mode,(hints or {}).get(str(row['id']),'')),
                  pid=single_contact([row.get(k,'') for k in ('phone','email','contact')],index))
@@ -239,7 +256,7 @@ def board_data(item, index, generation, mode):
         cards=[dict(id=r['id'],name=r['name'],stage=r['stage'],pid='',detail=card_detail(r,mode)) for r in rows]
         return dict(key=item['key'],label=item['label'],cards=cards,readOnly=True,launch=False,
                     event=data['event'],summary=data['summary'],stages=list(dict.fromkeys(c['stage'] for c in cards)))
-    cards = pipeline(item['path'], index, blocked, mode, item.get('hints'), item.get('additions', ()))
+    cards = pipeline(item['path'], index, blocked, mode, item.get('hints'), item.get('additions', ()), item.get('profiles'))
     if 'members' in item:
         # A second membership inherits identity only. Its notes and stage belong to this board.
         members = item['members']
@@ -258,7 +275,7 @@ def board_data(item, index, generation, mode):
         cards = linked
     if mode == 'ordinary':
         cards = [dict(id=c['id'], name=CONTACT.sub('', c['name']).strip(' -–()') or 'Unnamed contact',
-                      stage=c['stage'], pid=c['pid'], detail=c['detail']) for c in cards]
+                      stage=c['stage'], pid=c['pid'], detail=c['detail'], profileKey=c.get('profileKey')) for c in cards]
     stages = list(dict.fromkeys([*item.get('stages', []), *(c['stage'] for c in cards)]))
     return dict(label=item['label'], cards=cards, key=item['key'], stages=stages,
                 launch=mode=='all' and item.get('launch', True) and 'members' not in item)
@@ -325,10 +342,43 @@ def supplements(config, index, generation=None, mode='all'):
     return result
 
 
+def connect_profiles(payload):
+    """Resolve only projected cards. Never mutate the cached directory or expose binding endpoints."""
+    people = payload['people'] = dict(payload['people'])
+    groups = defaultdict(list)
+    for board in payload['boards']:
+        for card in board['cards']:
+            key = card.pop('profileKey', None)
+            if key:
+                groups[key].append(card)
+    aliases = {}
+    for key, cards in groups.items():
+        matches = {c['pid'] for c in cards if c['pid']}
+        if len(matches)>1 or key in people:
+            continue
+        pid = next(iter(matches), key)
+        if pid != key and pid not in people:
+            continue
+        dates = [c['detail'].get('last', '') for c in cards]
+        record = dict(people.get(pid, {'local':True, 'name':cards[0]['name']}))
+        record['latest'] = max([record.get('latest','') or '', *dates])
+        # Replace an address-only heading with the approved display name for this view.
+        if endpoint(record['name']):
+            record['name'] = cards[0]['name']
+        people[pid] = record
+        if pid != key:
+            aliases[key] = pid
+        for card in cards:
+            card['pid'] = pid
+    if aliases:
+        payload['profileAliases'] = aliases
+
+
 def page(generation, mode, decisions, route, edition, store):
     folder = generation/mode/'My Network'
     model, index = snapshot(folder, tuple((folder/n).stat().st_mtime_ns for n in ('Review.html','People.html')))
     payload = dict(model, mode=mode, **supplements(options(generation, mode, store), index, generation, mode))
+    connect_profiles(payload)
     if mode=='ordinary':
         full=options(generation,'all')
         payload['hasEvents']=bool(full.get('connections'))

@@ -11,7 +11,7 @@ class Node {
   prepend(...nodes){this.children.unshift(...nodes);}
   replaceChildren(...nodes){this.children=[];this._text='';this.append(...nodes);}
   setAttribute(key,value){this.attributes[key]=String(value);}
-  addEventListener(){} focus(){} scrollIntoView(){}
+  addEventListener(){} focus(){} scrollIntoView(){} getBoundingClientRect(){return {left:0,top:0,bottom:20,width:300,height:200};}
 }
 function setup(json,hash='',search='') {
   const nodes=new Map();
@@ -19,7 +19,7 @@ function setup(json,hash='',search='') {
   get('data').textContent=JSON.stringify(json);get('browse-data').textContent=JSON.stringify(json);
   const location={hash,search};
   const history={state:{},replaceState:(s,unused,url)=>{history.state=s;if(url.startsWith('#'))location.hash=url;}};
-  const ctx={document:{getElementById:get,createElement:tag=>new Node(tag),createTextNode:text=>new Node('text',text),querySelectorAll:()=>[]},window:{addEventListener(){}},URLSearchParams,location,history,Intl,Date,Map,Set,console};
+  const ctx={document:{getElementById:get,createElement:tag=>new Node(tag),createTextNode:text=>new Node('text',text),querySelectorAll:()=>[]},window:{addEventListener(){}},setTimeout,clearTimeout,innerWidth:1200,innerHeight:800,URLSearchParams,location,history,Intl,Date,Map,Set,console};
   vm.createContext(ctx);return {ctx,nodes,get,run:code=>vm.runInContext(code,ctx)};
 }
 function page(name,id) {const html=fs.readFileSync(base+name,'utf8');return JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]);}
@@ -82,10 +82,46 @@ const invalidReturn=setup(peopleData,'','?return='+encodeURIComponent('https://e
 assert.deepEqual(new Set(peopleData.people.map(p=>p.person_id)),new Set(data.people.map(p=>p.person_id)));
 assert(!JSON.stringify(peopleData).includes('reviewed_excerpts'));
 
+const listsByPerson=peopleData.findings.byPerson[known.person_id];
+const findingEntries=peopleData.findings.entries;
+assert(listsByPerson.asks.some(id=>findingEntries[id].kind==='task'));
+assert(listsByPerson.knowledge.some(id=>findingEntries[id].kind==='knowledge'));
+assert(listsByPerson.knowledge.every(id=>['resource','knowledge'].includes(findingEntries[id].kind)));
+people.ctx.location.hash='#person='+known.person_id+'&section=asks';
+people.run('restore();render();renderDetail()');
+const detail=people.get('person-detail');
+assert(detail.textContent.includes('Requested by')&&detail.textContent.includes('Assigned to'));
+assert(people.run("actionRecipients({kind:'task',roles:{completed_by:[{id:'other'}]}}).length===0"));
+assert(links(detail).some(a=>a.href.startsWith('Review.html#search=finding%3A')&&a.href.endsWith('&askTiming=all')));
+people.ctx.location.hash='#person='+known.person_id+'&section=knowledge';
+people.run('restore();render();renderDetail()');
+assert(detail.textContent.includes('Shared by')&&!detail.textContent.includes('Assigned to'));
+people.ctx.location.hash='#person='+known.person_id+'&section=toString';
+people.run('restore();render();renderDetail()');assert.equal(people.run('state.section'),'overview');
+// Names open the profile, the count links open the in-page lists, and a preview is available.
+people.run("Object.assign(state,{q:'',channel:'',sort:'name'});render()");
+const firstRow=people.get('people-rows').children[0];
+assert(links(firstRow.children[0])[0].href.startsWith('wiki/'));
+assert(links(firstRow).some(a=>a.href.includes('section=asks'))&&links(firstRow).some(a=>a.href.includes('section=knowledge')));
+assert.equal(firstRow.children.length,(fs.readFileSync('src/browse/people.html','utf8').match(/<th /g)||[]).length);
+people.run("showPreview(data.people[0],$('q'))");
+assert(!people.get('person-preview').hidden&&people.get('person-preview').textContent.includes('Last communication'));
+people.run('hidePreview()');assert(people.get('person-preview').hidden);
+// Routine coordination never reaches the counts, and an estimated expiry in the past leaves them.
+assert(Object.keys(findingEntries).every(id=>!data.items.find(row=>row.canonical_id===id).routine_coordination));
+people.ctx.askID=listsByPerson.asks[0];people.ctx.pid=known.person_id;
+const countBefore=people.run("findingIds(people.get(pid),'asks').length");
+people.run("findingIndex.entries[askID].likelyThrough='2000-01-01'");
+assert.equal(people.run("findingIds(people.get(pid),'asks').length"),countBefore-1);
 const listsData=page('Lists.html','browse-data');const lists=setup(listsData);
 lists.run(fs.readFileSync('src/browse/lists.js','utf8'));
 assert.equal(lists.get('list-rows').children.length,listsData.datasets.length);assert.equal(lists.get('networks').children.length,listsData.networks.length);
 lists.run("state.network=data.networks[0].name;render()");assert(lists.run('shownLists().every(d=>d.networks.includes(state.network))'));assert(lists.get('list-rows').children.length>0);
 lists.run("state.q='zzzz_no_match';render()");assert.equal(lists.get('list-rows').children.length,0);assert(!lists.get('empty').hidden);
 lists.run("state.q='';state.network='';state.sort='rows';render()");const datasets=lists.run('shownLists()');assert(datasets.every((d,i)=>!i||datasets[i-1].rows>=d.rows));
+for(const file of ['Lists.html','Networks.html']){
+  const collections=page(file,'browse-data');
+  assert(collections.collections.length>0);
+  for(const c of collections.collections)for(const ext of ['.csv','.json'])assert(fs.existsSync(base+c.export+ext),c.export+ext);
+}
 console.log('Passed '+personLinks+' canonical person links, exact/ambiguous direct-chat identity, filter return restoration, People filtering/sorting and fictional catalog checks.');

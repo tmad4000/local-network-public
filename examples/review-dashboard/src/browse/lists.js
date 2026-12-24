@@ -1,4 +1,11 @@
 'use strict';
+// Preserve saved catalog links from the combined viewer while keeping folder state here.
+function followCollection(){
+  if(new URLSearchParams(location.hash.slice(1)).has('collection'))
+    location.replace('Memberships.html'+location.hash);
+}
+followCollection();
+window.addEventListener('hashchange',followCollection);
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('browse-data').textContent);
 const state={view:'table',folder:'',q:'',sort:'name',network:''};

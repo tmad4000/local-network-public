@@ -1,0 +1,853 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Memberships · My Network demo</title><style>:root{color-scheme:light dark;--ui-bg:#fbfaf6;--ui-text:#26352d;--ui-secondary:#53635a;--ui-surface:white;--ui-border:#ccd7ce;--ui-accent:#245e44}@media(prefers-color-scheme:dark){:root{--ui-bg:#161b18;--ui-text:#e5ebe6;--ui-secondary:#a9b8ad;--ui-surface:#222a25;--ui-border:#445249;--ui-accent:#a8d4b5}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--ui-bg);color:var(--ui-text)}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 24px}header{padding-bottom:0}h1{margin:0 0 8px}h2{font-size:22px;margin:0 0 8px}p{margin:8px 0}.muted,footer{color:var(--ui-secondary);font-size:13px}
+a{color:var(--ui-accent);text-underline-offset:3px}.browse-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;border-bottom:1px solid var(--ui-border);padding-bottom:12px}.browse-nav a{font-size:14px;text-decoration:none}.browse-nav a[aria-current]{color:var(--ui-text);border-bottom:1px solid var(--ui-accent)}
+.browse-controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:16px 0}.browse-controls label{display:grid;gap:4px;min-width:160px;font-size:12px;color:var(--ui-secondary)}.browse-controls label:first-child{flex:1;min-width:230px}input,select,button{font:inherit;border:1px solid var(--ui-border);border-radius:5px;background:var(--ui-surface);color:var(--ui-text);padding:7px 9px}input{width:100%;min-width:0}.browse-controls button{padding:7px 10px;font-size:13px;cursor:pointer}
+[hidden]{display:none!important}.table-scroll{overflow-x:auto;border-block:1px solid var(--ui-border)}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--ui-border);vertical-align:top}th{font-size:12px;color:var(--ui-secondary);font-weight:500;background:var(--ui-surface)}th:first-child,td:first-child{padding-left:4px}tbody tr:last-child td{border-bottom:0}td small{display:block;color:var(--ui-secondary);font-size:12px;margin-top:3px}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}caption{text-align:left;font-size:13px;color:var(--ui-secondary);padding:8px 0}
+.person-detail{border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);padding:20px;margin:16px 0}.person-detail:focus{outline:none}.detail-links{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0}.facts{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0}.facts div{min-width:110px}.facts dt{font-size:12px;color:var(--ui-secondary)}.facts dd{margin:2px 0;font-variant-numeric:tabular-nums}.identity{font:12px/1.5 ui-monospace,monospace;color:var(--ui-secondary)}.section-heading{margin-top:28px}.scope-note{max-width:85ch}.empty{padding:20px 0;color:var(--ui-secondary)}.back-link{display:inline-block;margin-bottom:12px}details{font-size:13px;margin:12px 0}summary{cursor:pointer}footer{border-top:1px solid var(--ui-border);margin-top:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+@media(max-width:650px){header,main,footer{padding:16px}.browse-controls{gap:10px}.browse-controls label{min-width:130px;flex:1}.browse-controls label:first-child{flex-basis:100%}.optional-column{display:none}td,th{padding:9px 8px}.person-detail{padding:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.goal-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0}.goal-tools button{font-size:13px;cursor:pointer}.goal-tools p{flex-basis:100%;margin:0}.goal-jumps{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0;font-size:13px}.goals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.goal-card{min-width:0;border:1px solid var(--ui-border);background:var(--ui-surface);border-radius:8px;padding:18px;scroll-margin-top:90px}.goal-card h2{font-size:20px}.goal-outcome{font-size:14px}.goal-evidence{border-block:1px solid var(--ui-border);padding:10px 0;margin:14px 0;font-size:14px}.goal-evidence h3{font-size:12px;color:var(--ui-secondary);margin:0;font-weight:500}.goal-evidence .detail-links{gap:6px 14px;margin-top:8px;font-size:13px}.goal-next{font-size:14px}.goal-controls{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}.goal-controls label{display:grid;gap:4px;font-size:12px;color:var(--ui-secondary)}.goal-controls select,.goal-controls textarea{font-size:14px;line-height:1.4}.goal-controls textarea{font-family:inherit;resize:vertical;border:1px solid var(--ui-border);border-radius:5px;padding:7px 9px;width:100%;color:var(--ui-text);background:var(--ui-surface)}.goal-controls button{justify-self:start;cursor:pointer;font-size:13px}.goal-explanation{border-top:1px solid var(--ui-border);padding-top:14px;margin:24px 0 0;max-width:85ch}.goal-explanation h2{font-size:18px}
+@media(max-width:800px){.goals-grid{grid-template-columns:1fr}.goal-card{scroll-margin-top:12px}}
+.person-detail h2{margin-top:8px;font-family:Georgia,serif;font-size:clamp(25px,4vw,35px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
+.person-sections{display:flex;flex-wrap:wrap;gap:6px 18px;border-bottom:1px solid var(--ui-border);margin:4px 0 16px}
+.person-sections a{display:flex;align-items:baseline;gap:7px;padding:8px 0;text-decoration:none;border-bottom:2px solid transparent;font-size:14px}
+.person-sections a[aria-current]{color:var(--ui-text);border-color:var(--ui-accent);font-weight:650}
+.person-count a{display:inline-flex;min-width:32px;justify-content:center;padding:0 4px;font-weight:600}
+.person-tab-count{color:var(--ui-secondary);font-variant-numeric:tabular-nums;font-size:12px}
+.person-detail .facts dd{overflow-wrap:anywhere}
+.person-findings h3{margin:0;font-size:17px}
+.person-finding-tools{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}
+.person-finding-tools label{display:grid;gap:4px;font-size:13px;color:var(--ui-secondary)}
+.person-finding-tools label:first-child{flex:1 1 200px;max-width:380px}
+.person-finding-list{padding:0;margin:8px 0 12px;list-style:none;border-bottom:1px solid var(--ui-border)}
+.person-finding-list:empty{border:0}
+.person-finding{padding:14px 0;border-top:1px solid var(--ui-border);overflow-wrap:anywhere}
+.person-finding-meta{margin:0 0 3px;font-variant-numeric:tabular-nums}
+.person-finding h4{margin:0;font-size:16px;line-height:1.4}
+.person-finding h4 a{text-decoration:none}.person-finding h4 a:hover{text-decoration:underline}
+.person-finding-roles,.person-evidence{display:flex;gap:2px 16px;flex-wrap:wrap;margin:6px 0;font-size:13px}
+.person-finding-roles div{display:flex;flex-wrap:wrap;gap:0 5px}
+.person-finding-roles dt{color:var(--ui-secondary)}.person-finding-roles dd{margin:0;font-weight:600}
+.person-finding-body{margin:6px 0;white-space:pre-wrap;max-width:80ch}
+.person-findings button{cursor:pointer}
+@media(max-width:520px){.person-sections{gap:4px 12px}.person-sections a{gap:5px}.person-finding-tools select{max-width:100%}.person-finding-tools label{min-width:0}}
+.person-preview{position:fixed;z-index:110;width:min(320px,calc(100vw - 16px));padding:12px 14px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);color:var(--ui-text);box-shadow:0 8px 24px rgb(0 0 0 / .18);font-size:13px;overflow-wrap:anywhere}
+.person-preview strong{font-size:15px}.person-preview dl{margin:8px 0}.person-preview dl div{display:flex;justify-content:space-between;gap:12px}.person-preview dt{color:var(--ui-secondary)}.person-preview dd{margin:0;text-align:right}.person-preview p{margin:6px 0 0}
+.people-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-size:13px}
+.ask-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ask-tabs button{cursor:pointer}.ask-tabs button[aria-pressed=true]{border-color:var(--ui-accent);font-weight:650}
+.ask-list{list-style:none;padding:0}.ask-card{padding:14px 0;border-top:1px solid var(--ui-border);overflow-wrap:anywhere}.ask-card h2{font-size:16px;margin:4px 0}.ask-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.ask-top select{padding:3px 6px;font-size:13px}.ask-card blockquote{margin:8px 0;padding-left:12px;border-left:2px solid var(--ui-border)}.check-label{display:flex!important;align-items:center;gap:7px}.check-label input{width:auto}
+@media(max-width:650px){.browse-controls label{min-width:0;max-width:100%}.browse-controls select{width:100%;min-width:0}}
+</style><style>:root[data-palette="ink-slate"]{--ui-bg:#F7F8FA;--ui-surface:#FFFFFF;--ui-text:#1B2330;--ui-secondary:#5F6B7A;--ui-border:#DDE2E8;--ui-accent:#526782}@media(prefers-color-scheme:dark){:root[data-palette="ink-slate"]{--ui-bg:#12161C;--ui-surface:#1B212A;--ui-text:#E6EAF0;--ui-secondary:#96A1B0;--ui-border:#2C3541;--ui-accent:#A4B2C5}}:root[data-palette="warm-paper"]{--ui-bg:#F3EDE3;--ui-surface:#FFFCF6;--ui-text:#251C15;--ui-secondary:#625143;--ui-border:#D2C2AE;--ui-accent:#865022}@media(prefers-color-scheme:dark){:root[data-palette="warm-paper"]{--ui-bg:#191612;--ui-surface:#28221B;--ui-text:#F5EBDD;--ui-secondary:#C5B6A3;--ui-border:#534638;--ui-accent:#D1A06B}}:root[data-palette="graphite-plum"]{--ui-bg:#F6F5F8;--ui-surface:#FFFFFF;--ui-text:#211E29;--ui-secondary:#6A6475;--ui-border:#E1DEE8;--ui-accent:#766185}@media(prefers-color-scheme:dark){:root[data-palette="graphite-plum"]{--ui-bg:#16141B;--ui-surface:#201D27;--ui-text:#E9E6F0;--ui-secondary:#A19AAE;--ui-border:#342F3F;--ui-accent:#B6A8C3}}:root[data-palette="charcoal"]{--ui-bg:#F7F7F6;--ui-surface:#FFFFFF;--ui-text:#272727;--ui-secondary:#646464;--ui-border:#DEDEDC;--ui-accent:#5C6268}@media(prefers-color-scheme:dark){:root[data-palette="charcoal"]{--ui-bg:#181919;--ui-surface:#222424;--ui-text:#E0E1DF;--ui-secondary:#A6AAA8;--ui-border:#383B3A;--ui-accent:#B6BEBA}}:root[data-palette="harbor-blue"]{--ui-bg:#F2F6FB;--ui-surface:#FFFFFF;--ui-text:#122A43;--ui-secondary:#45617B;--ui-border:#BFCFE0;--ui-accent:#245F9E}@media(prefers-color-scheme:dark){:root[data-palette="harbor-blue"]{--ui-bg:#101927;--ui-surface:#17283D;--ui-text:#F0F4F9;--ui-secondary:#B1C0D2;--ui-border:#344B63;--ui-accent:#83B6E7}}:root[data-palette="original-green"]{--ui-bg:#F5F4EE;--ui-surface:#FFFFFF;--ui-text:#203832;--ui-secondary:#52665C;--ui-border:#D5DED3;--ui-accent:#205C47}@media(prefers-color-scheme:dark){:root[data-palette="original-green"]{--ui-bg:#111D19;--ui-surface:#1B3028;--ui-text:#E5F0E8;--ui-secondary:#A8C2B3;--ui-border:#3C5A4C;--ui-accent:#83C9A6}}:root{color-scheme:light dark;--ui-bg:#F7F8FA;--ui-surface:#FFFFFF;--ui-text:#1B2330;--ui-secondary:#5F6B7A;--ui-border:#DDE2E8;--ui-accent:#526782}@media(prefers-color-scheme:dark){:root{--ui-bg:#12161C;--ui-surface:#1B212A;--ui-text:#E6EAF0;--ui-secondary:#96A1B0;--ui-border:#2C3541;--ui-accent:#A4B2C5}}
+:root{--ink:var(--ui-text);--muted:var(--ui-secondary);--paper:var(--ui-bg);--line:var(--ui-border);--deep:var(--ui-accent);--tint:var(--ui-bg);--white:var(--ui-surface)}
+.site-nav .appearance{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--ui-secondary);font-size:12px}.site-nav .appearance select{font:inherit;padding:4px 6px;width:auto;margin:0;border:1px solid var(--ui-border);max-width:155px}.notice,.tag.hold{background:var(--ui-surface);color:var(--ui-secondary);border-color:var(--ui-border)}#profile{background:var(--ui-surface)}header p,.section-title,.pagination .page-summary{color:var(--ui-secondary)}.intro-person.matched-role{background:var(--ui-bg);box-shadow:0 0 0 1px var(--ui-border)}button[aria-pressed="true"],.pagination button[aria-current="page"]{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-accent);box-shadow:inset 0 -2px var(--ui-accent)}
+body,h1,h2,h3,button,input,select,textarea{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1{font-size:clamp(26px,3vw,34px);line-height:1.2;font-weight:550}
+.site-nav{margin:0;gap:8px 18px;padding-top:8px;padding-bottom:8px}.site-nav a{padding:4px 0}
+button{font-size:13px;line-height:18px;padding:3px 7px;min-height:26px;margin:0;border-radius:5px}.toolbar .tabs{gap:4px;margin:6px 0;align-items:center}.toolbar .tabs button{flex:0 0 auto;width:auto;height:auto;padding:2px 7px;min-height:24px;line-height:18px}.toolbar{padding:10px}.tabs,.decisions{gap:4px}.intro-controls{gap:4px 7px;margin-top:8px}.intro-controls button,.decisions>button{flex:0 0 auto;width:auto;padding:2px 7px;min-height:24px}.pagination{gap:4px;margin:8px 0}.pagination button{flex:0 0 auto;min-width:26px;min-height:26px;padding:2px 6px;font-size:13px}.person-popup button{min-height:30px}.preview-links{gap:8px}.preview-links a{padding:6px 10px}
+/* Review switches are text tabs, not boxed action buttons. */
+nav[aria-label="Review views"]{gap:12px;margin:8px 0 10px}
+.toolbar .tabs[aria-label="Finding category"]{gap:10px;margin:4px 0 2px;padding:0;align-items:center}
+nav[aria-label="Review views"]>button,.toolbar .tabs[aria-label="Finding category"]>button{flex:0 0 auto;width:auto;height:auto;min-height:24px;margin:0;padding:2px 1px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:var(--ui-secondary);box-shadow:none;font-size:13px;line-height:19px;font-weight:400}
+nav[aria-label="Review views"]>button[aria-pressed="true"],.toolbar .tabs[aria-label="Finding category"]>button[aria-pressed="true"]{border-bottom-color:var(--ui-accent);background:transparent;color:var(--ui-text);box-shadow:none}
+nav[aria-label="Review views"]>button:hover,.toolbar .tabs[aria-label="Finding category"]>button:hover{color:var(--ui-text);border-bottom-color:var(--ui-secondary)}
+nav[aria-label="Review views"]>button:focus-visible,.toolbar .tabs[aria-label="Finding category"]>button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+.toolbar .filter-options{margin-top:2px}.toolbar .more-filters>summary{line-height:24px}
+/* Pagination is a quiet position control, with no raised button treatment. */
+.pagination{gap:3px;margin:10px 0;font-variant-numeric:tabular-nums}
+.pagination .page-summary{margin-right:9px;font-size:12px}
+.pagination button{min-width:26px;min-height:26px;padding:2px 6px;border:0;border-radius:3px;background:transparent;color:var(--ui-secondary);box-shadow:none;font-size:13px;line-height:20px;font-weight:400}
+.pagination button[aria-current="page"]{border:0;border-radius:3px;background:var(--ui-surface);color:var(--ui-text);box-shadow:none;font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pagination button:hover:not(:disabled){background:var(--ui-surface);color:var(--ui-text)}
+.pagination button:disabled{opacity:.45;cursor:default}
+.pagination .page-gap{padding:0 3px;color:var(--ui-secondary)}
+.pagination button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+@media(pointer:coarse){button,.toolbar .tabs button,.pagination button,.person-popup button,nav[aria-label="Review views"]>button,.toolbar .tabs[aria-label="Finding category"]>button{min-height:44px}.toolbar .tabs[aria-label="Finding category"]{gap:12px}}
+
+html{scroll-behavior:smooth}body,.index-page{background:var(--ui-bg);color:var(--ui-text)}
+a{color:var(--ui-accent)}h1,h2,h3{font-weight:550;letter-spacing:-.02em}h1{line-height:1.2}h2,h3{scroll-margin-top:80px}
+body>header{background:var(--ui-bg)}.card,.wiki-sidebar,select,input,textarea{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border)}
+.muted,footer,.index-page .lead,.index-page .card p,.index-page .status-note{color:var(--ui-secondary)}
+.project-nav,header>nav[aria-label="Project navigation"],footer>nav[aria-label="Project navigation"]{display:none}
+.site-nav{position:sticky;top:0;z-index:100;background:var(--ui-surface);border-bottom:1px solid var(--ui-border);display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px max(20px,calc((100vw - 1200px)/2));font:14px/1.4 system-ui,sans-serif}
+.site-nav a{text-decoration:none;white-space:nowrap;color:var(--ui-secondary);padding:4px 0}.site-nav a[aria-current]{color:var(--ui-text);font-weight:650;border-bottom:2px solid var(--ui-accent)}.site-nav a:hover{text-decoration:underline}.site-nav small{margin-left:auto;color:var(--ui-secondary);font-size:11px;white-space:nowrap}
+.site-nav a:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:4px}
+.design-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;max-width:1120px;margin:24px auto;padding:0 24px}.design-layout main{padding:0;margin:0;min-width:0}.design-toc{position:sticky;top:85px;align-self:start;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface);padding:16px}.design-toc a{display:block;padding:7px 0;font-size:14px}.design-layout section{margin:24px 0}.design-layout li{margin:10px 0}.design-layout .intro{font-size:17px;color:var(--ui-secondary);max-width:65ch}.design-layout main>h1{margin-top:0}.preview-links{display:flex;gap:12px;flex-wrap:wrap}.preview-links a{border:1px solid var(--ui-border);padding:6px 10px;border-radius:7px}.wiki-sidebar{top:85px;max-height:calc(100vh - 105px)}
+@media(max-width:700px){.site-nav{position:static;padding:10px 16px;gap:6px 16px}.site-nav small{margin-left:0}.design-layout{display:block;padding:0 16px}.design-toc{position:static;margin-bottom:24px}.design-toc a{display:inline-block;margin-right:16px}.wiki-sidebar{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Destinations live at one level; local finding/reconnect filters remain visible. */
+.network-browse[aria-label="Browse network"],.browse-nav[aria-label="Browse network"]{display:none}
+.site-nav .site-more{position:relative;margin:0;font-size:13px;color:var(--ui-secondary)}
+.site-nav .site-more>summary{cursor:pointer;font-weight:400;padding:5px 0}
+.site-nav .site-more-links{position:absolute;top:100%;left:0;z-index:102;display:grid;gap:4px;padding:10px 14px;min-width:170px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:6px}
+.site-nav .site-more-links a{display:block;padding:5px 0}
+.site-nav .site-more>summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+@media(max-width:700px){.site-nav .site-more-links{position:static;margin-top:5px}.site-nav{gap:4px 14px}}
+</style></head><body><nav class="site-nav" aria-label="Main navigation"><a href="Review.html">Findings</a><a href="People.html">People</a><a href="Requests.html">Asks &amp; to-dos</a><a href="Lists.html">Lists</a><a href="Networks.html">Networks</a><a href="Goals.html">Goals</a><a href="Projects.html">Projects &amp; ideas</a><details class="site-more"><summary>More</summary><div class="site-more-links"><a href="Integration.html">Integration</a><a href="index.html">Project index</a><a href="design.html">Design notes</a></div></details><label class="appearance">Palette <select id="palette-choice"><option value="ink-slate">Ink & Slate</option><option value="warm-paper">Warm Paper</option><option value="graphite-plum">Graphite Plum</option><option value="charcoal">Charcoal</option><option value="harbor-blue">Harbor Blue</option><option value="original-green">Original Green</option></select></label></nav>
+<header><a href="index.html">Project index</a><h1>Memberships</h1><p>People chosen for a purpose, such as an invitation, and rosters saved from a source.</p><nav class="browse-nav" aria-label="Browse network"><a href="Review.html">Findings</a><a href="People.html">People</a><a href="Requests.html">Asks &amp; to-dos</a><a href="Lists.html">Lists</a><a href="Networks.html">Networks</a><a href="Goals.html">Goals</a><a href="Projects.html">Projects &amp; ideas</a><a href="Integration.html">Integration</a></nav></header>
+<main id="main"><style>.folder-tree {background:var(--ui-surface,Canvas);color:var(--ui-text,CanvasText);border:1px solid var(--ui-border,#aab3be);border-radius:.55rem;padding:.4rem .8rem;margin:.5rem 0 1rem}
+.folder-tree[hidden],.folder-tree:empty,[data-catalog-flat][hidden]{display:none!important}
+.folder-tree details {padding:.13rem 0;border:0;background:transparent;margin:0}
+.folder-tree summary,.folder-editor summary,.folder-exports summary{cursor:pointer;width:fit-content}
+.folder-tree summary {font-weight:550;padding:.25rem .2rem;line-height:1.4}
+.folder-tree summary small {display:inline;color:var(--ui-secondary,GrayText);font-weight:400;font-variant-numeric:tabular-nums;margin-inline-start:.5rem}
+.folder-contents {margin-inline-start:.5rem;padding-inline-start:.8rem;border-inline-start:1px solid var(--ui-border,#aab3be)}
+.folder-tree ul {margin:.1rem 0 .4rem;padding:0;list-style:none}
+.folder-tree li {display:flex;gap:.3rem 1rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:.3rem .25rem}
+.folder-tree li small,.folder-editor small,.folder-exports {color:var(--ui-secondary,GrayText)}
+.folder-editor {margin:.5rem 0 1rem}.folder-editor label,.folder-editor small {display:block;margin:.4rem 0}
+.folder-editor input{display:block;width:min(100%,36rem)}.folder-editor button{margin:.2rem .4rem .2rem 0}
+.folder-exports{font-size:.86rem;margin:.5rem 0}.folder-exports a{margin-inline-end:.6rem}
+
+.folder-tree li.parent-collection {display:block}.folder-editor select,#collection-folder {max-width:min(100%,22rem)}
+
+.browse-controls label:has(#collection-folder){grid-template-columns:minmax(0,1fr);max-width:100%}#collection-folder{min-width:0;width:100%}.folder-editor select{width:min(100%,36rem);min-width:0}
+.folder-tree li a,.folder-tree summary{overflow-wrap:anywhere}
+
+.included-lists{background:var(--ui-surface,Canvas);border:1px solid var(--ui-border,#aab3be);border-radius:.5rem;padding:.7rem 1rem;margin:1rem 0;min-width:0}
+.included-lists h3{font-size:1rem;margin:0 0 .4rem}.included-lists details{margin:0;background:none;border:0;padding:0}
+.included-cards article{margin:0 0 .45rem;padding:.4rem 0;border-bottom:1px solid var(--ui-border,#aab3be)}
+.included-cards summary,.included-picker>summary{cursor:pointer;width:fit-content;overflow-wrap:anywhere}.included-cards summary{font-weight:550}
+.included-cards small,.included-picker label{font-size:.85em;color:var(--ui-secondary,GrayText)}.included-cards summary small,.included-preview li small{margin-inline-start:.5rem;font-weight:400}
+.included-preview,.included-actions{margin:.35rem 0 .25rem 1rem}.included-preview ul{margin:.2rem 0;padding-inline-start:1.2rem}
+.included-actions{display:flex;align-items:center;gap:1rem;font-size:.85em;flex-wrap:wrap}.included-actions button{font:inherit;cursor:pointer}
+.included-picker label{display:block;margin:.4rem 0}.included-picker :is(input,select){display:block;max-width:100%;width:min(100%,32rem);min-width:0}.included-feedback:empty{display:none}
+
+.included-cards article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.3rem .8rem}.included-actions{margin:0;white-space:nowrap}
+.included-origin,.included-cards details>button{display:block;margin:.35rem 0 .25rem 1rem}.included-cards details>button{font-size:.85em;cursor:pointer}
+.included-cards article:has(details[open]){display:block;position:relative}.included-cards details[open]>summary{margin-inline-end:6rem}.included-cards article:has(details[open])>.included-actions{position:absolute;inset-inline-end:0;top:.4rem}
+</style><script>/* Folders organize collection records only. Roster membership remains source-owned. */
+window.CollectionFolders = (() => {
+  const element = (tag, text) => {
+    const item = document.createElement(tag);
+    if (text !== undefined) item.textContent = text;
+    return item;
+  };
+  const clean = value => String(value || '').split('/').map(s => s.trim()).filter(Boolean);
+  const encode = path => JSON.stringify(path);
+  const prefix = (path, parent) => parent.every((part, i) => path[i] === part);
+  const ordered = (a, b) => a.localeCompare(b, undefined, {numeric: true});
+  function attach({records, storageKey, initialPath, href, caption, preview, onChange}) {
+    const collapsed=new Set(), paths = new Map(), parents=new Map(), byId=new Map(records.map(r=>[r.id,r])), expanded = new Set();
+    const kind=r=>r.type==='network'||r.kind==='network'?'network':'list';
+    // Folder disclosures are per-view preferences. Searching never writes them.
+    const disclosureKey=storageKey+'.disclosures';
+    try{
+      const saved=JSON.parse(localStorage.getItem(disclosureKey)||'{}');
+      for(const [key,open] of Object.entries(saved))if(typeof open==='boolean')(open?expanded:collapsed).add(key);
+    }catch{}
+    function rememberFolder(key,open){
+      (open?expanded:collapsed).add(key);(open?collapsed:expanded).delete(key);
+      try{
+        const prefs=Object.create(null);
+        for(const k of expanded)if(!k.startsWith('record:'))prefs[k]=true;
+        for(const k of collapsed)prefs[k]=false;
+        localStorage.setItem(disclosureKey,JSON.stringify(prefs));
+      }catch{}
+    }
+    let storageAvailable = true, refs=new Map();
+    try {
+      const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      for (const pair of raw) {
+        if (Array.isArray(pair) && typeof pair[0] === 'string' && Array.isArray(pair[1]) && pair[1].every(s => typeof s === 'string')) paths.set(pair[0], pair[1]);
+      }
+      const saved=JSON.parse(localStorage.getItem(storageKey+'.parents')||'[]');
+      for(const [id,parent] of saved){
+        if(!validParent(id,parent))continue;
+        parents.set(id,parent);
+      }
+      refs=readLinks();
+    } catch {storageAvailable = false;}
+    function ancestors(id){
+      const found=[], seen=new Set([id]);
+      for(let parent=parents.get(id);byId.has(parent)&&!seen.has(parent);parent=parents.get(parent)){
+        found.unshift(byId.get(parent));seen.add(parent);
+      }
+      return found;
+    }
+    function validParent(id,parent){
+      return id!==parent && byId.has(id) && byId.has(parent) && kind(byId.get(id))===kind(byId.get(parent)) && !ancestors(parent).some(a=>a.id===id);
+    }
+    const pathOf = r => {const root=ancestors(r.id)[0]||r; return paths.get(root.id)||initialPath(root);};
+    const folder = document.getElementById('collection-folder'), view = document.getElementById('collection-view'), pane = document.getElementById('folder-tree');
+    const locationKey = path => path.join(' / ');
+    const choices = () => {
+      const options = new Map();
+      for (const r of records) {
+        const path = pathOf(r);
+        path.forEach((_, i) => {const prefix = path.slice(0,i+1); options.set(encode(prefix), locationKey(prefix));});
+      }
+      return [...options].sort((a,b) => ordered(a[1],b[1]));
+    };
+    function fillSelect() {
+      const old = folder.value; folder.replaceChildren(new Option('All folders', ''));
+      for (const [value, label] of choices()) folder.add(new Option(label, value));
+      folder.value = old; if (folder.selectedIndex < 0) folder.value = '';
+    }
+    fillSelect();
+    function restore(state) {
+      view.value = state.view === 'folders' ? 'folders' : 'table';
+      folder.value = state.folder || '';
+      if (folder.selectedIndex < 0) folder.value = '';
+    }
+    for (const control of [folder, view]) control.addEventListener('change', () => onChange({folder:folder.value,view:view.value}));
+    function within(r) {return !folder.value || prefix(pathOf(r), JSON.parse(folder.value));}
+    function render(rows, searching) {
+      pane.replaceChildren(); pane.hidden = view.value !== 'folders'; if (pane.hidden || !rows.length) return;
+      const root = {children:new Map(), items:[], path:[], count:0};
+      const visibleIds=new Set(rows.map(r=>r.id)), children=new Map(), top=new Map();
+      for(const r of rows){
+        const chain=[...ancestors(r.id),r];top.set(chain[0].id,chain[0]);
+        for(let i=1;i<chain.length;i++){
+          if(!children.has(chain[i-1].id))children.set(chain[i-1].id,new Map());
+          children.get(chain[i-1].id).set(chain[i].id,chain[i]);
+        }
+        let node=root;
+        for(const name of pathOf(r)){
+          if(!node.children.has(name))node.children.set(name,{children:new Map(),items:[],path:[...node.path,name],count:0});
+          node=node.children.get(name);node.count++;
+        }
+      }
+      for(const r of top.values()){
+        let node=root;for(const name of pathOf(r))node=node.children.get(name);node.items.push(r);
+      }
+      function recordRow(r){
+        const row=element('li'), a=element('a',r.name);a.href=href(r);
+        const info=element('small',visibleIds.has(r.id)?caption(r):'Parent collection');
+        const kids=children.get(r.id);
+        if(!kids){row.append(a,info);return row;}
+        row.className='parent-collection';
+        const detail=element('details'),summary=element('summary'),num=element('small',kids.size+' nested');
+        summary.append(a,num);detail.append(summary);row.append(detail);
+        const body=element('div');body.className='folder-contents';detail.append(body);
+        body.append(info);
+        const list=element('ul');body.append(list);
+        for(const child of kids.values())list.append(recordRow(child));
+        detail.open=Boolean(searching||folder.value)||expanded.has('record:'+r.id);
+        detail.addEventListener('toggle',()=>{if(!searching&&!folder.value){if(detail.open)expanded.add('record:'+r.id);else expanded.delete('record:'+r.id);}});
+        return row;
+      }
+      function populate(host, node) {
+        for (const [name, child] of [...node.children].sort(([a],[b])=>ordered(a,b))) {
+          const detail=element('details'), summary=element('summary'), count=element('small',child.count.toLocaleString());
+          count.setAttribute('aria-label',child.count+' collections');
+          summary.append(document.createTextNode(name+' '),count); detail.append(summary); host.append(detail);
+          const body=element('div'); body.className='folder-contents'; detail.append(body);
+          let loaded=false;
+          const fill=()=>{if(!loaded){loaded=true;populate(body,child);}};
+          const key=encode(child.path), auto=Boolean(searching || folder.value);
+          const initial=node===root && (name.toLocaleLowerCase()==='atlas'||node.children.size===1);
+          detail.open=auto || expanded.has(key) || (initial&&!collapsed.has(key));
+          let priorOpen=detail.open;
+          if(detail.open)fill();
+          detail.addEventListener('toggle',()=>{if(detail.open)fill();if(detail.open!==priorOpen&&!auto)rememberFolder(key,detail.open);priorOpen=detail.open;});
+        }
+        if (node.items.length) {
+          const list=element('ul');
+          for(const r of node.items)list.append(recordRow(r));
+          host.append(list);
+        }
+      }
+      populate(pane,root);
+    }
+    function validLinks(host, ids){
+      return Array.isArray(ids)&&ids.length<=byId.size&&new Set(ids).size===ids.length&&ids.every(id=>
+        id!==host && byId.has(host) && byId.has(id) && kind(byId.get(host))===kind(byId.get(id)));
+    }
+    function readLinks(){
+      const parsed=JSON.parse(localStorage.getItem(storageKey+'.references')||'[]');
+      if(!Array.isArray(parsed))throw Error('Invalid saved list references');
+      return new Map(parsed.filter(pair=>Array.isArray(pair)&&pair.length===2&&validLinks(pair[0],pair[1])));
+    }
+    function references(host){
+      const plural=kind(host)==='network'?'networks':'lists', noun=kind(host), limit=5;
+      const area=element('section'),heading=element('h3','Included '+plural),cards=element('div');
+      const chooser=element('details'),open=element('summary','Add existing '+noun),search=element('input'),pick=element('select');
+      const searchLabel=element('label','Find a '+noun),pickerLabel=element('label','Available '+plural),add=element('button','Include '+noun);
+      const hint=element('p','An included '+noun+' shows its original roster here. Your own roster and its count stay the same.');
+      const msg=element('p'); msg.setAttribute('role','status');
+      area.className='included-lists';cards.className='included-cards';chooser.className='included-picker';msg.className='included-feedback';
+      hint.className='muted';search.type='search';search.autocomplete='off';search.maxLength=160;add.type='button';
+      searchLabel.append(search);pickerLabel.append(pick);chooser.append(open,searchLabel,pickerLabel,add);
+      area.append(heading,cards,chooser,msg);
+      const ids=()=>refs.get(host.id)||[];
+      const normalized=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+      function options(){
+        const query=normalized(search.value).trim().split(/\s+/).filter(Boolean);
+        const selected=pick.value,linked=new Set(ids());
+        const options=records.filter(r=>r.id!==host.id&&!linked.has(r.id)&&kind(r)===noun&&query.every(w=>normalized(r.name+' '+(r.description||r.category||'')).includes(w))).sort((a,b)=>ordered(a.name,b.name));
+        pick.replaceChildren(new Option(options.length?'Choose a '+noun:'No matching '+plural,''));
+        for(const r of options)pick.add(new Option(r.name,r.id));
+        pick.value=options.some(r=>r.id===selected)?selected:options.length===1?options[0].id:'';
+        add.disabled=!pick.value;
+      }
+      function change(id,insert){
+        try{
+          const next=readLinks(),old=next.get(host.id)||[];
+          const result=insert?[...new Set([...old,id])]:old.filter(k=>k!==id);
+          if(!validLinks(host.id,result))throw Error('That '+noun+' is unavailable.');
+          if(result.length)next.set(host.id,result);else next.delete(host.id);
+          localStorage.setItem(storageKey+'.references',JSON.stringify([...next]));refs=next;
+        }catch{msg.textContent='Your change could not be saved in this browser.';return false;}
+        window.dispatchEvent(new Event('collection-references-changed'));updateExports();return true;
+      }
+      const openIds=new Set();
+      function draw(){
+        cards.replaceChildren();
+        if(!ids().length){cards.append(hint);return;}
+        for(const id of ids()){
+          const target=byId.get(id);if(!target)continue;
+          const card=element('article'),detail=element('details'),label=element('summary',target.name),count=element('small',caption(target));
+          const source=element('small','Included '+noun+' · '+locationKey(pathOf(target)));source.className='included-origin';
+          const original=element('a','Open original'),actions=element('div'),remove=element('button','Remove from here'),content=element('div');
+          label.append(document.createTextNode(' '),count);detail.append(label,source,content,remove);card.append(detail,actions);cards.append(card);
+          content.className='included-preview';actions.className='included-actions';remove.type='button';
+          original.href=href(target);original.setAttribute('aria-label','Open original '+target.name);
+          remove.setAttribute('aria-label','Remove '+target.name+' from here');actions.append(original);
+          let loading=false,loaded=false;
+          async function fetchPreview(){
+            if(loading||loaded)return;loading=true;content.replaceChildren(element('p','Loading original roster…'));
+            try{
+              const result=await preview(target,limit);
+              if(!area.isConnected)return;
+              const names=result.rows.slice(0,limit),list=element('ul');content.replaceChildren();
+              for(const r of names){const li=element('li',r.name);if(r.detail)li.append(element('small',r.detail));list.append(li);}
+              if(names.length)content.append(list);
+              const foot=names.length?'Showing '+names.length+' of '+result.total+' '+(result.unit||'roster entries')+'.':(result.empty||'No eligible roster entries are available.');
+              content.append(element('small',foot));loaded=true;
+            }catch{
+              content.replaceChildren(element('span','The original roster could not be loaded. '));
+              const retry=element('button','Retry preview');retry.type='button';retry.addEventListener('click',fetchPreview);content.append(retry);
+            }finally{loading=false;}
+          }
+          detail.open=openIds.has(id);
+          detail.addEventListener('toggle',()=>{if(detail.open){openIds.add(id);fetchPreview();}else openIds.delete(id);});
+          remove.addEventListener('click',()=>{
+            if(!change(id,false))return;openIds.delete(id);draw();options();open.focus();msg.textContent=target.name+' was removed from this page. Its original is unchanged.';
+          });
+        }
+      }
+      add.addEventListener('click',()=>{
+        const id=pick.value;if(!id||!change(id,true))return;
+        openIds.add(id);msg.textContent=byId.get(id).name+' is included here.';chooser.open=false;search.value='';draw();options();
+        cards.querySelectorAll('summary')[ids().indexOf(id)]?.focus();
+      });
+      search.addEventListener('input',options);pick.addEventListener('change',()=>add.disabled=!pick.value);
+      draw();options();return area;
+    }
+
+    function editor(r) {
+      const wrap=element('details'),summary=element('summary',kind(r)==='network'?'Organize network':'Organize list'),label=element('label','Folder path'),input=element('input'),hint=element('small'),save=element('button','Save folder'),reset=element('button','Use suggested folder'),msg=element('span');
+      wrap.className='folder-editor';
+      input.type='text';input.maxLength=240;input.value=locationKey(pathOf(r));input.autocomplete='off';label.append(input);save.type=reset.type='button';
+      hint.textContent='Separate levels with /. Suggested folder: '+locationKey(initialPath(r))+'. Changes are saved in this browser.';
+      msg.setAttribute('role','status');
+      const parentLabel=element('label',kind(r)==='network'?'Parent network':'Parent list'),parent=element('select'),parentSave=element('button','Save parent');
+      parent.append(new Option('None — top level',''));parentSave.type='button';
+      for(const candidate of records.filter(c=>validParent(r.id,c.id)).sort((a,b)=>ordered(a.name,b.name)))parent.add(new Option(candidate.name,candidate.id));
+      parent.value=parents.get(r.id)||'';parentLabel.append(parent);
+      const family=element('p'),note=element('small','Each collection keeps its own members and downloads. Nested collections follow their parent’s folder.');
+      const refreshFamily=()=>{
+        family.replaceChildren();const ancestor=byId.get(parents.get(r.id));
+        const add=(label,x)=>{const a=element('a',x.name);a.href=href(x);family.append(document.createTextNode(label),a);};
+        if(ancestor)add('Parent: ',ancestor);
+        const kids=records.filter(c=>parents.get(c.id)===r.id);kids.forEach((x,i)=>add(i?', ':(ancestor?' · ':'')+'Nested: ',x));
+        family.hidden=!ancestor&&!kids.length;input.disabled=save.disabled=reset.disabled=Boolean(ancestor);input.value=locationKey(pathOf(r));
+      };
+      refreshFamily();
+      parentSave.addEventListener('click',()=>{
+        const id=parent.value;if(id&&!validParent(r.id,id)){msg.textContent='A collection cannot be nested under itself or its descendants.';return;}
+        const next=new Map(parents);if(id)next.set(r.id,id);else next.delete(r.id);
+        try{localStorage.setItem(storageKey+'.parents',JSON.stringify([...next]));}catch{msg.textContent='Browser storage is unavailable. Your change was not saved.';return;}
+        if(id)parents.set(r.id,id);else parents.delete(r.id);fillSelect();refreshFamily();onChange({folder:folder.value,view:view.value},true);msg.textContent=id?'Parent saved.':'Moved to the top level.';
+      });
+      const update=(clear)=>{
+        const parts=clean(input.value);
+        if(!clear && (!parts.length || parts.length>12 || parts.some(s=>s.length>80))){msg.textContent='Enter 1–12 folder names, up to 80 characters each.';return;}
+        const next=new Map(paths); if(clear)next.delete(r.id);else next.set(r.id,parts);
+        try {
+          localStorage.setItem(storageKey,JSON.stringify([...next])); storageAvailable=true;
+        }catch{msg.textContent='Browser storage is unavailable. Your folder was not saved.';return;}
+        if(clear)paths.delete(r.id);else paths.set(r.id,parts);
+        input.value=locationKey(pathOf(r));fillSelect();onChange({folder:folder.value,view:view.value},true);msg.textContent=clear?'Suggested folder restored.':'Folder saved.';
+      };
+      save.addEventListener('click',()=>update(false));reset.addEventListener('click',()=>update(true));
+      input.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.isComposing){e.preventDefault();update(false);}});
+      wrap.append(summary,family,parentLabel,parentSave,note,label,hint,save,reset,msg);
+      if(!storageAvailable)msg.textContent='Browser storage may be unavailable.';
+      return wrap;
+    }
+    const exports=document.getElementById('folder-exports'); const urls=[];
+    function updateExports(){
+      if(!exports)return;
+      while(urls.length)URL.revokeObjectURL(urls.pop());
+      const rows=records.map(r=>({id:r.id,name:r.name,folder_path:pathOf(r),custom_folder_path:paths.get(r.id)||null,parent_id:parents.get(r.id)||null,custom:paths.has(r.id),included_ids:refs.get(r.id)||[]}));
+      const csv=s=>'"'+String(s).replaceAll('"','""')+'"';
+      const content={json:JSON.stringify(rows,null,2),csv:'id,name,folder_path,parent_id,custom,included_ids\r\n'+rows.map(r=>[r.id,r.name,locationKey(r.folder_path),r.parent_id||'',r.custom,JSON.stringify(r.included_ids)].map(csv).join(',')).join('\r\n')};
+      for (const a of exports.querySelectorAll('[download]')){const ext=a.dataset.format,url=URL.createObjectURL(new Blob([content[ext]],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.href=url;urls.push(url);}
+    }
+    // Restore only organization for recognized records. Rosters stay source-owned.
+    if(exports){
+      const restoreFiles=element('details'),summary=element('summary','Restore organization from JSON');
+      const help=element('p','Choose a previously downloaded index. Applying it updates these lists or networks on this browser. Members are unchanged.');
+      const input=element('input'),apply=element('button','Apply organization'),status=element('span');
+      input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label','Organization JSON file');
+      apply.type='button';apply.disabled=true;status.setAttribute('role','status');
+      restoreFiles.append(summary,help,input,apply,status);exports.append(restoreFiles);
+      let pending=null;
+      const validate=rows=>{
+        if(!Array.isArray(rows)||!rows.length||rows.length>byId.size)throw Error('Use a JSON index downloaded from this collection view.');
+        const nextPaths=new Map(paths),nextParents=new Map(parents),nextRefs=new Map(refs),seen=new Set();
+        for(const row of rows){
+          if(!row||!byId.has(row.id)||seen.has(row.id))throw Error('The index contains an unknown or duplicate collection. Open the matching view and try again.');
+          seen.add(row.id);
+          if(Object.hasOwn(row,'included_ids')){
+            if(!validLinks(row.id,row.included_ids))throw Error('An included collection is unknown, repeated, or invalid. No changes were applied.');
+            if(row.included_ids.length)nextRefs.set(row.id,[...row.included_ids]);else nextRefs.delete(row.id);
+          }
+          if(typeof row.custom!=='boolean'||!Object.hasOwn(row,'parent_id'))throw Error('The index is missing its organization fields.');
+          if(row.custom){
+            const path=row.custom_folder_path??row.folder_path;
+            if(!Array.isArray(path)||path.length<1||path.length>12||!path.every(s=>typeof s==='string'&&s.trim()===s&&s&&s.length<=80&&!s.includes('/')))throw Error('The index contains an invalid folder path.');
+            nextPaths.set(row.id,path);
+          }else nextPaths.delete(row.id);
+          const p=row.parent_id;
+          if(p===null)nextParents.delete(row.id);
+          else if(!byId.has(p)||kind(byId.get(p))!==kind(byId.get(row.id)))throw Error('A parent is missing or has the wrong collection type.');
+          else nextParents.set(row.id,p);
+        }
+        const checked=new Set();
+        for(const key of seen){
+          let k=key;const chain=new Set();
+          while(nextParents.has(k)&&!checked.has(k)){
+            if(chain.has(k))throw Error('The index would create a cycle. No changes were applied.');
+            chain.add(k);k=nextParents.get(k);
+          }
+          for(const id of chain)checked.add(id);
+        }
+        return {nextPaths,nextParents,nextRefs};
+      };
+      input.addEventListener('change',async()=>{
+        const file=input.files[0];pending=null;apply.disabled=true;status.textContent='';
+        if(!file)return;
+        try{
+          if(file.size>4000000)throw Error('Choose an index smaller than 4 MB.');
+          const rows=JSON.parse(await file.text());if(input.files[0]!==file)return;
+          validate(rows);pending=rows;apply.disabled=false;
+          status.textContent='Ready to apply organization for '+rows.length+' collections.';
+        }catch(e){status.textContent=e instanceof SyntaxError?'This file does not contain valid JSON.':e.message;}
+      });
+      apply.addEventListener('click',()=>{
+        if(!pending)return;
+        try{
+          const {nextPaths,nextParents,nextRefs}=validate(pending);
+          const batch=[[storageKey,nextPaths],[storageKey+'.parents',nextParents],[storageKey+'.references',nextRefs]];
+          const prior=batch.map(([key])=>localStorage.getItem(key));let written=0;
+          try{for(const [key,map] of batch){localStorage.setItem(key,JSON.stringify([...map]));written++;}}
+          catch(e){for(let i=0;i<written;i++){if(prior[i]===null)localStorage.removeItem(batch[i][0]);else localStorage.setItem(batch[i][0],prior[i]);}throw e;}
+          paths.clear();parents.clear();for(const [k,v] of nextPaths)paths.set(k,v);for(const [k,v] of nextParents)parents.set(k,v);refs=nextRefs;
+          fillSelect();onChange({folder:folder.value,view:view.value});
+          // Refresh an open roster editor as well, without navigating or changing its filters.
+          window.dispatchEvent(new Event('hashchange'));
+          updateExports();status.textContent='Organization restored for '+pending.length+' collections.';pending=null;apply.disabled=true;input.value='';
+        }catch(e){status.textContent='Could not restore organization. '+e.message;}
+      });
+    }
+    exports?.addEventListener('toggle',()=>{if(exports.open)updateExports();});
+    exports?.addEventListener('focusin',updateExports);
+    function lineage(r){
+      const parent=byId.get(parents.get(r.id));const kids=records.filter(c=>parents.get(c.id)===r.id);
+      if(!parent&&!kids.length)return null;
+      const note=element('small');if(parent){const a=element('a',parent.name);a.href=href(parent);note.append(document.createTextNode(kind(r)==='network'?'Subnetwork of ':'Sublist of '),a);}
+      if(kids.length)note.append(document.createTextNode((parent?' · ':'')+kids.length+(kind(r)==='network'?' subnetwork':' sublist')+(kids.length===1?'':'s')));
+      return note;
+    }
+    return {restore,render,editor,references,includedIds:hostId=>[...(refs.get(hostId)||[])],within,lineage,pathText:r=>locationKey([...pathOf(r),...ancestors(r.id).map(a=>a.name)]),updateExports};
+  }
+  return {attach};
+})();
+</script><p class="scope-note muted">Personal intent lists are separate from community membership. Source rosters remain available below.</p>
+<div class="browse-controls"><label>Search lists<input id="q" type="search" placeholder="Name, description, or folder" autocomplete="off"></label>
+<label>Show<select id="scope"><option value="all">All lists</option><option value="personal_list">Personal lists</option><option value="source_list">Source lists and cohorts</option></select></label>
+<label>Sort<select id="sort"><option value="name">Name A–Z</option><option value="count">Most listed people</option></select></label><label>View<select id="collection-view"><option value="table">Table</option><option value="folders">Hierarchy</option></select></label><label>Folder<select id="collection-folder"><option value="">All folders</option></select></label><button id="clear" type="button">Clear</button></div>
+<p id="count" class="muted" aria-live="polite"></p>
+<p id="personal-note" class="muted" hidden>No personal intent lists have been recorded in this projection yet. Dinner and reconnect suggestions do not become chosen invitees until you decide. <a href="Goals.html">Review your goals and candidate suggestions →</a></p>
+<p class="muted">Open a collection to organize it under a parent or move it to a folder. Use Hierarchy to browse nested collections.</p>
+<div id="folder-tree" class="folder-tree" aria-label="Collection folders" hidden></div><details id="folder-exports" class="folder-exports"><summary>Download or restore organization</summary><p>Includes every collection on this page and its folder. <a download="collection-folders.csv" data-format="csv">CSV</a><a download="collection-folders.json" data-format="json">JSON</a></p></details>
+<nav id="collection-pages" class="people-pager" aria-label="Collection pages"></nav>
+<div class="table-scroll" data-catalog-flat><table><caption id="catalog-caption">Available collections and source coverage</caption><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Documented members</th><th scope="col">Listed</th><th scope="col">My membership</th></tr></thead><tbody id="collection-rows"></tbody></table></div>
+<p id="empty" class="empty" hidden>No collections match. Clear the search or choose another scope.</p>
+<section id="collection-detail" class="person-detail" tabindex="-1" hidden><a id="close-detail" href="#">← All collections</a><h2 id="collection-name"></h2><p id="collection-description" class="muted"></p>
+<div id="folder-editor"></div><div id="included-collections"></div>
+<div class="browse-controls"><label>Search this roster<input id="member-q" type="search" placeholder="Name or recorded role" autocomplete="off"></label><label>Evidence<select id="member-kind"><option value="all">All listings</option><option value="MEMBER_OF">Documented members</option><option value="LISTED_IN">Related source listings</option></select></label></div>
+<p id="roster-downloads" hidden></p>
+<p id="member-status" class="muted" aria-live="polite"></p><button id="retry-roster" type="button" hidden>Retry loading</button>
+<nav id="member-pages-top" class="people-pager" aria-label="Roster pages"></nav>
+<div class="table-scroll"><table><thead><tr><th scope="col">Person</th><th scope="col">Recorded role</th><th scope="col">Evidence type</th><th scope="col">Source and dates</th></tr></thead><tbody id="member-rows"></tbody></table></div>
+<nav id="member-pages-bottom" class="people-pager" aria-label="Roster pages"></nav></section>
+<details id="source-catalog"><summary>All extracted source datasets</summary><p class="muted">Saved source rows can overlap. Catalog-only sources remain queued for source or privacy review.</p><div class="table-scroll"><table><thead><tr><th>Source</th><th>Saved rows</th><th>Projection</th></tr></thead><tbody id="inventory-rows"></tbody></table></div></details>
+<details><summary>How these records work</summary><p>Personal lists record your intent. Network memberships record a source-backed affiliation and its historical role. Other listings preserve related people without asserting membership. Each profile link shows its basis: documented source identity or a unique match after normalizing the full name. An unlinked row keeps its source identity. A capture date records when the source was saved.</p><p><a href="Integration.html">Integration status</a> · <a href="People.html">People</a></p></details></main><footer>Fictional demonstration · <a href="design.html">Data boundaries</a></footer><script id="browse-data" type="application/json">{"schema_version": 1, "observed_at": "2025-06-01T12:00:00Z", "inventory": [{"id": "fictional:workshop", "name": "Imaginary workshop hosts", "source_file": "fictional/workshop.csv", "source_rows": 2, "projection": "eligible_roster"}, {"id": "fictional:garden", "name": "Imaginary garden volunteers", "source_file": "fictional/garden.csv", "source_rows": 3, "projection": "eligible_roster"}, {"id": "fictional:festival", "name": "Imaginary festival planners", "source_file": "fictional/festival.csv", "source_rows": 3, "projection": "eligible_roster"}], "counts": {"collections": 6, "networks": 2, "source_lists": 3, "personal_lists": 1, "source_people": 7, "memberships": 10, "listings": 20, "canonical_links": 6, "source_rows": 10}, "limitations": ["Profile links use documented source identity or a unique normalized full-name match. Unlinked rows keep their source identity.", "Source observation dates do not establish current membership or a membership start date."], "collections": [{"id": "collection:e8b2158c95e7c68051c40ce6", "source_key": "network:Demo Arts Circle", "name": "Demo Arts Circle", "kind": "network", "description": "Fictional, explicitly recorded community memberships.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": true, "member_count": 4, "listing_count": 4, "linked_people": 4, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-e8b2158c95e7c68051c40ce6.js?v=ceb7ffe6ca5db5e1", "export": "person-profiles/exports/collections/rosters/collection-e8b2158c95e7c68051c40ce6"}, {"id": "collection:75f01be0a5905707ae7fa460", "source_key": "network:Demo Garden Guild", "name": "Demo Garden Guild", "kind": "network", "description": "Fictional, explicitly recorded community memberships.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": true, "member_count": 6, "listing_count": 7, "linked_people": 6, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-75f01be0a5905707ae7fa460.js?v=ce9d22f713a66669", "export": "person-profiles/exports/collections/rosters/collection-75f01be0a5905707ae7fa460"}, {"id": "collection:d36862497362bcd654ae87b1", "source_key": "dinner", "name": "Dinner invitations", "kind": "personal_list", "description": "Invented owner decision: considering an invitation. No invitation has been sent.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": false, "member_count": 0, "listing_count": 1, "linked_people": 1, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-d36862497362bcd654ae87b1.js?v=1ed0d5a924fe26c5", "export": "person-profiles/exports/collections/rosters/collection-d36862497362bcd654ae87b1"}, {"id": "collection:7fb18b612bda1f198a61062e", "source_key": "festival", "name": "Imaginary festival planners", "kind": "source_list", "description": "Invented source roster. It is separate from the owner’s personal intent.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": false, "member_count": 0, "listing_count": 3, "linked_people": 3, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-7fb18b612bda1f198a61062e.js?v=829bd992b1ec77c4", "export": "person-profiles/exports/collections/rosters/collection-7fb18b612bda1f198a61062e"}, {"id": "collection:b9174ff09252b40c9547fb64", "source_key": "garden", "name": "Imaginary garden volunteers", "kind": "source_list", "description": "Invented source roster. It is separate from the owner’s personal intent.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": false, "member_count": 0, "listing_count": 3, "linked_people": 3, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-b9174ff09252b40c9547fb64.js?v=4a4a748aa2c7d426", "export": "person-profiles/exports/collections/rosters/collection-b9174ff09252b40c9547fb64"}, {"id": "collection:b12a1bc2fac092a792288eda", "source_key": "workshop", "name": "Imaginary workshop hosts", "kind": "source_list", "description": "Invented source roster. It is separate from the owner’s personal intent.", "observed_at": "2025-06-01T12:00:00Z", "snapshot_date_basis": "Catalog snapshot timestamp; not membership observation or start date", "valid_from": null, "valid_to": null, "source_namespace": "fictional", "membership_known": false, "member_count": 0, "listing_count": 2, "linked_people": 2, "owner_memberships": [], "coverage": "available", "latest_observed_at": null, "shard": "membership-data/collection-b12a1bc2fac092a792288eda.js?v=ff57059ec3e7142e", "export": "person-profiles/exports/collections/rosters/collection-b12a1bc2fac092a792288eda"}], "mode": "lists", "marktreeKeys": {}}</script><script>'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('browse-data').textContent);
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+const terms=s=>norm(s).trim().split(/\s+/).filter(Boolean), matches=(s,q)=>terms(q).every(t=>norm(s).includes(t));
+const state={view:'table',folder:'',q:'',scope:'all',sort:'name',page:1,collection:'',memberQ:'',memberKind:'all',memberPage:1};
+const size=50,cache=new Map(),pending=new Map();
+const kinds={network:'Network',personal_list:'Personal list',source_list:'Source list / cohort'};
+const identityLabels={exact_source_identity:'Exact source identity',normalized_full_name_match:'Unique normalized full name'};
+const relations={MEMBER_OF:'Documented member',LISTED_IN:'Related source listing',ADDED_TO:'Personal intent'};
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function link(text,href){const a=el('a',text);a.href=href;return a;}
+function number(v){return Number(v||0).toLocaleString();}
+function day(v){return v?String(v).slice(0,10):'Not recorded';}
+function kindScope(c){return data.mode==='networks'?c.kind==='network':c.kind!=='network';}
+const organizer=window.CollectionFolders?.attach({
+ records:data.collections.filter(kindScope),storageKey:'my-network.collection-folders.v1.'+data.mode+'.'+location.pathname.replace(/[^/]+$/,''),
+ initialPath(c){
+   if(c.kind==='personal_list')return ['Personal lists'];
+   const source=c.source_namespace==='atlas'?'Atlas':c.source_namespace||'Other sources';
+   const parts=c.name.split(/\s+·\s+/).map(s=>s.trim()).filter(Boolean);
+   return [source,...(c.kind==='source_list'&&parts.length>1?parts.slice(0,-1):[])];
+ },
+ href(c){const p=new URLSearchParams({...state,collection:c.id,memberQ:'',memberPage:'1',memberKind:'all'});return '#'+p;},
+ caption:c=>number(c.listing_count)+' listed',
+ async preview(c,limit){const payload=await load(c),rows=payload.rows;
+   return {rows:rows.slice(0,limit).map(r=>({name:r.name,detail:[r.role,relations[r.relation]].filter(Boolean).join(' · ')})),total:rows.length,
+     empty:c.coverage==='source_only'?'Catalog only. No eligible named roster entries are available.':'No eligible roster entries are available.'};},
+ onChange(next){Object.assign(state,next,{page:1});save();renderCatalog();}
+});
+function restore(){const p=new URLSearchParams(location.hash.slice(1));
+ state.view=p.get('view')==='folders'?'folders':'table';state.folder=p.get('folder')||'';organizer?.restore(state);
+ state.q=(p.get('q')||'').slice(0,1000);state.scope=p.get('scope')||'all';state.sort=p.get('sort')==='count'?'count':'name';
+ state.page=Math.max(1,parseInt(p.get('page'))||1);state.memberPage=Math.max(1,parseInt(p.get('memberPage'))||1);
+ const chosen=p.get('collection')||p.get('list')||p.get('network')||'';
+ state.collection=(data.collections.find(c=>kindScope(c)&&(c.id===chosen||c.source_key===chosen||c.name===chosen))||{}).id||'';
+ state.memberQ=(p.get('memberQ')||'').slice(0,1000);state.memberKind=['MEMBER_OF','LISTED_IN'].includes(p.get('memberKind'))?p.get('memberKind'):'all';
+ if(!Array.from($('scope').options).some(o=>o.value===state.scope))state.scope='all';
+ for(const k of ['q','scope','sort'])$(k).value=state[k];$('member-q').value=state.memberQ;$('member-kind').value=state.memberKind;
+}
+function save(push=false){const p=new URLSearchParams(state);try{history[push?'pushState':'replaceState'](history.state,'','#'+p);}catch{}}
+function pageControls(id,count,current,change){const n=$(id);n.replaceChildren();const pages=Math.max(1,Math.ceil(count/size));
+ if(count<=size)return;const start=(current-1)*size+1;n.append(el('span',number(start)+'–'+number(Math.min(count,current*size))+' of '+number(count),'page-range'));
+ const button=(label,target,disabled=false,numeric=false)=>{
+  const b=el('button',label);b.type='button';b.disabled=disabled;
+  if(numeric){b.setAttribute('aria-label','Page '+target+' of '+pages);if(target===current)b.setAttribute('aria-current','page');}
+  b.addEventListener('click',()=>change(target));n.append(b);
+ };
+ n.append(el('span','Page '+current+' of '+pages));
+ button('‹ Previous',current-1,current===1);
+ const visible=new Set([1,pages]);
+ for(let page=Math.max(1,current-2);page<=Math.min(pages,current+2);page++)visible.add(page);
+ let previous=0;
+ for(const page of [...visible].sort((a,b)=>a-b)){
+  if(previous && page>previous+1)n.append(el('span','…'));
+  button(String(page),page,false,true);previous=page;
+ }
+ button('Next ›',current+1,current===pages);
+}
+function openCollection(c){state.collection=c.id;state.memberQ='';state.memberKind='all';state.memberPage=1;save(true);renderDetail(true);}
+function filteredCollections(){return data.collections.filter(c=>kindScope(c)&&(!organizer||organizer.within(c))&&matches(c.name+' '+c.description+' '+(organizer?.pathText(c)||''),state.q)&&
+ (state.scope==='all'||state.scope===c.kind||state.scope==='owner'&&c.owner_memberships.length>0||state.scope==='members'&&c.member_count>0))
+ .sort((a,b)=>state.sort==='count'?b.listing_count-a.listing_count||a.name.localeCompare(b.name):a.name.localeCompare(b.name));}
+function renderCatalog(){const rows=filteredCollections(),body=$('collection-rows');body.replaceChildren();state.page=Math.min(state.page,Math.max(1,Math.ceil(rows.length/size)));
+ if(organizer){const folders=state.view==='folders';body.closest('[data-catalog-flat]').hidden=folders;$('collection-pages').hidden=folders;organizer.render(rows,state.q.trim());}
+ for(const c of rows.slice((state.page-1)*size,state.page*size)){const r=el('tr'),name=el('td'),a=link(c.name,'#collection='+encodeURIComponent(c.id));a.addEventListener('click',e=>{e.preventDefault();openCollection(c);});name.append(a);
+ const lineage=organizer?.lineage(c);if(lineage)name.append(lineage);
+ if(c.coverage==='source_only')name.append(el('small','Catalog only · no eligible named rows'));
+ r.append(name,el('td',kinds[c.kind]),el('td',c.kind==='network'?(c.member_count?number(c.member_count):'Unknown'):'—','num'),el('td',number(c.listing_count),'num'),el('td',c.owner_memberships.length?'Source-backed · dated':'Not established here'));body.append(r);}
+ const total=data.collections.filter(kindScope).length;$('count').textContent=number(rows.length)+' of '+number(total)+(data.mode==='networks'?' networks':' lists and cohorts');$('empty').hidden=rows.length>0;
+ $('personal-note').hidden=data.mode!=='lists'||data.collections.some(c=>c.kind==='personal_list');
+ pageControls('collection-pages',rows.length,state.page,p=>{state.page=p;save();renderCatalog();$('collection-rows').closest('table').scrollIntoView({block:'start'});});
+}
+window.NetworkMemberships={register(id,payload){if(!pending.has(id))return;cache.set(id,payload);pending.get(id).resolve(payload);pending.delete(id);while(cache.size>3)cache.delete(cache.keys().next().value);}};
+function load(c){if(c.detail)return Promise.resolve(c.detail);if(cache.has(c.id))return Promise.resolve(cache.get(c.id));if(pending.has(c.id))return pending.get(c.id).promise;
+ let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});pending.set(c.id,{promise,resolve,reject});
+ const s=document.createElement('script');s.src=c.shard;s.async=true;
+ const timer=setTimeout(()=>fail(),15000);function fail(){clearTimeout(timer);s.remove();const p=pending.get(c.id);if(p){pending.delete(c.id);p.reject(new Error('Roster unavailable'));}}
+ s.onload=()=>{clearTimeout(timer);s.remove();if(pending.has(c.id))fail();};s.onerror=fail;document.head.append(s);return promise;
+}
+function renderMembers(c,payload){if(state.collection!==c.id)return;const rows=payload.rows.filter(r=>matches(r.name+' '+r.role,state.memberQ)&&(state.memberKind==='all'||r.relation===state.memberKind)).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+ state.memberPage=Math.min(state.memberPage,Math.max(1,Math.ceil(rows.length/size)));const body=$('member-rows');body.replaceChildren();
+ for(const r of rows.slice((state.memberPage-1)*size,state.memberPage*size)){const tr=el('tr'),person=el('td');
+ if(r.profile_href){const href=r.profile_href+'?return='+encodeURIComponent((data.mode==='networks'?'Networks.html':location.pathname.endsWith('/Memberships.html')?'Memberships.html':'Lists.html')+location.hash);person.append(link(r.name,href));if(identityLabels[r.identity_basis])person.append(el('small',identityLabels[r.identity_basis]));}else{person.textContent=r.name;person.append(el('small','Source identity · profile not yet linked'));}
+ const source=el('td'),details=el('details'),summary=el('summary',number(r.evidence.length)+' source'+(r.evidence.length===1?'':'s'));details.append(summary);
+ for(const eid of r.evidence){const e=payload.evidence[eid];if(!e)continue;const p=el('p',e.dataset+' · row '+e.source_row);p.append(el('small',e.source_file));details.append(p);}
+ source.append(details,el('small','Source date: '+day(r.observed_at)));if(r.valid_from||r.valid_to)source.append(el('small','Valid '+day(r.valid_from)+' – '+day(r.valid_to)));else source.append(el('small','Membership period: not separately recorded'));
+ const type=el('td',relations[r.relation]);if(r.basis==='self_reported')type.append(el('small','Self-reported'));tr.append(person,el('td',r.role||'Not specified'),type,source);body.append(tr);
+ }
+ $('member-status').textContent=number(rows.length)+' of '+number(payload.rows.length)+' source-scoped people'+(rows.length?' · '+number(size)+' per page':' · no matches');
+ for(const id of ['member-pages-top','member-pages-bottom'])pageControls(id,rows.length,state.memberPage,p=>{state.memberPage=p;save();renderMembers(c,payload);$('member-status').scrollIntoView({block:'nearest'});});
+}
+function refreshMarkTreeLink(){
+ const ref=$('marktree-roster-link'),key=data.marktreeKeys?.[state.collection];if(!ref||!key)return;
+ const params=new URLSearchParams({network:key,host:state.collection});
+ for(const id of organizer?.includedIds?.(state.collection)||[])params.append('include',id);
+ ref.href='Knowledge%20workspace/Atlas.html#'+params;
+}
+window.addEventListener('collection-references-changed',refreshMarkTreeLink);
+function renderDetail(focus=false){const c=data.collections.find(c=>c.id===state.collection),section=$('collection-detail');section.hidden=!c;if(!c)return;
+ if(organizer){$('folder-editor').replaceChildren(organizer.editor(c));$('included-collections').replaceChildren(organizer.references(c));}
+ const downloads=$('roster-downloads');
+ downloads.replaceChildren(el('span','Download this roster '));
+ for(const ext of ['csv','json']){
+   const path='person-profiles/exports/collections/rosters/'+encodeURIComponent(c.id.replace(':','-'))+'.'+ext;
+   const a=link(ext.toUpperCase(),path);a.download='';
+   a.setAttribute('aria-label','Download '+c.name+' as '+ext.toUpperCase());
+   if(ext==='json')downloads.append(document.createTextNode(' · '));
+   downloads.append(a);
+ }
+ const atlasKey=data.marktreeKeys?.[c.id];
+ if(atlasKey){const ref=link('Open in MarkTree','#');ref.id='marktree-roster-link';downloads.append(document.createTextNode(' · '),ref);refreshMarkTreeLink();}
+ downloads.hidden=false;
+ $('collection-name').textContent=c.name;$('collection-description').textContent=c.description;$('member-q').value=state.memberQ;$('member-kind').value=state.memberKind;
+ $('member-kind').closest('label').hidden=c.kind!=='network';$('member-rows').replaceChildren();$('retry-roster').hidden=true;$('member-pages-top').replaceChildren();$('member-pages-bottom').replaceChildren();$('member-status').textContent='Loading this roster…';
+ if(focus){section.focus({preventScroll:true});section.scrollIntoView({block:'start'});}
+ load(c).then(p=>renderMembers(c,p)).catch(()=>{if(state.collection===c.id){$('member-status').textContent='This roster could not load. Refresh the page or retry; no rows have been guessed.';$('retry-roster').hidden=false;}});
+}
+function renderInventory(){const n=$('inventory-rows');n.replaceChildren();for(const d of data.inventory){const tr=el('tr'),name=el('td',d.name);name.append(el('small',d.source_file));tr.append(name,el('td',number(d.source_rows),'num'),el('td',d.projection==='eligible_roster'?'Screened roster projection':'Catalog only / review pending'));n.append(tr);}}
+for(const k of ['q','scope','sort'])$(k).addEventListener(k==='q'?'input':'change',()=>{state[k]=$(k).value;state.page=1;save();renderCatalog();});
+$('clear').addEventListener('click',()=>{state.folder='';organizer?.restore(state);state.q='';state.scope='all';state.sort='name';state.page=1;for(const k of ['q','scope','sort'])$(k).value=state[k];save();renderCatalog();$('q').focus();});
+for(const [id,key] of [['member-q','memberQ'],['member-kind','memberKind']])$(id).addEventListener(id==='member-q'?'input':'change',()=>{state[key]=$(id).value;state.memberPage=1;save();renderDetail();});
+$('retry-roster').addEventListener('click',()=>renderDetail());$('close-detail').addEventListener('click',e=>{e.preventDefault();state.collection='';save(true);renderDetail();$('q').focus();});
+function restored(){const previous=state.collection;restore();renderCatalog();renderDetail(Boolean(state.collection&&state.collection!==previous));}window.addEventListener('hashchange',restored);window.addEventListener('popstate',restored);renderInventory();restored();
+</script><script>(()=>{const root=document.documentElement,s=document.getElementById('palette-choice');if(!s)return;const valid=['ink-slate','warm-paper','graphite-plum','charcoal','harbor-blue','original-green'];function apply(v){if(!valid.includes(v))v='ink-slate';root.dataset.palette=v;s.value=v}try{apply(localStorage.getItem('network-palette'))}catch{}s.addEventListener('change',()=>{apply(s.value);try{localStorage.setItem('network-palette',s.value)}catch{}})})();</script><!-- app-update:start --><script>(function installAppUpdates(release) {
+  if (window.AppUpdates) return;
+  function mount() {
+    const time = value => new Intl.DateTimeFormat(undefined, {
+      month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short'
+    }).format(new Date(value));
+    const currentTime = Date.parse(release.builtAt);
+    const development = release.channel === 'development';
+    const detailedVersion = release.app === 'Knowledge Progress page';
+    const preferenceKey = 'development-auto-update:' + release.app;
+    const attemptKey = preferenceKey + ':attempt:' + location.pathname + location.search;
+    let automatic = development;
+    try { automatic = development && localStorage.getItem(preferenceKey) !== 'off'; } catch {}
+
+    const host = document.createElement('div');
+    host.setAttribute('data-app-version-control', '');
+    if(detailedVersion)host.setAttribute('data-version-detail','');
+    const shadow = host.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{display:inline-flex;align-items:center;font:12px/1.4 system-ui;color:CanvasText;color-scheme:light dark;z-index:5}
+      :host([data-floating]){position:fixed;right:10px;bottom:9px}
+      button{font:inherit;color:inherit;cursor:pointer;border:1px solid color-mix(in srgb,CanvasText 24%,transparent);border-radius:6px;background:Canvas;padding:4px 9px}
+      button:focus-visible{outline:2px solid Highlight;outline-offset:2px}
+      .version{white-space:nowrap;color:color-mix(in srgb,CanvasText 80%,Canvas)}
+      :host([data-version-detail]) .version{white-space:normal;font-size:10px;line-height:1.35;text-align:left;max-width:calc(100vw - 28px)}
+      .notice{margin:0;position:fixed;inset:auto 16px 16px auto;z-index:2147483645;width:max-content;min-width:208px;max-width:calc(100vw - 36px);box-sizing:border-box;border:1px solid color-mix(in srgb,CanvasText 22%,transparent);background:Canvas;color:CanvasText;border-radius:10px;box-shadow:0 4px 18px #0002;padding:12px 14px;text-align:left;letter-spacing:normal;text-transform:none;font:13px/1.45 system-ui}
+      .notice[hidden]{display:none}.dismiss{position:absolute;top:7px;right:8px;border:0;background:transparent;padding:2px 6px;font-size:16px}
+      strong{display:block;padding-right:24px}.summary,.status{margin:3px 0;color:color-mix(in srgb,CanvasText 78%,Canvas)}.status:empty{display:none}
+      .preference{display:flex;align-items:center;gap:6px;margin-top:8px}.preference[hidden],.primary[hidden]{display:none}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.primary{background:CanvasText;color:Canvas;border-color:CanvasText}
+    </style><button class="version" aria-haspopup="dialog" aria-expanded="false">Version</button>
+      <section class="notice" role="dialog" aria-label="App version" hidden><button class="dismiss" aria-label="Dismiss version notice">×</button>
+      <strong></strong><div class="summary"></div><div class="status" role="status"></div><label class="preference" hidden><input type="checkbox" class="auto">Auto-update development builds</label><div class="actions"><button class="primary" hidden>Refresh</button><button class="check">Check for updates</button></div></section>`;
+    const toggle=shadow.querySelector('.version'), panel=shadow.querySelector('.notice'), summary=shadow.querySelector('.summary'), status=shadow.querySelector('.status');
+    const slot=document.querySelector('[data-app-version-slot]') || document.querySelector('body > header, body > nav');
+    if (!slot) host.setAttribute('data-floating','');
+    (slot || document.body).append(host);
+    // A body-level host keeps update notices visible even in a full-screen or map-only view.
+    const tray=document.createElement('div');
+    tray.setAttribute('data-app-version-tray','');
+    tray.style.cssText='position:fixed;z-index:2147483645;inset:auto 0 0 auto;color-scheme:light dark';
+    const shadowTray=tray.attachShadow({mode:'open'});
+    shadowTray.append(shadow.querySelector('style').cloneNode(true),panel);
+    document.body.append(tray);
+    const probe=document.createElement('i');probe.hidden=true;probe.setAttribute('data-app-release-probe','');
+    document.body.append(probe);
+    const preference=shadowTray.querySelector('.preference'), checkbox=shadowTray.querySelector('.auto');
+    const refreshButton=shadowTray.querySelector('.primary');
+    preference.hidden=!development;
+    checkbox.checked=automatic;
+    let pending=null, checking=null, dismissed='', cycle=0, navigating=false, composing=false;
+    let checkFailures=0, nextProbe=0, problem='', blockedUntil=0;
+    let lastCheckResult=null,lastCheckedAt=null;
+    const edited=new Set();
+    function track(event) {
+      const el=event.target;
+      if(el.matches?.('textarea,input,[contenteditable]:not([contenteditable=false])'))edited.add(el);
+    }
+    document.addEventListener('input',track,true);
+    document.addEventListener('compositionstart',()=>{composing=true;},true);
+    document.addEventListener('compositionend',()=>{composing=false;},true);
+    toggle.title='Current version · '+time(release.builtAt);
+    function buildLabel(now=Date.now()) {
+      const minutes=Math.max(0,Math.floor((now-currentTime)/60000));
+      const state=pending?'Update ready':lastCheckResult===true?'Current':lastCheckResult===false?'Check failed':'Checking';
+      return 'Build '+release.id.slice(0,8)+' · '+state+' · built '+minutes+'m ago';
+    }
+    function updateVersionLabel(){
+      if(!detailedVersion)return;
+      toggle.textContent=buildLabel();
+      toggle.title='Displayed build '+release.id+' · '+time(release.builtAt)+(lastCheckedAt?' · Last update check '+time(lastCheckedAt):' · Update check pending')+(pending?' · Refresh available':'');
+      toggle.setAttribute('aria-label',toggle.textContent+'. Open build details and refresh controls.');
+    }
+    updateVersionLabel();
+    if(detailedVersion)setInterval(updateVersionLabel,60000);
+    function open(show=true) {
+      panel.hidden=!show;toggle.setAttribute('aria-expanded',String(show));
+      if(show){
+        shadowTray.querySelector('strong').textContent=pending?'Update available':release.app+' version';
+        summary.textContent=detailedVersion?(pending?'New build ':'Displayed build ')+(pending||release).id.slice(0,8)+' · '+time((pending||release).builtAt):(pending?'New version · ':'Current version · ')+time((pending||release).builtAt);
+        refreshButton.hidden=!(pending||problem);
+      }
+    }
+    function setProblem(message,notify=false){
+      problem=message;status.textContent=message;updateVersionLabel();
+      refreshButton.hidden=!(pending||problem);
+      if(notify && dismissed!==(pending?.id||'check'))open();
+    }
+    function prepareRefresh(origin='manual'){
+      if(composing)return {ok:false,message:'Finish composing text before updating.'};
+      if(document.querySelector('dialog[open]'))return {ok:false,message:'Finish or close the open dialog before updating.'};
+      const preserved=new Set();
+      const detail={origin,message:'',preserve:element=>{if(element)preserved.add(element);}};
+      let handlerFailed=false;
+      const onError=()=>{handlerFailed=true;};
+      window.addEventListener('error',onError);
+      let proceed;
+      try { proceed=window.dispatchEvent(new CustomEvent('app:before-refresh',{cancelable:true,detail})); }
+      finally { window.removeEventListener('error',onError); }
+      if(!proceed||handlerFailed)return {ok:false,message:detail.message||'Your current view could not be saved. Keep this window open.'};
+      for(const field of edited){
+        if(!field.isConnected){edited.delete(field);continue;}
+        if(preserved.has(field))continue;
+        if(field.isContentEditable || field.matches('textarea,input:not([type]),input:is([type=text],[type=email],[type=tel],[type=url],[type=number],[type=password],[type=date],[type=datetime-local],[type=file])') && field.value!==field.defaultValue){
+          return {ok:false,message:'Finish or save the edited field before updating.'};
+        }
+      }
+      try{
+        const containers=[];
+        for(const el of document.querySelectorAll('[id]')){
+          if(el.scrollTop||el.scrollLeft)containers.push([el.id,el.scrollLeft,el.scrollTop]);
+        }
+        const expanded=Array.from(document.querySelectorAll('details[id]'),el=>[el.id,el.open]);
+        const searches=Array.from(document.querySelectorAll('input[type=search][id]'),el=>[el.id,el.value]);
+        const focus=document.activeElement?.id;
+        history.replaceState({...history.state,appReleaseView:{route:location.href,x:scrollX,y:scrollY,containers,expanded,searches,focus,coverageDefaultVersion:detailedVersion?1:undefined}},'');
+      }catch{return {ok:false,message:'Could not preserve your position. Keep this window open and retry.'};}
+      return {ok:true,message:''};
+    }
+    const savedView=history.state?.appReleaseView;
+    if(savedView?.route===location.href){
+      const restore=()=>{
+        for(const [id,value] of savedView.searches||[]){
+          const el=document.getElementById(id);
+          if(el?.matches('input[type=search]') && el.value!==value){
+            el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));
+          }
+        }
+        for(const [id,expanded] of savedView.expanded||[]){
+          const el=document.getElementById(id);if(el?.matches('details'))el.open=detailedVersion&&id==='review-coverage'&&savedView.coverageDefaultVersion!==1?true:expanded;
+        }
+        for(const [id,x,y] of savedView.containers||[]){
+          const el=document.getElementById(id);if(el){el.scrollLeft=x;el.scrollTop=y;}
+        }
+        if(savedView.focus)document.getElementById(savedView.focus)?.focus({preventScroll:true});
+        window.scrollTo(savedView.x,savedView.y);
+        try{const {appReleaseView,...rest}=history.state||{};history.replaceState(rest,'');}catch{}
+      };
+      if(document.readyState==='complete')requestAnimationFrame(restore);
+      else window.addEventListener('load',()=>requestAnimationFrame(restore),{once:true});
+    }
+    function refresh(origin='manual'){
+      if(navigating)return false;
+      if(origin==='auto'&&(!automatic||!pending||document.hidden||window.__markTreeNativeHandoff===true))return false;
+      if(origin==='auto'){
+        try{
+          if(sessionStorage.getItem(attemptKey)===pending.id){
+            setProblem('The installed page still reports the previous build. Refresh when the new page is ready.',true);
+            return false;
+          }
+        }catch{setProblem('Automatic updating needs tab storage to prevent repeated reloads. Refresh manually.',true);return false;}
+      }
+      const decision=prepareRefresh(origin);
+      if(!decision.ok){blockedUntil=Date.now()+15000;setProblem(decision.message,true);return false;}
+      if(pending){
+        try{sessionStorage.setItem(attemptKey,pending.id);}
+        catch{if(origin==='auto'){setProblem('Could not record this update attempt. Refresh manually.',true);return false;}}
+      }
+      navigating=true;
+      try{location.reload();}
+      catch{navigating=false;setProblem('The page could not reload. Try Refresh again.',true);return false;}
+      setTimeout(()=>{
+        if(navigating){navigating=false;setProblem('The reload did not finish. Your current view is still open.',true);}
+      },8000);
+      return true;
+    }
+    function setAutoUpdate(value){
+      automatic=development&&Boolean(value);
+      checkbox.checked=automatic;
+      try{localStorage.setItem(preferenceKey,automatic?'on':'off');}
+      catch{status.textContent='This preference applies to this window.';}
+      if(pending&&automatic){blockedUntil=0;refresh('auto');}
+      return automatic;
+    }
+    function check(manual=false){
+      if(navigating)return Promise.resolve(false);
+      if(manual){open();status.textContent='Checking…';}
+      if(checking)return checking;
+      if(!manual&&Date.now()<nextProbe)return Promise.resolve(false);
+      checking=new Promise(resolve=>{
+        const link=document.createElement('link'),url=new URL(release.marker,location.href);
+        url.searchParams.set('check',Date.now()+'-'+(++cycle));link.rel='stylesheet';link.href=url.href;
+        let done=false;
+        function finish(ok){
+          if(done)return;done=true;clearTimeout(timer);
+          const raw=ok?getComputedStyle(probe).getPropertyValue('--app-release-marker').trim().replace(/^["']|["']$/g,''):'';
+          link.remove();checking=null;
+          const [id,builtAt]=raw.split('|'),date=Date.parse(builtAt);
+          if(!id||!Number.isFinite(date)){
+            lastCheckResult=false;lastCheckedAt=Date.now();
+            nextProbe=Date.now()+Math.min(300000,5000*2**Math.min(checkFailures++,6));
+            setProblem('Could not check this version. Checking again automatically.',manual);resolve(false);return;
+          }
+          nextProbe=0;checkFailures=0;lastCheckResult=true;lastCheckedAt=Date.now();
+          if(id!==release.id&&date>currentTime){
+            if(pending?.id!==id){problem='';blockedUntil=0;dismissed='';}
+            pending={id,builtAt};toggle.textContent='Update available';
+            if(automatic&&!document.hidden&&(manual||Date.now()>=blockedUntil))refresh('auto');
+            else if(!automatic||problem){if(!panel.hidden||dismissed!==id)open();status.textContent=problem;}
+          }else{
+            pending=null;dismissed='';problem='';blockedUntil=0;refreshButton.hidden=true;toggle.textContent='Version';
+            if(!panel.hidden){open();status.textContent='Up to date';}
+          }
+          updateVersionLabel();
+          resolve(true);
+        }
+        const timer=setTimeout(()=>finish(false),5000);
+        link.onload=()=>finish(true);link.onerror=()=>finish(false);document.head.append(link);
+      });
+      return checking;
+    }
+    let retryTimer;
+    function retryAfterEdit(){
+      if(!pending||!automatic||!blockedUntil||navigating)return;
+      clearTimeout(retryTimer);
+      retryTimer=setTimeout(()=>{if(pending&&automatic&&!document.hidden)refresh('auto');},1200);
+    }
+    for(const event of ['click','focusout','compositionend','app:update-ready'])document.addEventListener(event,retryAfterEdit);
+    checkbox.onchange=()=>setAutoUpdate(checkbox.checked);
+    window.addEventListener('storage',event=>{
+      if(event.key!==preferenceKey)return;
+      automatic=development&&event.newValue!=='off';checkbox.checked=automatic;
+      if(automatic&&pending)refresh('auto');
+    });
+    toggle.onclick=()=>{if(!panel.hidden){open(false);return;}open();check(true);};
+    function dismiss(){dismissed=pending?.id||'check';open(false);}
+    shadowTray.querySelector('.dismiss').onclick=()=>{dismiss();toggle.focus({preventScroll:true});};
+    shadowTray.querySelector('.check').onclick=()=>check(true);
+    refreshButton.onclick=()=>refresh('manual');
+    panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();toggle.focus({preventScroll:true});}});
+    window.AppUpdates={check:()=>check(true),refresh:()=>refresh('manual'),prepareRefresh,
+      prepareNativeHandoff:()=>{const {ok,message}=prepareRefresh('native');return {ok,reason:message};},
+      setAutoUpdate,get autoUpdate(){return automatic;},
+      version:Object.freeze({app:release.app,id:release.id,builtAt:release.builtAt,channel:release.channel||'stable'})};
+    window.addEventListener('focus',()=>check());
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+    setInterval(()=>{if(!document.hidden)check();},30000);
+    check();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})({"id": "41d9c38a2a183ee6000f1de3ecbd858eed72b319877a759c55f0b7cc4fb319c5", "builtAt": "2026-12-24T08:08:00.980Z", "app": "My Network", "channel": "development", "marker": "assets/my-network-version/release.css"});</script><!-- app-update:end --></body></html>

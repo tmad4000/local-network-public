@@ -233,10 +233,14 @@ def build_collection_exports(site, *, protected=(), findings=None, sample_page=N
         add('rosters','Roster catalog','Lists.html',columns,lists)
         add('lists','Lists','Lists.html',columns,lists)
         add('networks','Networks','Lists.html',['name','datasets','observations'],membership.get('networks', []))
-        for item in lists:
+    # The combined demo also retains the original table and its per-roster downloads.
+    if membership and 'datasets' in membership:
+        for item in membership['datasets']:
             slug = str(item['id'])
             if not re.fullmatch(r'[A-Za-z0-9_-]+', slug):
                 slug = hashlib.sha256(slug.encode()).hexdigest()[:24]
+            if PREFIX+'rosters/'+slug+'.json' in output:
+                raise ValueError('Duplicate roster export key')
             add('rosters/'+slug,item['name'],'Lists.html#list='+quote(str(item['id']), safe=''),
                 ['person_id','name','role','basis','source_ids'],item.get('members', []),roster=True)
 

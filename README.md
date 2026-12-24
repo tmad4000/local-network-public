@@ -1,6 +1,17 @@
 # Local Network
 
-## Try Local Network 3.4.1
+## Try Local Network 3.5.0
+
+Open **Pipelines** and choose **View linked person** on Vale Lake’s card.
+Move the card in Astronomy night and reload. The Follow-ups stage stays independent.
+The People tab shows both stages, including profiles without imported conversations.
+
+For an owner workspace, each board can store a private `profiles` map keyed by the original card ID.
+A binding has an opaque `id` (32 random lowercase hex digits) and the exact reviewed `endpoint`.
+Reuse that ID only for verified memberships of the same person. Keep these maps outside Git.
+The server checks the current row before linking. A unique snapshot match takes precedence.
+A changed or ambiguous endpoint cannot create a lightweight profile.
+Only visible boards supply profile details. Test with `python3 -m unittest editions.test_network`.
 
 Open **Magnetize** from the dashboard or use `Network.html#view=magnetize`.
 Save a private intention and select it to find shared words in active work.
