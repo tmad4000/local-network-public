@@ -43,7 +43,7 @@ def build():
     html=re.sub(r'<select [^>]*id="scope".*?</select>',
         '<select id="scope" hidden aria-label="Visibility"><option value="ordinary">Fictional demo</option></select>',html)
     html=re.sub(r'<div class="foot">.*?</div>',
-        '<div class="foot"><span>Local Network 3.3.3 · Fictional sample</span>'
+        '<div class="foot"><span>Local Network 3.3.4 · Fictional sample</span>'
         '<button id="clear-demo">Reset sample edits</button></div>',html)
     html=re.sub(r'<meta name="(?:entry-status|context)-endpoint".*?>','',html)
     scripts=source('demo.js')+'\n;\n'+source('network.js')

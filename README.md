@@ -1,17 +1,19 @@
 # Local Network
 
-## Try Local Network 3.3.3
+## Try Local Network 3.3.4
 
 Download this repository, extract it and open [Local-Network-Demo.html](Local-Network-Demo.html) in a browser.
 The sample uses fictional people and works offline. It does not import your contacts.
 Move **Reserve the telescope** to **Waiting on**. Check the same ask in **Board**, **People** and **Dashboard**.
 Open **Pipelines** to move River between event stages. **Reset sample edits** clears only this demo’s changes.
 
+- [Invitation evaluation](docs/feedback/portable/invitations.md) compares three rankings and explains separate stages for each list.
 - [44 sample prompts](skills/ideaflow-network-workflow/references/prompt-library.md) include eight [dashboard and roster exercises](skills/ideaflow-network-workflow/references/prompt-library.md#dashboard-and-roster-exercises).
 - [30 fictional corrections](docs/feedback/portable/ask-examples.md) show the original input, a poor result, a better result and the reasoning.
 - [219 additional fictional scenarios](docs/feedback/portable/Examples.md) specify expected results and failure conditions. They are test cases, not a pass count.
 
 Rebuild the sample with `python3 demo_dashboard.py`. Run `python3 check_examples.py` to validate the examples and links.
+Use `python3 check_examples.py --compare ../other-checkout` to compare shared code and examples across local checkouts.
 Run `python3 check_demo.py` with Playwright and Chromium installed to test desktop and mobile layouts.
 The standalone sample stores edits in the browser. The full local viewer uses SQLite for decisions.
 

@@ -70,8 +70,18 @@ def options(generation, mode, store=None):
     boards = config.get('boards', [])
     if len({b['key'] for b in boards}) != len(boards):
         raise ValueError('Duplicate pipeline key')
-    visible = [b for b in boards if isinstance(b.get('scopes', ['all']), list)
-               and mode in b.get('scopes', ['all']) and (not b.get('roster') or mode=='all')]
+    # A restricted pipeline cannot be made public by a stale toggle, an
+    # unknown scope, or an accidental combination with a wider audience.
+    visible = []
+    for board in boards:
+        scopes = board.get('scopes', ['all'])
+        if not isinstance(scopes, list) or not all(
+                s in ('dating', 'ordinary', 'all') for s in scopes):
+            continue
+        if not board.get('roster') and 'dating' in scopes and scopes != ['dating']:
+            continue
+        if mode in scopes and (not board.get('roster') or mode == 'all'):
+            visible.append(board)
     if mode == 'all':
         return dict(config, boards=visible)
     if mode=='ordinary' and store and visible:

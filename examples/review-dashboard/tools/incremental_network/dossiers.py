@@ -4,6 +4,8 @@ from datetime import date, datetime
 from html import escape
 from urllib.parse import quote
 
+import re
+
 def birthday_label(item):
     """Keep a partial recurring birthday displayable without choosing a day or year."""
     from calendar import month_name
@@ -33,9 +35,43 @@ def birthday_label(item):
         return 'Date unavailable'
     return label + (' (estimated)' if item.get('evidence_status') == 'inferred' else '')
 
+
+# Ordinary profile projection. Source holds override ranking and wording.
+
+PING = re.compile(
+    r"(?:did you find it|are you able to find it|did you get it|are you there|"
+    r"any update[s]?|what['’]s your eta|eta|just checking in)[?!. ]*", re.I)
+
+
+def ordinary_rows(rows, protected=()):
+    """Keep legacy unlabeled records. Explicit unknown labels fail closed."""
+    held = set(protected)
+    for row in rows:
+        if row.get('visibility', 'ordinary') != 'ordinary' or row.get('held'):
+            held.update(row.get('source_ids') or [])
+    return [row for row in rows
+            if row.get('visibility', 'ordinary') == 'ordinary' and not row.get('held')
+            and held.isdisjoint(row.get('source_ids') or [])]
+
+
+def brief_topic(theme):
+    title = theme.get('title') or theme.get('heading') or ''
+    body = (theme.get('body') or '').strip()
+    if not title.strip() or not theme.get('source_ids'):
+        return False
+    if str(theme.get('coordination', '')).lower() == 'true':
+        return False
+    if theme.get('kind','').casefold() in {'ask', 'request', 'task', 'commitment'}:
+        if theme.get('status','').casefold() in {'done', 'archived', 'completed'}:
+            return False
+    return not PING.fullmatch(' '.join((body or title).split()))
+
+
 def field_details(fields, items=None, themes=()):
     """Render the claim once; keep each contributing source independently inspectable."""
-    values = fields.get('structured_fields', [])
+    raw = fields.get('structured_fields', [])
+    eligible = {id(r) for r in ordinary_rows([*raw, *themes])}
+    values = [r for r in raw if id(r) in eligible]
     if not values and not fields.get('relationship'):
         return ''
     from pathlib import Path
@@ -101,7 +137,7 @@ def field_details(fields, items=None, themes=()):
             except ValueError:pass
         return 0
     brief_roles = [tuple(role) for role in fields.get('conversation_brief_roles', [])
-                   if isinstance(role, list) and len(role) == 2][:3]
+                   if isinstance(role, list) and len(role) == 2]
     brief_rows = {}
     brief_birthdays = []
     brief_context = []
@@ -194,7 +230,7 @@ def field_details(fields, items=None, themes=()):
             '<option value="compact">Compact</option><option value="detailed">Detailed</option>'
             '<option value="grouped">By relationship</option></select></label>')
     highlights = ('<section class="fh-group brief-highlights"><h3>Career highlights</h3><ul>'
-                  +''.join(brief_rows[k] for k in dict.fromkeys(brief_roles) if k in brief_rows)
+                  +''.join([brief_rows[k] for k in dict.fromkeys(brief_roles) if k in brief_rows][:3])
                   +'</ul></section>') if brief_rows else ''
     details_label = 'All professional and personal details' if brief_rows else 'Professional history &amp; personal details'
     details = ('<details id="profile-facts" class="fh" data-density="compact">'
@@ -204,7 +240,7 @@ def field_details(fields, items=None, themes=()):
         theme_summary = ''
         for index, theme in enumerate(themes, 1):
             title = theme.get('title') or theme.get('heading')
-            if not title or not theme.get('source_ids'):
+            if id(theme) not in eligible or not brief_topic(theme):
                 continue
             topic = '<p class="brief-theme"><a href="#profile-topic-'+str(index)+'">'+escape(title)+'</a> · Supporting sources</p>'
             if not theme_link:

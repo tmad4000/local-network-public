@@ -1,0 +1,13 @@
+{
+  "excluded": ["no-invites"],
+  "rows": [
+    {"person":"river","date":"2024-01-22","source":"workshop-1","kind":"list","topic":true,"verified":true,"visibility":"ordinary"},
+    {"person":"river","date":"2024-01-23","source":"direct-1","kind":"direct","prior_invitation":true,"verified":true,"visibility":"ordinary"},
+    {"person":"kit","date":"2024-02-17","source":"direct-2","kind":"direct","verified":true,"visibility":"ordinary"},
+    {"person":"sam","date":"2023-08-14","source":"direct-3","kind":"direct","topic":true,"verified":true,"visibility":"ordinary"},
+    {"person":"no-invites","date":"2024-02-17","source":"direct-4","kind":"direct","topic":true,"verified":true,"visibility":"ordinary"},
+    {"person":"unknown","date":"2024-02-16","source":"direct-5","kind":"direct","topic":true,"verified":false,"visibility":"ordinary"},
+    {"person":"private","date":"2024-02-18","source":"direct-6","kind":"direct","topic":true,"verified":true,"visibility":"restricted"},
+    {"person":"newcomer","date":"2024-03-01","source":"reply-after-event","kind":"direct","verified":true,"visibility":"ordinary"}
+  ]
+}

@@ -60,3 +60,36 @@ class ConversationBriefTests(unittest.TestCase):
         self.assertNotIn('Lives in', context)
         self.assertIn('href="#source-example-source"', markup)
         self.assertEqual(context.count('popovertarget='), 2)
+
+    def test_skip_logistics_and_resolved_asks_without_hiding_substantive_updates(self):
+        for extra in [dict(body='Did you find it?'), dict(body='Any updates?'),
+                      dict(body='Meet at the gate', coordination='true'),
+                      dict(body='Send the photos', kind='Ask', status='Done')]:
+            themes = [dict(title='First', source_ids=['a'], **extra),
+                      dict(title='Project', body='Any update on the published study?', source_ids=['b'])]
+            html = field_details(self.fields, {}, themes)
+            self.assertIn('href="#profile-topic-2"', html)
+            self.assertIn('Any update on the published study?', html)
+            self.assertNotIn(extra['body'], html)
+
+    def test_visibility_applies_to_same_source_and_all_disclosures(self):
+        for flag in ('romantic', 'confidential', 'unknown'):
+            hidden = dict(self.role, visibility=flag, source_ids=['a'])
+            fields = dict(self.fields, structured_fields=[hidden, dict(self.role, source_ids=['a'])])
+            self.assertEqual(field_details(fields), '')
+            themes = [dict(title='Hidden', visibility=flag, source_ids=['a']),
+                      dict(title='Same source', source_ids=['a']),
+                      dict(title='Allowed', source_ids=['b'])]
+            html = field_details(self.fields, {}, themes)
+            self.assertIn('href="#profile-topic-3"', html)
+            self.assertNotIn('Same source', html)
+
+    def test_duplicate_or_stale_selections_do_not_consume_slots(self):
+        roles = [[org, 'Fellow'] for org in ('A','B','C','D')]
+        fields = dict(structured_fields=[dict(self.role, organization=o) for o,_ in roles],
+                      conversation_brief_roles=[['Missing','Fellow'],roles[0]] + roles)
+        html = field_details(fields)
+        highlights = html.split('class="fh-group brief-highlights"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(highlights.count('<li>'), 3)
+        self.assertNotIn('<span>D</span>', highlights)
+        self.assertIn('>D<', html)

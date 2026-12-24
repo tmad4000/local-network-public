@@ -36,3 +36,5 @@
 .brief-highlights li {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:14px}
 .brief-highlights small {display:block;color:var(--muted)}
 .person-page .latest-contact {color:var(--text)}
+
+.latest-contact-preview {display:block;max-width:65ch;margin-block-start:.2rem;font-weight:400;overflow-wrap:anywhere}

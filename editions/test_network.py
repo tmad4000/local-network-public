@@ -42,6 +42,17 @@ class NetworkTest(unittest.TestCase):
         with sqlite3.connect(self.store) as db:
             self.assertEqual(3,db.execute('select count(*) from decision_log').fetchone()[0])
 
+    def test_custom_private_board_never_widens(self):
+        path = self.g.parent/'network-sources.json'
+        item = dict(key='local-test', label='Private workshop', path=str(self.board))
+        for scopes in (['dating'], ['dating','ordinary','all'], ['ordinary','typo'], 'ordinary'):
+            path.write_text(json.dumps(dict(boards=[dict(item,scopes=scopes)])))
+            self.assertFalse(options(self.g, 'ordinary', self.store))
+            self.assertFalse(options(self.g, 'all')['boards'])
+            self.assertEqual(bool(options(self.g, 'dating')), scopes == ['dating'])
+            bad = dict(board=item['key'], shown=True, revision=0)
+            self.assertEqual(board_visibility(self.g, self.store, bad)[0], 400)
+
     def test_independent_board(self):
         self.assertFalse(options(self.g,'ordinary'))
         self.assertFalse(options(self.g,'dating'))

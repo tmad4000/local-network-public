@@ -24,9 +24,85 @@ for row in corrections:
 library=root/'skills/ideaflow-network-workflow/references/prompt-library.md'
 assert re.findall(r'^\*\*P(\d+) ', library.read_text(),re.M)==[f'{i:02}' for i in range(1,45)]
 readme=root/'README.md'
-intro=readme.read_text().split('## Try Local Network 3.3.3',1)[1].split('\n## ',1)[0]
+intro=readme.read_text().split('## Try Local Network 3.3.4',1)[1].split('\n## ',1)[0]
 for source, text in ((library, library.read_text()), (readme, intro)):
     for link in re.findall(r'\]\(([^)]+)\)',text):
         if '://' not in link and not link.startswith('#'):
             assert (source.parent/link.split('#')[0]).exists(),link
 print('Validated 44 prompts, 30 corrections and 219 fictional scenarios.')
+
+
+def portable_parts(repo):
+    """Compare only reviewed paths. Never scan a private workspace for transfer."""
+    import ast
+    base = repo/'examples/review-dashboard'
+    if not base.is_dir():
+        base = repo
+    paths = """Local-Network-Demo.html demo_dashboard.py check_demo.py browser_check.py check_examples.py
+        docs/feedback/regression/ask_audience.py docs/feedback/regression/test_ask_audience.py
+        docs/feedback/portable/invitations.md docs/feedback/portable/invitation-answers.json
+        docs/feedback/portable/invitation-features.json docs/feedback/portable/ask-examples.json
+        docs/feedback/portable/examples.json""".split()
+    paths += ['editions/'+f for f in """__init__.py
+        browse.css
+        context.css
+        context.js
+        demo.js
+        edition.py
+        encounters.py
+        entry_status.js
+        entry_status.py
+        folio.css
+        folio_workspace.css
+        folio_workspace.js
+        identity_labels.py
+        invitations.py
+        network.css
+        network.html
+        network.js
+        network.py
+        people-preview.html
+        people.html
+        people.js
+        people_findings.py
+        people_preview.py
+        shell.css
+        shell.py
+        source_policy.py
+        test_source_policy.py
+        test_dashboard.py
+        test_encounters.py
+        test_identity_labels.py
+        test_invitations.py
+        test_network.py
+        test_people_findings.py
+        workspace_controls.js""".split()]
+    pieces = {f: (repo/f).read_bytes() for f in paths}
+    for part in ('src/common_networks.py','src/common-networks.js','src/membership_catalog.py',
+                 'src/membership_pages.py','src/browse/network-explorer.js',
+                 'tools/incremental_network/conversation-brief.css',
+                 'tools/incremental_network/professional-history.css',
+                 'tools/incremental_network/test_conversation_brief.py'):
+        content = (base/part).read_text()
+        pieces[part] = ast.dump(ast.parse(content)) if part.endswith('.py') else content
+    tree = ast.parse((base/'tools/incremental_network/dossiers.py').read_text())
+    for name in ('birthday_label','ordinary_rows','brief_topic','field_details','PING'):
+        node, = [n for n in tree.body if getattr(n,'name',None) == name or
+                 isinstance(n,ast.Assign) and any(getattr(t,'id',None)==name for t in n.targets)]
+        pieces['profile.'+name] = ast.dump(node)
+    return pieces
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Check the fictional examples and compare shared code.')
+    parser.add_argument('--compare', type=Path, nargs='+')
+    args = parser.parse_args()
+    if args.compare:
+        expected = portable_parts(root)
+        for other in args.compare:
+            actual = portable_parts(other)
+            mismatches = [p for p in expected if expected[p] != actual[p]]
+            if mismatches:
+                raise SystemExit('Portable differences in '+str(other)+' — '+', '.join(mismatches))
+        print(f'{len(expected)} portable checks match across {1+len(args.compare)} repositories.')
