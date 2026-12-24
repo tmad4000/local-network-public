@@ -1,10 +1,27 @@
-# Local Network App
+# Local Network
+
+## Try Local Network 3.3.3
+
+Download this repository, extract it and open [Local-Network-Demo.html](Local-Network-Demo.html) in a browser.
+The sample uses fictional people and works offline. It does not import your contacts.
+Move **Reserve the telescope** to **Waiting on**. Check the same ask in **Board**, **People** and **Dashboard**.
+Open **Pipelines** to move River between event stages. **Reset sample edits** clears only this demo’s changes.
+
+- [44 sample prompts](skills/ideaflow-network-workflow/references/prompt-library.md) include eight [dashboard and roster exercises](skills/ideaflow-network-workflow/references/prompt-library.md#dashboard-and-roster-exercises).
+- [30 fictional corrections](docs/feedback/portable/ask-examples.md) show the original input, a poor result, a better result and the reasoning.
+- [219 additional fictional scenarios](docs/feedback/portable/Examples.md) specify expected results and failure conditions. They are test cases, not a pass count.
+
+Rebuild the sample with `python3 demo_dashboard.py`. Run `python3 check_examples.py` to validate the examples and links.
+Run `python3 check_demo.py` with Playwright and Chromium installed to test desktop and mobile layouts.
+The standalone sample stores edits in the browser. The full local viewer uses SQLite for decisions.
+
+## Existing workspace and setup
 
 A private, offline starter for turning conversations into source-linked profiles, asks, open Gestalts and knowledge. Python 3.8+ and a browser are enough. The demo uses fictional people and works without accounts or API keys.
 
 ## Set it up with a friend
 
-[Download the starter ZIP](https://github.com/tmad4000/local-network-app/archive/refs/heads/main.zip), extract it, and open that folder in Codex or Claude Code. Use this prompt:
+[Download the starter ZIP](https://github.com/tmad4000/local-network-public/archive/refs/heads/main.zip), extract it, and open that folder in Codex or Claude Code. Use this prompt:
 
 > Read SKILL.md and show me the fictional My Network demo. Open Remy's profile, find the star-chart to-do, and show me the message that tagged it. Then help me choose which of my conversations to import.
 

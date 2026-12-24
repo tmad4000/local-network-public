@@ -1,0 +1,212 @@
+[
+  {
+    "rule": "specific",
+    "input": "Could you check the blue trail markers before Friday?",
+    "exclude": "Request concerning an action.",
+    "include": "Check the blue trail markers before Friday.",
+    "reason": "Keep the object and deadline. Omit a generic action label."
+  },
+  {
+    "rule": "direction",
+    "input": "Sora asks Finn to send her the museum brochure.",
+    "exclude": "Sora will send Finn a brochure.",
+    "include": "Finn was asked to send the museum brochure to Sora.",
+    "reason": "Preserve who asked whom. A request alone does not establish a commitment."
+  },
+  {
+    "rule": "meeting",
+    "input": "Can you meet after the matinee on May 8? The latest reply says 4 pm works.",
+    "exclude": "Open follow-up forever.",
+    "include": "Keep May 8 as the meeting window and put the exchange in history afterward.",
+    "reason": "Availability does not prove that a meeting occurred."
+  },
+  {
+    "rule": "coordination",
+    "input": "Are you by the west entrance now?",
+    "exclude": "A continuing obligation to visit.",
+    "include": "Short-lived coordination about the west entrance.",
+    "reason": "Keep the source in history. Exclude it from ongoing work."
+  },
+  {
+    "rule": "invitation",
+    "input": "Would you join the lighthouse tour this Sunday?",
+    "exclude": "The person attended the tour.",
+    "include": "An invitation to the lighthouse tour on Sunday.",
+    "reason": "An invitation or a tentative RSVP does not establish attendance."
+  },
+  {
+    "rule": "offer",
+    "input": "I could look over your poster this morning if useful.",
+    "exclude": "The recipient must review a poster.",
+    "include": "The speaker offered a poster review this morning.",
+    "reason": "An offer does not create an assigned task."
+  },
+  {
+    "rule": "ambiguity",
+    "input": "Did anyone manage to find it?",
+    "exclude": "Locate the missing canoe.",
+    "include": "A group question about an unspecified object.",
+    "reason": "Do not infer the object or a personal assignment."
+  },
+  {
+    "rule": "rhetorical",
+    "input": "Wouldn't it be nice if every town had a library?",
+    "exclude": "Build a library.",
+    "include": "A general observation about libraries.",
+    "reason": "Exclude rhetorical questions from the task queue."
+  },
+  {
+    "rule": "options",
+    "input": "Would you like to exhibit or just visit the fair?",
+    "exclude": "Confirmed exhibitor.",
+    "include": "The person was asked to exhibit or visit.",
+    "reason": "Keep alternatives until someone chooses."
+  },
+  {
+    "rule": "intro",
+    "input": "Can you introduce me to the lighthouse keeper?",
+    "exclude": "Introduction completed.",
+    "include": "An introduction was requested.",
+    "reason": "A request, an offer, an acceptance and a completed introduction have separate states."
+  },
+  {
+    "rule": "resource",
+    "input": "Lio sends a link to a pottery catalog.",
+    "exclude": "Someone shared a link.",
+    "include": "Lio shared the pottery catalog. Preserve the original URL.",
+    "reason": "Include sender and supported subject. A link alone does not imply a task."
+  },
+  {
+    "rule": "domain",
+    "input": "Nia sends a link to example.org with no preview or surrounding description.",
+    "exclude": "Nia recommended a specific course.",
+    "include": "Nia shared an example.org link.",
+    "reason": "Preserve the destination without inventing its topic."
+  },
+  {
+    "rule": "link_context",
+    "input": "Eli sends a concert link and asks if playing there would be worthwhile.",
+    "exclude": "Concert home page.",
+    "include": "Eli asked for advice on playing at the concert. Retain the source link.",
+    "reason": "Preserve the question alongside the resource."
+  },
+  {
+    "rule": "knowledge",
+    "input": "Ren mentions wanting to study architecture someday.",
+    "exclude": "Apply to architecture school.",
+    "include": "Ren is interested in architecture.",
+    "reason": "Distinguish interests from promises."
+  },
+  {
+    "rule": "context",
+    "input": "Ina asks for a recipe reader and later says two apps failed.",
+    "exclude": "Recommend the same two apps again.",
+    "include": "Keep the original request and the later report about failed options.",
+    "reason": "Link later context without changing who made the request."
+  },
+  {
+    "rule": "identity",
+    "input": "Two directory entries use the same name and different verified emails.",
+    "exclude": "Merge the people by display name.",
+    "include": "Keep the identities separate pending corroboration.",
+    "reason": "Correct a display label without merging identities."
+  },
+  {
+    "rule": "tag",
+    "input": "The owner replies #todo to a message about sending a kiln diagram.",
+    "exclude": "A separate task named #todo.",
+    "include": "Send the kiln diagram. Link the tagged message and reply.",
+    "reason": "Honor an explicit tag and retain the evidence."
+  },
+  {
+    "rule": "age",
+    "input": "A six-month-old request for a translator has no deadline or resolution.",
+    "exclude": "Expired because it is old.",
+    "include": "Keep the original status and surface it for review.",
+    "reason": "Age alone cannot close work."
+  },
+  {
+    "rule": "state",
+    "input": "An accepted request awaits a sample from the printer.",
+    "exclude": "Undecided request in Review.",
+    "include": "Waiting on the printer. Reflect the same state across views after reload.",
+    "reason": "Reserve Review for decisions the owner has yet to make."
+  },
+  {
+    "rule": "event",
+    "input": "A new contact appears while two public fairs overlap.",
+    "exclude": "Met at the first fair.",
+    "include": "Show both events as possibilities.",
+    "reason": "Time or a matching name alone does not prove where two people met."
+  },
+  {
+    "rule": "roles",
+    "input": "Ari cohosts an exhibition in a studio.",
+    "exclude": "Ari lives at the studio.",
+    "include": "Ari cohosted the exhibition. Residency is unknown.",
+    "reason": "Distinguish venue, host, visitor and resident."
+  },
+  {
+    "rule": "dates",
+    "input": "A workshop invitation arrived in March. A personal note confirms attendance in April.",
+    "exclude": "First contact and visit were both in April.",
+    "include": "First known in March. Visited in April.",
+    "reason": "Separate discovery from attendance and record evidence for each."
+  },
+  {
+    "rule": "membership",
+    "input": "One person helps two volunteer teams. One team keeps its notes private.",
+    "exclude": "Combine both teams' notes in every view.",
+    "include": "Use one person with separate memberships, stages and notes.",
+    "reason": "A shared identity does not grant access to another context."
+  },
+  {
+    "rule": "navigation",
+    "input": "Search a list of 12 fictional visitors, then reset the search.",
+    "exclude": "Open the first unrelated board.",
+    "include": "Stay on the same list and restore all 12 rows.",
+    "reason": "Preserve the selected board across reset and reload."
+  },
+  {
+    "rule": "source",
+    "input": "A short link redirected after the original citation was captured.",
+    "exclude": "Replace the source with the current redirect.",
+    "include": "Preserve the original URL alongside any resolved destination.",
+    "reason": "A changed preview must not rewrite source evidence."
+  },
+  {
+    "rule": "coverage",
+    "input": "Messages were imported through March 3. The user opens the app March 20.",
+    "exclude": "Nobody replied by March 20.",
+    "include": "Show the March 3 cutoff and flag the unreviewed interval.",
+    "reason": "A missing import is not evidence of silence."
+  },
+  {
+    "rule": "redaction",
+    "input": "A volunteer asks privately for help arranging a ride.",
+    "exclude": "Publish the private request with the name removed.",
+    "include": "Keep the original private. Offer a separate draft with only approved details.",
+    "reason": "Anonymizing a name alone does not authorize publication."
+  },
+  {
+    "rule": "scope",
+    "input": "A person has a restricted note on one board and an ordinary profile elsewhere.",
+    "exclude": "The note appears in search snippets and a generated demo.",
+    "include": "Keep restricted content out of search, counts, exports and sample builds.",
+    "reason": "Fictional fixtures must never read an owner's workspace."
+  },
+  {
+    "rule": "sync",
+    "input": "A ticket moves from Open to Waiting on the board. A stale tab attempts to close it.",
+    "exclude": "Silently replace the latest decision.",
+    "include": "Refresh the record and resolve the conflict. Show one status across views.",
+    "reason": "Use one stable ID and detect stale writes."
+  },
+  {
+    "rule": "unconfirmed",
+    "input": "A short reply says yes to a proposed introduction.",
+    "exclude": "Record that the parties were introduced.",
+    "include": "Record acceptance and wait for evidence of the introduction.",
+    "reason": "Keep acceptance distinct from completion."
+  }
+]

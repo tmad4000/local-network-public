@@ -1,0 +1,47 @@
+// Browser-only store for the fictional sample. Never opens an owner workspace.
+globalThis.NetworkEntryStatus = (() => {
+  const key='local-network-fictional-demo-v1';
+  function read(){
+    try {return JSON.parse(localStorage.getItem(key))||{asks:{},cards:{}}}
+    catch {return {asks:{},cards:{}}}
+  }
+  let data=read();
+  function persist(next) {
+    try {localStorage.setItem(key, JSON.stringify(next))}
+    catch {throw Error('This browser does not allow local storage. Changes could not be saved.')}
+    data=next;
+  }
+  function initialize(model) {
+    const day=offset=>new Date(Date.now()-86400000*offset).toISOString().slice(0,10);
+    for(const p of Object.values(model.people))p.latest=day(p.days);
+    for(const r of model.rows){
+      r.day=day(r.days);
+      if(r.expired)r.through=day(2);
+    }
+    for(const b of model.boards)for(const c of b.cards){
+      const stage=data.cards[b.key+'/'+c.id];
+      if(b.stages.includes(stage))c.stage=stage;
+    }
+    document.getElementById('clear-demo').onclick=()=>{
+      localStorage.removeItem(key);
+      location.reload();
+    };
+  }
+  function save(id,edit,revision) {
+    const next=read();
+    if((next.asks[id]?.revision||0)!==revision){
+      data=next;
+      window.dispatchEvent(new Event('entry-status-updated'));
+      throw Error('This ask changed. Review the latest status and try again.');
+    }
+    next.asks[id]={edit,revision:revision+1};
+    persist(next);
+    window.dispatchEvent(new Event('entry-status-updated'));
+  }
+  function move(board,id,stage){
+    const next=read();
+    next.cards[board+'/'+id]=stage;
+    persist(next);
+  }
+  return {initialize,get:id=>data.asks[id],save,move};
+})();

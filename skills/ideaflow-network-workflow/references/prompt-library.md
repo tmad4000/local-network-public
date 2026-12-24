@@ -96,3 +96,23 @@ Use these as templates and supply the current workspace’s coordinator, destina
 **P36 — Portable prompts and code.** “Commit and push the latest reusable code, user-request record and continuation prompts to their agreed remotes. Keep credentials, message archives, private provider outputs and real network databases local. Verify the remote branch rather than assuming a push succeeded.”
 
 For dossier coverage, conversation briefs, mutuals, goals, project status and design review, use the [profile workflow prompts](profile-workflows.md).
+
+## Dashboard and roster exercises
+
+These prompts use the fictional sample. Keep the exercise local and do not send messages.
+
+**P37 — Trace one ask.** “Open Local-Network-Demo.html. Move Reserve the telescope to Waiting on. Reload the list, board, dashboard and River’s page. Show the status in each view and report any disagreement.”
+
+**P38 — Explain the next move.** “Compare the school visit question with the observatory opening hours. Which needs a decision? Which already has someone responsible? Leave the ambiguous question in Review.”
+
+**P39 — Audit old work.** “Find the request for an astronomy mentor and the meeting at the west entrance. Which has an explicit expiry? Show how to keep an old, unresolved request open and identify missing evidence.”
+
+**P40 — Inspect a person.** “Open River’s card from the board. Show the person’s latest requests, then inspect their astronomy night pipeline stage. Change that stage and check that the request status stays the same.”
+
+**P41 — Avoid mistaken identity.** “Two people named Alex appear in a guild directory. One is listed as a guest speaker. Show their separate source rows and explain what evidence could link each to a profile.”
+
+**P42 — Explain a shared network.** “Invent two membership rows for a club. Show evidence for each side. Replace one row with an invitation and verify that confirmed membership disappears.”
+
+**P43 — Review a correction.** “Use the fictional ask examples. Pick a reversed request and a vague summary. Show the input, the incorrect result, the corrected result and a test that would catch the error.”
+
+**P44 — Check sharing boundaries.** “Use only invented people and messages. Put a distinctive fictional label on a restricted board. Search ordinary page data, counts, exports and links for the label and its members. Report anything exposed without publishing the test workspace.”

@@ -1,0 +1,1535 @@
+[
+  {
+    "id": "MF-A233",
+    "area": "network",
+    "scenario": "Harbor Fellows and supper guests",
+    "include": "Moving a fellow onto the supper list needs an explicit choice.",
+    "exclude": "All fellows are silently dinner invitees."
+  },
+  {
+    "id": "MF-U16",
+    "area": "network",
+    "scenario": "New member of Harbor Fellows",
+    "include": "Show the documented affiliation alone.",
+    "exclude": "Treat every fellow as a personal connection."
+  },
+  {
+    "id": "MF-U16-b",
+    "area": "network",
+    "scenario": "Harbor Fellows · Class 07",
+    "include": "Find Class 07 under its community, then inspect a row without losing the roster.",
+    "exclude": "All classes appear as unrelated communities or clicking a row replaces the whole page."
+  },
+  {
+    "id": "MF-M64",
+    "area": "network",
+    "scenario": "North Coast Guild",
+    "include": "Selecting the name reveals the roster.",
+    "exclude": "A selection only shows a dataset description."
+  },
+  {
+    "id": "MF-M65",
+    "area": "network",
+    "scenario": "A guild with 10 records and 7 verified members",
+    "include": "Say 10 entries or 7 members with appropriate evidence.",
+    "exclude": "Count 10 members."
+  },
+  {
+    "id": "MF-M66",
+    "area": "network",
+    "scenario": "Lin occurs on two source lists",
+    "include": "Show each supported listing and its source.",
+    "exclude": "Invent an introduction from co-listing."
+  },
+  {
+    "id": "MF-B65",
+    "area": "network",
+    "scenario": "Two Robin Dale records in different rosters",
+    "include": "Both names remain inspectable and distinct until identity is established.",
+    "exclude": "Merge on name alone."
+  },
+  {
+    "id": "MF-B140",
+    "area": "network",
+    "scenario": "Harbor → Training → Cohort A",
+    "include": "A match remains reachable under each ancestor.",
+    "exclude": "Search hides descendants behind a collapsed parent."
+  },
+  {
+    "id": "MF-B144",
+    "area": "network",
+    "scenario": "Reading group references speakers",
+    "include": "Open the original speakers list and keep the parent count unchanged.",
+    "exclude": "Copy speaker rows or silently union them into the reading group."
+  },
+  {
+    "id": "MF-B147",
+    "area": "network",
+    "scenario": "First visit to a catalog",
+    "include": "Top branches are discoverable on first visit.",
+    "exclude": "Force open every branch on every redraw."
+  },
+  {
+    "id": "MF-J14",
+    "area": "network",
+    "scenario": "One request appears in two goal views",
+    "include": "Editing one canonical status updates both views.",
+    "exclude": "Rely on two independent copies."
+  },
+  {
+    "id": "MF-U15",
+    "area": "network",
+    "scenario": "Directory trial",
+    "include": "Switch back and retain the previous view and organization.",
+    "exclude": "Delete the former view while testing."
+  },
+  {
+    "id": "MF-S85",
+    "area": "network",
+    "scenario": "Two workspaces with different permissions",
+    "include": "Both expose the same controls against their own permitted rows.",
+    "exclude": "A separate prototype replaces the real interface or leaks the full data."
+  },
+  {
+    "id": "MF-U14",
+    "area": "network",
+    "scenario": "A named guild member has ten archived messages outside the current snapshot",
+    "include": "Show the distinction between linked and unlinked history.",
+    "exclude": "Report that no conversation ever happened."
+  },
+  {
+    "id": "MF-U13",
+    "area": "network",
+    "scenario": "Two Alex Lane rosters and a third-party mention",
+    "include": "Offer the two source records without claiming an established direct thread.",
+    "exclude": "Use a third-party mention as proof of direct correspondence."
+  },
+  {
+    "id": "MF-U8",
+    "area": "network",
+    "scenario": "An older member directory and a later event tracker",
+    "include": "Separate fit from invitation status and attendee evidence.",
+    "exclude": "Treat a suggested guest or positive RSVP as attendance."
+  },
+  {
+    "id": "MF-U9",
+    "area": "network",
+    "scenario": "Retrospective review",
+    "include": "Display evidence with no side effects.",
+    "exclude": "Create an invitation or contact the guest."
+  },
+  {
+    "id": "MF-K14",
+    "area": "network",
+    "scenario": "A new cohort table",
+    "include": "Pair the example with a regression check.",
+    "exclude": "Rely on an unlinked screenshot."
+  },
+  {
+    "id": "MF-A47",
+    "area": "profile",
+    "scenario": "Chat A starts in May, older export starts in January",
+    "include": "Explain dates per source.",
+    "exclude": "Call May the beginning of the relationship."
+  },
+  {
+    "id": "MF-A52",
+    "area": "profile",
+    "scenario": "A user corrects Mail to Chat",
+    "include": "Use Chat for the revised query.",
+    "exclude": "Keep answering about Mail."
+  },
+  {
+    "id": "MF-A187",
+    "area": "profile",
+    "scenario": "A person in a task",
+    "include": "Follow their name directly to their profile.",
+    "exclude": "Require a second name search in a separate index."
+  },
+  {
+    "id": "MF-A210",
+    "area": "profile",
+    "scenario": "A directory with five highlighted profiles",
+    "include": "A sixth person can be found through People.",
+    "exclude": "Limit the index to featured examples."
+  },
+  {
+    "id": "MF-A211",
+    "area": "profile",
+    "scenario": "A six-section biography",
+    "include": "Navigate to a section and back to the overview.",
+    "exclude": "Require repeated long scrolling."
+  },
+  {
+    "id": "MF-A219",
+    "area": "profile",
+    "scenario": "A profile with 80 findings",
+    "include": "Collapse the stream while retaining access to all findings.",
+    "exclude": "Remove the evidence to make the page compact."
+  },
+  {
+    "id": "MF-A230",
+    "area": "profile",
+    "scenario": "One partner, 20 exchanges, three collaborators",
+    "include": "Expose collaborators first and keep all 20 exchanges reachable.",
+    "exclude": "Present 20 duplicates as the primary relationship view."
+  },
+  {
+    "id": "MF-B33",
+    "area": "profile",
+    "scenario": "An unreviewed direct thread with 17 messages",
+    "include": "Show 17 messages and dates, with review status separate.",
+    "exclude": "Display zero or no history because no themes exist."
+  },
+  {
+    "id": "MF-B43",
+    "area": "profile",
+    "scenario": "A cited message in a longer archive",
+    "include": "Read surrounding permitted records in context.",
+    "exclude": "Force the reader to use only a detached excerpt."
+  },
+  {
+    "id": "MF-B44",
+    "area": "profile",
+    "scenario": "A six-year correspondence",
+    "include": "Show start, end and count clearly.",
+    "exclude": "Use a large box for each date or only show the latest date."
+  },
+  {
+    "id": "MF-B47",
+    "area": "profile",
+    "scenario": "Search for River while reviewing projects",
+    "include": "Open River directly and navigate back.",
+    "exclude": "Require the People index as an intermediate step."
+  },
+  {
+    "id": "MF-B48",
+    "area": "profile",
+    "scenario": "Open two sections and follow a source",
+    "include": "Both sections remain open after Back.",
+    "exclude": "Reset the profile on return."
+  },
+  {
+    "id": "MF-B51",
+    "area": "profile",
+    "scenario": "Director and board member for the same term",
+    "include": "One appointment with two source links.",
+    "exclude": "Repeat a single role or combine separate terms."
+  },
+  {
+    "id": "MF-B56",
+    "area": "profile",
+    "scenario": "A channel with no matched direct thread",
+    "include": "Describe the check and its limits.",
+    "exclude": "Claim that no communication exists."
+  },
+  {
+    "id": "MF-B57",
+    "area": "profile",
+    "scenario": "A celebration on the weekend",
+    "include": "Record a possible anniversary window if useful.",
+    "exclude": "Declare the celebration date to be an exact birthday."
+  },
+  {
+    "id": "MF-B58",
+    "area": "profile",
+    "scenario": "A person with five roles",
+    "include": "Switch between densities while retaining citations.",
+    "exclude": "Discard four roles in the underlying record."
+  },
+  {
+    "id": "MF-B59",
+    "area": "profile",
+    "scenario": "A small headshot",
+    "include": "Zoom and close without losing focus.",
+    "exclude": "Crop the face or enlarge all profile rows."
+  },
+  {
+    "id": "MF-B62",
+    "area": "profile",
+    "scenario": "Director, Harbor Labs",
+    "include": "Read the role and open its source.",
+    "exclude": "Style the main role as a tiny footnote."
+  },
+  {
+    "id": "MF-B66",
+    "area": "profile",
+    "scenario": "An evaluator opens a network page",
+    "include": "Open the sample profiles without searching by name.",
+    "exclude": "Hide the samples in developer documentation."
+  },
+  {
+    "id": "MF-B70",
+    "area": "profile",
+    "scenario": "Return to a previously inspected person",
+    "include": "Show recent local choices with a way to clear them.",
+    "exclude": "Mix up searches from different users."
+  },
+  {
+    "id": "MF-B88",
+    "area": "profile",
+    "scenario": "Two profiles open",
+    "include": "Tab titles identify different names.",
+    "exclude": "Use the same generic title for both."
+  },
+  {
+    "id": "MF-B90",
+    "area": "profile",
+    "scenario": "Two people share a collaborator",
+    "include": "Label the evidence connecting each person.",
+    "exclude": "Infer friends from shared group membership."
+  },
+  {
+    "id": "MF-B104",
+    "area": "profile",
+    "scenario": "A host introduced two speakers in 2020",
+    "include": "Distinguish the introducer from the two recipients.",
+    "exclude": "Suggest current residence from an old meeting location."
+  },
+  {
+    "id": "MF-B109",
+    "area": "profile",
+    "scenario": "A recent message about a proposal",
+    "include": "Show when, where and what it concerned.",
+    "exclude": "Show only the career chronology."
+  },
+  {
+    "id": "MF-B111",
+    "area": "profile",
+    "scenario": "A prior conversation about a grant",
+    "include": "Surface the actual grant question.",
+    "exclude": "Use the heading Relationship as the topic."
+  },
+  {
+    "id": "MF-B114",
+    "area": "profile",
+    "scenario": "A speaker asked for slides",
+    "include": "Say the speaker requested slides.",
+    "exclude": "Summarize as They wrote."
+  },
+  {
+    "id": "MF-B118",
+    "area": "profile",
+    "scenario": "A city beside a disclosure triangle",
+    "include": "City and label share a baseline.",
+    "exclude": "Let the city drift under the control."
+  },
+  {
+    "id": "MF-B138",
+    "area": "profile",
+    "scenario": "A sample with no eligible summary",
+    "include": "Show a meaningful empty state.",
+    "exclude": "Leave a heading with blank space."
+  },
+  {
+    "id": "MF-U7",
+    "area": "profile",
+    "scenario": "Meeting prep and longitudinal review",
+    "include": "Quick context and the longer history agree.",
+    "exclude": "Maintain two unsourced competing biographies."
+  },
+  {
+    "id": "MF-D1",
+    "area": "findings",
+    "scenario": "A task to check a draft",
+    "include": "Render the task type separately from its description.",
+    "exclude": "Prefix each task body with repetitive metadata."
+  },
+  {
+    "id": "MF-D6",
+    "area": "findings",
+    "scenario": "Mira assigns Ezra a call",
+    "include": "Ezra is the named assignee.",
+    "exclude": "Interpret the assignment as automatic acceptance."
+  },
+  {
+    "id": "MF-A24",
+    "area": "findings",
+    "scenario": "An ask closes and then reopens",
+    "include": "The item returns to the open query exactly once.",
+    "exclude": "A stale completed copy stays behind."
+  },
+  {
+    "id": "MF-A28",
+    "area": "findings",
+    "scenario": "A dictated section name gains an extra word",
+    "include": "Apply the speaker’s correction.",
+    "exclude": "Invent a permanent new product label."
+  },
+  {
+    "id": "MF-A45",
+    "area": "findings",
+    "scenario": "A reader offers a report to a colleague",
+    "include": "Record the offer direction and wait for delivery evidence.",
+    "exclude": "Mark the report as delivered."
+  },
+  {
+    "id": "MF-A54",
+    "area": "findings",
+    "scenario": "Luz introduced Aki to Pat",
+    "include": "All three roles are visible at a glance.",
+    "exclude": "Hide the introducer or repeat a name as a role."
+  },
+  {
+    "id": "MF-A85",
+    "area": "findings",
+    "scenario": "Find Val among 300 names",
+    "include": "Type a partial name and select the result.",
+    "exclude": "Force scrolling through all names."
+  },
+  {
+    "id": "MF-A90",
+    "area": "findings",
+    "scenario": "Filter by two words and source",
+    "include": "Reset in one action.",
+    "exclude": "Hide reset in a separate page."
+  },
+  {
+    "id": "MF-A103",
+    "area": "findings",
+    "scenario": "135 findings grouped in pages of 50",
+    "include": "Jump to page three at either end and see 35 rows.",
+    "exclude": "Require 100-row increments at the bottom only."
+  },
+  {
+    "id": "MF-A220",
+    "area": "findings",
+    "scenario": "An unrecognized sender and two known contacts",
+    "include": "Toggle the unknown sender without destroying data.",
+    "exclude": "Silently discard the unknown sender."
+  },
+  {
+    "id": "MF-A244",
+    "area": "findings",
+    "scenario": "An unstarted action is completed",
+    "include": "The new state is visible and can be reversed.",
+    "exclude": "Render every row as a large checkbox."
+  },
+  {
+    "id": "MF-S54",
+    "area": "findings",
+    "scenario": "A quote identifies the recipient of a ride offer",
+    "include": "Resolve the recipient from the quote and expose the basis.",
+    "exclude": "Guess the most active participant."
+  },
+  {
+    "id": "MF-S55",
+    "area": "findings",
+    "scenario": "Six omitted records between excerpts",
+    "include": "Display a gap marker between excerpts.",
+    "exclude": "Present the quotes as back-to-back."
+  },
+  {
+    "id": "MF-S89",
+    "area": "findings",
+    "scenario": "Three types in a sample",
+    "include": "Toggle individual types and verify counts.",
+    "exclude": "Omit entire classes from the sample viewer."
+  },
+  {
+    "id": "MF-S92",
+    "area": "findings",
+    "scenario": "System alert and a real group",
+    "include": "Keep the real group.",
+    "exclude": "Recommend reconnecting with a notification bot."
+  },
+  {
+    "id": "MF-S93",
+    "area": "findings",
+    "scenario": "A person agrees to a venue",
+    "include": "Show what was agreed and by whom.",
+    "exclude": "Display accepts the suggestion without context."
+  },
+  {
+    "id": "MF-C1",
+    "area": "findings",
+    "scenario": "A greeting is answered later that day",
+    "include": "Link the reply evidence.",
+    "exclude": "Leave the greeting automatically classified as an open task."
+  },
+  {
+    "id": "MF-C4",
+    "area": "findings",
+    "scenario": "A team chat with three participants",
+    "include": "Show actor and intended recipient when supported.",
+    "exclude": "Assign every group request to the owner."
+  },
+  {
+    "id": "MF-C5",
+    "area": "findings",
+    "scenario": "Eight records on two channels",
+    "include": "Show five after a five-row channel filter.",
+    "exclude": "Leave eight visible as if all matched."
+  },
+  {
+    "id": "MF-C6",
+    "area": "findings",
+    "scenario": "Casey Reed appears twice with one ID, a namesake has a different ID",
+    "include": "Present two distinct labeled choices.",
+    "exclude": "Offer three indistinguishable entries or collapse both people."
+  },
+  {
+    "id": "MF-C9",
+    "area": "findings",
+    "scenario": "An omitted file precedes a reply",
+    "include": "Retain a marker where permitted.",
+    "exclude": "Leak withheld content or fabricate attachment content."
+  },
+  {
+    "id": "MF-C14",
+    "area": "findings",
+    "scenario": "A sample with unanswered questions outside a selected date range",
+    "include": "Explain the current filter and permit widening the search.",
+    "exclude": "Assert the person never asked anything."
+  },
+  {
+    "id": "MF-C19",
+    "area": "findings",
+    "scenario": "An answered request awaits evidence review",
+    "include": "Show Answered and Needs review as separate dimensions.",
+    "exclude": "Reopen an answered ask when review is pending."
+  },
+  {
+    "id": "MF-J7",
+    "area": "planning",
+    "scenario": "Learn a language and organize a group",
+    "include": "Label goal scope independently.",
+    "exclude": "Treat both as relationship follow-ups."
+  },
+  {
+    "id": "MF-B34",
+    "area": "planning",
+    "scenario": "Two founders may benefit from an introduction",
+    "include": "Track interest separately for each party.",
+    "exclude": "Send an introduction based on a match score."
+  },
+  {
+    "id": "MF-A245",
+    "area": "planning",
+    "scenario": "A goal with a long rationale",
+    "include": "Keep the full rationale within reach.",
+    "exclude": "Repeat the rationale on every row."
+  },
+  {
+    "id": "MF-B87",
+    "area": "planning",
+    "scenario": "A low-urgency high-value conversation this quarter",
+    "include": "Preserve both dimensions and the flexible window.",
+    "exclude": "Assign an invented exact deadline."
+  },
+  {
+    "id": "MF-B106",
+    "area": "planning",
+    "scenario": "Four tasks with different priorities",
+    "include": "Display separate points or cards in context.",
+    "exclude": "Label an ordinary list a matrix."
+  },
+  {
+    "id": "MF-B108",
+    "area": "planning",
+    "scenario": "A task to review a proposal",
+    "include": "Show the action label.",
+    "exclude": "Use a number as the sole identifier."
+  },
+  {
+    "id": "MF-B89",
+    "area": "planning",
+    "scenario": "An issue has been seen but work has not begun",
+    "include": "Mark acknowledged without implying work is underway.",
+    "exclude": "Treat seen as done."
+  },
+  {
+    "id": "MF-B117",
+    "area": "planning",
+    "scenario": "An old contact was messaged yesterday",
+    "include": "Sort by interaction timestamp.",
+    "exclude": "Sort by the profile build date."
+  },
+  {
+    "id": "MF-B126",
+    "area": "planning",
+    "scenario": "Improve education versus test a weekday tutoring pilot",
+    "include": "Classify the pilot as a concrete idea.",
+    "exclude": "Treat a broad aspiration as a scoped project."
+  },
+  {
+    "id": "MF-B134",
+    "area": "planning",
+    "scenario": "Learn to ski versus a pilot for lending ski equipment",
+    "include": "Show the equipment pilot with its rationale.",
+    "exclude": "Promote every aspiration into the idea base."
+  },
+  {
+    "id": "MF-B130",
+    "area": "planning",
+    "scenario": "A shared notebook with two contributors",
+    "include": "Filter to one author without changing ownership.",
+    "exclude": "Assign all ideas to the notebook owner."
+  },
+  {
+    "id": "MF-B131",
+    "area": "planning",
+    "scenario": "Three ideas and six authors",
+    "include": "Hide the authors and retain all three ideas.",
+    "exclude": "Delete concepts when their author layer is hidden."
+  },
+  {
+    "id": "MF-A89",
+    "area": "navigation",
+    "scenario": "A source note opened from a profile",
+    "include": "Return to the correct index.",
+    "exclude": "Force browser-history guessing."
+  },
+  {
+    "id": "MF-A97",
+    "area": "navigation",
+    "scenario": "An article with eight sections",
+    "include": "Jump to section seven and collapse the sidebar.",
+    "exclude": "Use a static non-clickable list."
+  },
+  {
+    "id": "MF-A226",
+    "area": "navigation",
+    "scenario": "Open a graph from filtered search",
+    "include": "The original filters survive.",
+    "exclude": "Replace the filtered search page."
+  },
+  {
+    "id": "MF-A229",
+    "area": "navigation",
+    "scenario": "A user looking for a profile",
+    "include": "Reach it from People.",
+    "exclude": "Require knowledge of an internal project nickname."
+  },
+  {
+    "id": "MF-B68",
+    "area": "navigation",
+    "scenario": "A 125-row roster with 50 displayed",
+    "include": "Download the complete permitted roster.",
+    "exclude": "Export the first page or include withheld rows."
+  },
+  {
+    "id": "MF-B139",
+    "area": "navigation",
+    "scenario": "A nested map opened directly",
+    "include": "Navigate home without history.",
+    "exclude": "Depend entirely on browser Back."
+  },
+  {
+    "id": "MF-A254",
+    "area": "navigation",
+    "scenario": "A newer build appears during an edit",
+    "include": "Defer, preserve state and provide refresh.",
+    "exclude": "Discard pending input."
+  },
+  {
+    "id": "MF-B31",
+    "area": "navigation",
+    "scenario": "Design iteration",
+    "include": "Verify the earlier version remains recoverable.",
+    "exclude": "Call an unverified copy a rollback plan."
+  },
+  {
+    "id": "MF-B73",
+    "area": "navigation",
+    "scenario": "Two alternatives for a detail panel",
+    "include": "Both remain reachable by a stable link.",
+    "exclude": "Leave them discoverable only in open tabs."
+  },
+  {
+    "id": "MF-A161",
+    "area": "navigation",
+    "scenario": "A palette switch and a filter bar",
+    "include": "Labels stay legible in both themes.",
+    "exclude": "Wash out secondary text."
+  },
+  {
+    "id": "MF-B93",
+    "area": "navigation",
+    "scenario": "A set of career facts",
+    "include": "Readable data region in light and dark themes.",
+    "exclude": "Use identical low-contrast surfaces."
+  },
+  {
+    "id": "MF-B61",
+    "area": "navigation",
+    "scenario": "Compact role list",
+    "include": "Primary roles remain legible and controls are secondary.",
+    "exclude": "Use a bold heading for every detail."
+  },
+  {
+    "id": "MF-B76",
+    "area": "navigation",
+    "scenario": "A short profile header",
+    "include": "No empty toolbar line.",
+    "exclude": "Reserve an entire blank band."
+  },
+  {
+    "id": "MF-B86",
+    "area": "navigation",
+    "scenario": "A two-line name beside an avatar",
+    "include": "Avatar and name align as a unit.",
+    "exclude": "Avatar drifts into another section."
+  },
+  {
+    "id": "MF-C17",
+    "area": "navigation",
+    "scenario": "A heading, a sender and message text",
+    "include": "Consistent size per role.",
+    "exclude": "Use a different size for each metadata item."
+  },
+  {
+    "id": "MF-M14",
+    "area": "graph",
+    "scenario": "A single local dataset supports several views",
+    "include": "Open the same content in a roster and an outline.",
+    "exclude": "Require editing raw spreadsheet cells to explore the knowledge base."
+  },
+  {
+    "id": "MF-M17",
+    "area": "graph",
+    "scenario": "A long research note",
+    "include": "See a concise opening and expand on demand.",
+    "exclude": "Truncate without access to the rest."
+  },
+  {
+    "id": "MF-M24",
+    "area": "graph",
+    "scenario": "Parent with a child and grandchild",
+    "include": "Each level is legible in dark mode.",
+    "exclude": "A white tile obscures the parent boundary."
+  },
+  {
+    "id": "MF-M44",
+    "area": "graph",
+    "scenario": "A person connected to two ideas",
+    "include": "Expand the neighborhood from the person.",
+    "exclude": "Provide only a static overview."
+  },
+  {
+    "id": "MF-M46",
+    "area": "graph",
+    "scenario": "Two people and a project",
+    "include": "Show what each connection represents.",
+    "exclude": "Rely on unexplained colors alone."
+  },
+  {
+    "id": "MF-M56",
+    "area": "graph",
+    "scenario": "Reveal five adjacent nodes",
+    "include": "The active node stays visible.",
+    "exclude": "Jump to an unrelated area."
+  },
+  {
+    "id": "MF-M57",
+    "area": "graph",
+    "scenario": "Reveal the next six twice",
+    "include": "A second click or keypress works at the same target.",
+    "exclude": "Make the user hunt for the control."
+  },
+  {
+    "id": "MF-M59",
+    "area": "graph",
+    "scenario": "A node with 10 neighbors and a much larger graph",
+    "include": "Inspect the one-hop area.",
+    "exclude": "Render the entire graph for a local query."
+  },
+  {
+    "id": "MF-M60",
+    "area": "graph",
+    "scenario": "A long category list",
+    "include": "The selected row remains visible after toggling.",
+    "exclude": "Scroll the sidebar back to the top."
+  },
+  {
+    "id": "MF-M61",
+    "area": "graph",
+    "scenario": "A dense cluster of nodes",
+    "include": "Adjust spacing without changing the evidence.",
+    "exclude": "Treat proximity as an inferred relationship."
+  },
+  {
+    "id": "MF-M62",
+    "area": "graph",
+    "scenario": "Explore A then B then C",
+    "include": "Return to B with its original context.",
+    "exclude": "Return only to the global root."
+  },
+  {
+    "id": "MF-M67",
+    "area": "graph",
+    "scenario": "User asks for a feature in one viewer",
+    "include": "Apply the local change independently.",
+    "exclude": "Treat the older suggestion as permission for an ecosystem-wide rewrite."
+  },
+  {
+    "id": "MF-M68",
+    "area": "graph",
+    "scenario": "A roster of 8,000 entries",
+    "include": "Show a range, total and controls.",
+    "exclude": "Render thousands of rows at once."
+  },
+  {
+    "id": "MF-A138",
+    "area": "progress",
+    "scenario": "An index is partially built",
+    "include": "View saved results while jobs are paused.",
+    "exclude": "Require completion to see any result."
+  },
+  {
+    "id": "MF-A142",
+    "area": "progress",
+    "scenario": "A user is working in another window",
+    "include": "Progress remains available without changing tabs.",
+    "exclude": "Force repeated manual navigation."
+  },
+  {
+    "id": "MF-A149",
+    "area": "progress",
+    "scenario": "Two queued and one running item",
+    "include": "Show three items and one active worker.",
+    "exclude": "Count the backlog as activity."
+  },
+  {
+    "id": "MF-A152",
+    "area": "progress",
+    "scenario": "A compact progress pane",
+    "include": "Key counters remain visible and details expand.",
+    "exclude": "Hide the counters to reduce height."
+  },
+  {
+    "id": "MF-A154",
+    "area": "progress",
+    "scenario": "One refresh adds 12 records",
+    "include": "Show +12 with its interval.",
+    "exclude": "Show only a lifetime total."
+  },
+  {
+    "id": "MF-A171",
+    "area": "progress",
+    "scenario": "A new poll adds zero rows after a two-day pause",
+    "include": "Show the two-day gap separately from the recent poll.",
+    "exclude": "Imply records were added seconds ago."
+  },
+  {
+    "id": "MF-A185",
+    "area": "progress",
+    "scenario": "No recent completed calls",
+    "include": "Indicate ETA unavailable.",
+    "exclude": "Show a countdown from a stale rate."
+  },
+  {
+    "id": "MF-A215",
+    "area": "progress",
+    "scenario": "One stream is paused, one active",
+    "include": "Report both independently.",
+    "exclude": "Combine them into a single green status."
+  },
+  {
+    "id": "MF-A216",
+    "area": "progress",
+    "scenario": "An interrupted batch",
+    "include": "Resume from saved IDs and distinguish unresolved work.",
+    "exclude": "Restart blindly and count repeats as new coverage."
+  },
+  {
+    "id": "MF-A240",
+    "area": "progress",
+    "scenario": "Six available workers with one active",
+    "include": "Show the active count above expandable details.",
+    "exclude": "Hide all worker information or force full expansion."
+  },
+  {
+    "id": "MF-A274",
+    "area": "progress",
+    "scenario": "Two management windows",
+    "include": "Both native windows are visible.",
+    "exclude": "Substitute the network requests page."
+  },
+  {
+    "id": "MF-A279",
+    "area": "progress",
+    "scenario": "A stale worker has no verified heartbeat",
+    "include": "Keep the worker unconfirmed.",
+    "exclude": "Count the worker as actively processing."
+  },
+  {
+    "id": "MF-P1",
+    "area": "progress",
+    "scenario": "A contact has 30 of 50 known messages reviewed",
+    "include": "Report the per-person gap and stage.",
+    "exclude": "Use a global percentage to assert complete profiles."
+  },
+  {
+    "id": "MF-P2",
+    "area": "progress",
+    "scenario": "A contact with a partial archive",
+    "include": "Mark the summary as partial until reconciled.",
+    "exclude": "Claim lifetime completeness after one processing pass."
+  },
+  {
+    "id": "MF-H3",
+    "area": "companion",
+    "scenario": "An older request spans two threads",
+    "include": "Search brings up both relevant conversations.",
+    "exclude": "Confuse a chat question with a network relationship."
+  },
+  {
+    "id": "MF-H4",
+    "area": "companion",
+    "scenario": "Mac changes to dark mode",
+    "include": "The panel adapts without relaunch.",
+    "exclude": "Use fixed white sections."
+  },
+  {
+    "id": "MF-H5",
+    "area": "companion",
+    "scenario": "A pending question",
+    "include": "Identify and open its source conversation.",
+    "exclude": "Require several nested clicks."
+  },
+  {
+    "id": "MF-H6",
+    "area": "companion",
+    "scenario": "A later response resolves a question",
+    "include": "Show the evidence that it was answered.",
+    "exclude": "Close it solely because the thread is idle."
+  },
+  {
+    "id": "MF-H7",
+    "area": "companion",
+    "scenario": "A paraphrase loses an important qualifier",
+    "include": "Inspect the original request.",
+    "exclude": "Present only the paraphrase as evidence."
+  },
+  {
+    "id": "MF-H8",
+    "area": "companion",
+    "scenario": "An action appears on hover or focus",
+    "include": "Text does not jump and keyboard controls remain accessible.",
+    "exclude": "Permanent controls displace all content."
+  },
+  {
+    "id": "MF-M42",
+    "area": "companion",
+    "scenario": "A single action in a long list",
+    "include": "Reveal controls when needed.",
+    "exclude": "Show large checkboxes on every line."
+  },
+  {
+    "id": "MF-K1",
+    "area": "network",
+    "scenario": "Class 6 of Harbor Fellows",
+    "include": "Compare a class and the full community with distinct counts.",
+    "exclude": "Replace the directory with a class roster."
+  },
+  {
+    "id": "MF-K5",
+    "area": "network",
+    "scenario": "A catalog record has no named members",
+    "include": "Explain that the roster is unavailable.",
+    "exclude": "Say the organization has zero members."
+  },
+  {
+    "id": "MF-A181",
+    "area": "network",
+    "scenario": "One person has two affiliations",
+    "include": "Show evidence for each affiliation.",
+    "exclude": "Overwrite the first role with the second."
+  },
+  {
+    "id": "MF-L48",
+    "area": "network",
+    "scenario": "Two records provisionally match",
+    "include": "Undo restores both without losing sources.",
+    "exclude": "Erase the losing ID permanently."
+  },
+  {
+    "id": "MF-L54",
+    "area": "network",
+    "scenario": "A shared name with contradictory sources",
+    "include": "Explain the conflict and allow keeping records apart.",
+    "exclude": "Silently force a match."
+  },
+  {
+    "id": "MF-L59",
+    "area": "network",
+    "scenario": "Four pending identity decisions",
+    "include": "Open one and see source context and choices.",
+    "exclude": "Show a count without drill-down."
+  },
+  {
+    "id": "MF-R14",
+    "area": "network",
+    "scenario": "A recommendation for a collaborator",
+    "include": "Open the same saved result from either route.",
+    "exclude": "Create independent copies or leave it orphaned."
+  },
+  {
+    "id": "MF-K11",
+    "area": "network",
+    "scenario": "Two open network views",
+    "include": "Filtering the first leaves the second unchanged.",
+    "exclude": "Share volatile filter state across both."
+  },
+  {
+    "id": "MF-B46",
+    "area": "profile",
+    "scenario": "One highlighted job and two prior employers",
+    "include": "Allow inspection of all supported roles.",
+    "exclude": "Imply a highlight is the whole career."
+  },
+  {
+    "id": "MF-B50",
+    "area": "profile",
+    "scenario": "A checked channel has no verified match",
+    "include": "Explain the check and its outcome.",
+    "exclude": "Omit the channel or equate no match with no correspondence."
+  },
+  {
+    "id": "MF-B60",
+    "area": "profile",
+    "scenario": "Two coworkers share a name",
+    "include": "Show their different roles or affiliations.",
+    "exclude": "Make users open both pages to distinguish them."
+  },
+  {
+    "id": "MF-B74",
+    "area": "profile",
+    "scenario": "Two nearby section headings",
+    "include": "Preserve hierarchy with balanced spacing.",
+    "exclude": "Shrink the entire interface."
+  },
+  {
+    "id": "MF-B79",
+    "area": "profile",
+    "scenario": "A sparse profile and a fully linked one",
+    "include": "Both have intelligible evidence and missing-state treatment.",
+    "exclude": "Count an empty page as a passing sample."
+  },
+  {
+    "id": "MF-A25",
+    "area": "findings",
+    "scenario": "An unanswered favor request",
+    "include": "Track the request with its intended recipient.",
+    "exclude": "Create an accepted obligation automatically."
+  },
+  {
+    "id": "MF-C16",
+    "area": "findings",
+    "scenario": "Two authors in the feed",
+    "include": "Filter to the selected person in place.",
+    "exclude": "Navigate away and lose the search."
+  },
+  {
+    "id": "MF-C18",
+    "area": "findings",
+    "scenario": "A compact request with two parties",
+    "include": "Identify both parties on a concise row.",
+    "exclude": "Duplicate the actor on several rows."
+  },
+  {
+    "id": "MF-A98",
+    "area": "navigation",
+    "scenario": "A launch page with dozens of artifacts",
+    "include": "Top destinations are easy to scan.",
+    "exclude": "Give every raw file equal visual weight."
+  },
+  {
+    "id": "MF-A175",
+    "area": "navigation",
+    "scenario": "Two dashboard links",
+    "include": "Identify the hosted service and the offline experiment.",
+    "exclude": "Use the same ambiguous title for both."
+  },
+  {
+    "id": "MF-A144",
+    "area": "progress",
+    "scenario": "A scheduled job has no live sender",
+    "include": "Distinguish scheduled from active work.",
+    "exclude": "Label queued work as running."
+  },
+  {
+    "id": "MF-A159",
+    "area": "progress",
+    "scenario": "An alert appears in dark mode",
+    "include": "The state is visible without a glaring accent.",
+    "exclude": "Retain hard-coded neon colors."
+  },
+  {
+    "id": "MF-A167",
+    "area": "progress",
+    "scenario": "The staging database changes after publication",
+    "include": "Show different timestamps for staging and the published view.",
+    "exclude": "Imply all processed data is already visible."
+  },
+  {
+    "id": "MF-A276",
+    "area": "progress",
+    "scenario": "A long error on a narrow pane",
+    "include": "The full message remains readable.",
+    "exclude": "Clip the last line with no way to inspect it."
+  },
+  {
+    "id": "MF-A282",
+    "area": "progress",
+    "scenario": "An initial launch and a later manual collapse",
+    "include": "The first view is informative and a deliberate collapse stays accessible.",
+    "exclude": "Reopen the pane on every poll."
+  },
+  {
+    "id": "MF-L25",
+    "area": "progress",
+    "scenario": "Ten messages from one contact in a minute",
+    "include": "Each rate names its unit.",
+    "exclude": "Display ten contacts per minute."
+  },
+  {
+    "id": "MF-L35",
+    "area": "progress",
+    "scenario": "A user closes the expanded panel",
+    "include": "A reachable tab remains.",
+    "exclude": "Quit the whole app unexpectedly."
+  },
+  {
+    "id": "MF-L37",
+    "area": "progress",
+    "scenario": "A collapsed floating pane",
+    "include": "Show a reachable tab at the right edge.",
+    "exclude": "Leave a wide control covering content."
+  },
+  {
+    "id": "MF-L45",
+    "area": "progress",
+    "scenario": "A saved count is read by an accessibility client",
+    "include": "Value, unit and state agree with the UI.",
+    "exclude": "Only a pixel bar is available."
+  },
+  {
+    "id": "MF-L46",
+    "area": "progress",
+    "scenario": "A new batch is reviewed but unpublished",
+    "include": "Report the previous published total separately.",
+    "exclude": "Count staged names as newly available people."
+  },
+  {
+    "id": "MF-L47",
+    "area": "progress",
+    "scenario": "A stale runner is detected",
+    "include": "Report the last saved checkpoint and recovery owner.",
+    "exclude": "Repeat unconfirmed work without checking."
+  },
+  {
+    "id": "MF-A42",
+    "area": "planning",
+    "scenario": "Harbor contact last seen 14 months ago",
+    "include": "Identify the date and any coverage gap.",
+    "exclude": "Claim verified silence across unavailable channels."
+  },
+  {
+    "id": "MF-A39",
+    "area": "planning",
+    "scenario": "Workshop minutes with two assigned tasks",
+    "include": "Surface two tasks and link the notes.",
+    "exclude": "Turn all notes into tasks."
+  },
+  {
+    "id": "MF-B105",
+    "area": "planning",
+    "scenario": "Two contacts due on different days",
+    "include": "Distinguish due today from upcoming.",
+    "exclude": "Mark both as overdue."
+  },
+  {
+    "id": "MF-M39",
+    "area": "planning",
+    "scenario": "Regional roster missing a chapter",
+    "include": "Link its open task from the global queue.",
+    "exclude": "Treat missing members as a complete import."
+  },
+  {
+    "id": "MF-J9",
+    "area": "planning",
+    "scenario": "Neighbor proposed for a supper",
+    "include": "Mark as a dinner candidate.",
+    "exclude": "Infer an invitation or a meeting happened."
+  },
+  {
+    "id": "MF-B127",
+    "area": "planning",
+    "scenario": "Three notes blur ambition and project",
+    "include": "Allow unresolved label choices in review.",
+    "exclude": "Force each note into an untested category."
+  },
+  {
+    "id": "MF-A48",
+    "area": "findings",
+    "scenario": "Gift offered by the club to a member",
+    "include": "Group both labeled roles with the title.",
+    "exclude": "Require scrolling to see who offered it."
+  },
+  {
+    "id": "MF-A174",
+    "area": "findings",
+    "scenario": "Five findings actions on a small screen",
+    "include": "Keep the buttons legible and reachable.",
+    "exclude": "Pad controls until they displace the findings."
+  },
+  {
+    "id": "MF-S56",
+    "area": "findings",
+    "scenario": "Reply uses a nickname resolved in the prior turn",
+    "include": "Retrieve the source context and qualify the match.",
+    "exclude": "Invent an identity from the nickname alone."
+  },
+  {
+    "id": "MF-A213",
+    "area": "profile",
+    "scenario": "Two people share a name and one photo",
+    "include": "Apply the portrait only to the verified profile.",
+    "exclude": "Reuse the same portrait for both."
+  },
+  {
+    "id": "MF-A231",
+    "area": "profile",
+    "scenario": "Owner appears as a member and a sender",
+    "include": "Link verified self evidence to an owner record.",
+    "exclude": "Count self as another contact."
+  },
+  {
+    "id": "MF-A235",
+    "area": "profile",
+    "scenario": "Club lead with incoming and outgoing requests",
+    "include": "Reach both asks from the person record.",
+    "exclude": "Show only resources and introductions."
+  },
+  {
+    "id": "MF-B28",
+    "area": "profile",
+    "scenario": "Requests extracted before relationship review",
+    "include": "Show requests ready and themes pending.",
+    "exclude": "Mark all analysis complete."
+  },
+  {
+    "id": "MF-B32",
+    "area": "profile",
+    "scenario": "Coworkers met in a prior organization",
+    "include": "Show the supported year with source.",
+    "exclude": "Infer a first meeting from the earliest import."
+  },
+  {
+    "id": "MF-B37",
+    "area": "profile",
+    "scenario": "Two approved connection categories",
+    "include": "Link each record in the correct group.",
+    "exclude": "Generate duplicate identities from narrative mentions."
+  },
+  {
+    "id": "MF-B63",
+    "area": "profile",
+    "scenario": "Compact biography on a dim screen",
+    "include": "Make the collapsed state discernible.",
+    "exclude": "Rely on a nearly invisible triangle."
+  },
+  {
+    "id": "MF-B91",
+    "area": "profile",
+    "scenario": "Consultant with ten past roles",
+    "include": "Show highlights and an accessible expansion.",
+    "exclude": "Discard older roles when compacting."
+  },
+  {
+    "id": "MF-Y2",
+    "area": "profile",
+    "scenario": "Two concurrent affiliations with dates",
+    "include": "Retain each supported value or identify the gap.",
+    "exclude": "Silently overwrite the first affiliation."
+  },
+  {
+    "id": "MF-A126",
+    "area": "network",
+    "scenario": "Member opts out of export",
+    "include": "Keep the exclusion effective across linked identities.",
+    "exclude": "Export the profile under a second alias."
+  },
+  {
+    "id": "MF-K8",
+    "area": "network",
+    "scenario": "Proposed external directory import",
+    "include": "Keep collection pending until expressly approved.",
+    "exclude": "Launch a background crawl on opening the page."
+  },
+  {
+    "id": "MF-K15",
+    "area": "network",
+    "scenario": "Historic fellowship spreadsheet",
+    "include": "Link normalized entries back to the attachment.",
+    "exclude": "Leave membership available only as a download."
+  },
+  {
+    "id": "MF-K24",
+    "area": "network",
+    "scenario": "Shared dashboard with restricted contacts",
+    "include": "Use aggregate state and access-controlled references.",
+    "exclude": "Publish restricted names in the dashboard."
+  },
+  {
+    "id": "MF-K27",
+    "area": "network",
+    "scenario": "Membership summary with channel counts",
+    "include": "Restrict the view to allowed fields.",
+    "exclude": "Expose a message preview through a tooltip."
+  },
+  {
+    "id": "MF-K30",
+    "area": "network",
+    "scenario": "Preview shows ten of 90 eligible records",
+    "include": "Label the scope and total independently.",
+    "exclude": "Make the preview count look comprehensive."
+  },
+  {
+    "id": "MF-R27",
+    "area": "network",
+    "scenario": "Study with an unmatched beneficiary",
+    "include": "Save the source and flag the unresolved link.",
+    "exclude": "Attach the study to a namesake."
+  },
+  {
+    "id": "MF-S62",
+    "area": "network",
+    "scenario": "Restricted evaluation set with two chat types",
+    "include": "Include both with documented review status.",
+    "exclude": "Expose private conversations in public fixtures."
+  },
+  {
+    "id": "MF-U11",
+    "area": "network",
+    "scenario": "Profile contains message counts only",
+    "include": "State what is retained and recoverable.",
+    "exclude": "Promise source restoration from counts."
+  },
+  {
+    "id": "MF-U19",
+    "area": "network",
+    "scenario": "Two reviewers report different outcomes",
+    "include": "Keep both perspectives with distinct IDs.",
+    "exclude": "Invent endorsement or copy confidential raw text."
+  },
+  {
+    "id": "MF-A92",
+    "area": "navigation",
+    "scenario": "Open a design file from an index",
+    "include": "Recover the original index after viewing.",
+    "exclude": "Trap the viewer in an unsupported format."
+  },
+  {
+    "id": "MF-A225",
+    "area": "navigation",
+    "scenario": "Two designs for the same article",
+    "include": "Place the switch away from core data.",
+    "exclude": "Give the alternate view more weight than the title."
+  },
+  {
+    "id": "MF-A232",
+    "area": "navigation",
+    "scenario": "Reader switching between overview and directory",
+    "include": "Keep both destinations side by side.",
+    "exclude": "Hide the directory under an unrelated menu."
+  },
+  {
+    "id": "MF-M21",
+    "area": "navigation",
+    "scenario": "Select row 480 in a long roster",
+    "include": "Display details immediately while keeping the selected row visible.",
+    "exclude": "Place details above the visible area."
+  },
+  {
+    "id": "MF-M37",
+    "area": "navigation",
+    "scenario": "Stable hub with a prototype page",
+    "include": "Retain the main shortcuts with distinct styling.",
+    "exclude": "Promote every prototype to primary navigation."
+  },
+  {
+    "id": "MF-M63",
+    "area": "navigation",
+    "scenario": "An open tab has an older build",
+    "include": "Provide a timestamp and refresh action.",
+    "exclude": "Silently discard edits during reload."
+  },
+  {
+    "id": "MF-J12",
+    "area": "navigation",
+    "scenario": "Two projects with separate source locations",
+    "include": "Provide distinct repository and launch links.",
+    "exclude": "Point both to the same unrelated home page."
+  },
+  {
+    "id": "MF-J16",
+    "area": "navigation",
+    "scenario": "Outline with a dozen references",
+    "include": "Offer a collapsed group near the start.",
+    "exclude": "Bury links beneath every task."
+  },
+  {
+    "id": "MF-M47",
+    "area": "graph",
+    "scenario": "A cluster crosses two zoom levels",
+    "include": "Keep neighbors reachable through zoom.",
+    "exclude": "Snap back to the entire graph."
+  },
+  {
+    "id": "MF-M55",
+    "area": "graph",
+    "scenario": "Open a node twice during exploration",
+    "include": "Keep focus until an explicit focus action.",
+    "exclude": "Replace the neighborhood on double-click."
+  },
+  {
+    "id": "MF-M31",
+    "area": "graph",
+    "scenario": "Deep outline with three branches",
+    "include": "Zoom into one branch and navigate back.",
+    "exclude": "Lose siblings permanently on focus."
+  },
+  {
+    "id": "MF-M36",
+    "area": "graph",
+    "scenario": "Reference spreadsheet with a project note",
+    "include": "Keep a linked annotation without editing the source.",
+    "exclude": "Require converting the spreadsheet to edit a note."
+  },
+  {
+    "id": "MF-M40",
+    "area": "graph",
+    "scenario": "Prototype referenced by an encyclopedia",
+    "include": "Label the cross-link as a reference.",
+    "exclude": "Show a false containment relationship."
+  },
+  {
+    "id": "MF-M27",
+    "area": "graph",
+    "scenario": "Roster workbook with three sheets",
+    "include": "Expose tabs and allow rearranging a view.",
+    "exclude": "Require a dropdown for every sheet change."
+  },
+  {
+    "id": "MF-M19",
+    "area": "graph",
+    "scenario": "Web reference from an offline outline",
+    "include": "Show the external destination and retain the outline.",
+    "exclude": "Replace the application with a stalled web page."
+  },
+  {
+    "id": "MF-M30",
+    "area": "graph",
+    "scenario": "Activity feed with adjoining cards",
+    "include": "Keep one clear boundary.",
+    "exclude": "Draw two stacked rules."
+  },
+  {
+    "id": "MF-M6",
+    "area": "graph",
+    "scenario": "Notes added under three headings",
+    "include": "Link from recent activity to each note.",
+    "exclude": "Create independent copies in the stream."
+  },
+  {
+    "id": "MF-R30",
+    "area": "graph",
+    "scenario": "Question stored under a project",
+    "include": "Show its project context in the outline.",
+    "exclude": "Flatten all questions at the root."
+  },
+  {
+    "id": "MF-A148",
+    "area": "progress",
+    "scenario": "One live worker and one paused worker",
+    "include": "Identify the active worker with an accessible cue.",
+    "exclude": "Animate the paused worker as active."
+  },
+  {
+    "id": "MF-A150",
+    "area": "progress",
+    "scenario": "First launch on a small screen",
+    "include": "Offer a compact default and resizable expansion.",
+    "exclude": "Cover the active work area by default."
+  },
+  {
+    "id": "MF-A151",
+    "area": "progress",
+    "scenario": "Collapsed progress pane",
+    "include": "Reach full details in one action.",
+    "exclude": "Hide every exit from compact mode."
+  },
+  {
+    "id": "MF-A153",
+    "area": "progress",
+    "scenario": "Toggle details in the small pane",
+    "include": "Recompute height after each toggle.",
+    "exclude": "Reserve a blank expanded area indefinitely."
+  },
+  {
+    "id": "MF-A190",
+    "area": "progress",
+    "scenario": "A scheduled job loses connectivity",
+    "include": "Resume eligible work from a valid checkpoint.",
+    "exclude": "Continue through a manual pause."
+  },
+  {
+    "id": "MF-A249",
+    "area": "progress",
+    "scenario": "One provider is capped while another runs",
+    "include": "Distinguish blocked and running workers.",
+    "exclude": "Report a healthy total without a warning."
+  },
+  {
+    "id": "MF-A283",
+    "area": "progress",
+    "scenario": "Two completed reviews and one pending publication",
+    "include": "Show exactly which updates reached the directory.",
+    "exclude": "Treat local processing as successful publication."
+  },
+  {
+    "id": "MF-A277",
+    "area": "companion",
+    "scenario": "A closed question suggests a possible goal",
+    "include": "Identify the inference and preserve the question state.",
+    "exclude": "Present the inference as an explicit instruction."
+  },
+  {
+    "id": "MF-K21",
+    "area": "companion",
+    "scenario": "Two days of project questions",
+    "include": "Preserve dates and canonical links.",
+    "exclude": "Merge the sessions into an undated summary."
+  },
+  {
+    "id": "MF-H2",
+    "area": "companion",
+    "scenario": "Companion pane in light mode",
+    "include": "Maintain a consistent type system.",
+    "exclude": "Mix unrelated fonts and oversaturated status colors."
+  },
+  {
+    "id": "MF-M26",
+    "area": "companion",
+    "scenario": "Two companion apps running together",
+    "include": "Identify each by its dock icon.",
+    "exclude": "Use indistinguishable placeholders."
+  },
+  {
+    "id": "MF-S45",
+    "area": "companion",
+    "scenario": "Two right-edge widgets",
+    "include": "Keep both visible and independently reachable.",
+    "exclude": "Cover one with the other."
+  },
+  {
+    "id": "MF-S47",
+    "area": "companion",
+    "scenario": "Guest screen session and directory-limited shell",
+    "include": "Show each permission separately.",
+    "exclude": "Suggest unrestricted machine access."
+  }
+]

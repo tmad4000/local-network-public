@@ -5,6 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
  try{
  for(const arg of (process.argv.length>2?process.argv.slice(2):[path.resolve(__dirname,'../site/Lists.html')])){
   const page=await browser.newPage({viewport:{width:1100,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(9000);
   const url=pathToFileURL(path.resolve(arg)).href;await page.goto(url);await page.waitForSelector('#collection-folder option:nth-child(2)',{state:'attached'});
   const records=await page.evaluate(()=>{const d=JSON.parse(document.getElementById('browse-data').textContent);return d.datasets||d.collections.filter(c=>d.mode==='lists'?c.kind!=='network':c.kind==='network');});
   assert(records.length>=2);const [parent,child]=records;
@@ -14,7 +15,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
   await page.reload();await page.locator(form+' summary').waitFor();if(!await page.locator(form).evaluate(n=>n.open))await page.locator(form+' summary').click();assert.equal(await page.locator(form+' select').inputValue(),parent.id);assert.equal(await page.locator(form+' input').isDisabled(),true);
   await open(parent.id);const ids=await page.locator(form+' select option').evaluateAll(nodes=>nodes.map(n=>n.value));assert(!ids.includes(child.id)&&!ids.includes(parent.id));
   await page.locator(form+' input').fill('Review / Active');await page.getByRole('button',{name:'Save folder',exact:true}).click();
-  await page.locator('#collection-view').selectOption('folders');await page.locator('#q').fill(child.name);await page.waitForSelector('#folder-tree li a',{state:'visible'});assert(await page.locator('#folder-tree').getByText(child.name,{exact:true}).isVisible());
+  const hierarchy=page.locator('#nx-bar').getByRole('button',{name:'Hierarchy',exact:true});
+  if(await hierarchy.isVisible())await hierarchy.click();
+  else await page.locator('#collection-view').selectOption('folders');
+  await page.locator('#q').fill(child.name);await page.waitForSelector('#folder-tree li a',{state:'visible'});assert(await page.locator('#folder-tree').getByText(child.name,{exact:true}).isVisible());
   assert.match(await page.locator('#folder-tree').innerText(),/Review/);assert.match(await page.locator('#folder-tree').innerText(),/Active/);
   await page.locator('#q').fill('Review Active');const sel=page.locator('#collection-folder');await sel.selectOption({label:'Review / Active'});
   assert(await page.locator('#folder-tree').getByText(child.name,{exact:true}).isVisible());assert(await page.locator('#folder-tree').getByRole('link',{name:parent.name,exact:true}).isVisible());

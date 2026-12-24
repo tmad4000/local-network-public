@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="entry-status-endpoint" content="STATUS_URL">
+<meta name="context-endpoint" content="CONTEXT_URL">
+<title>Dashboard · Local Network</title>
+<style>/*STYLE*/</style>
+</head><body>
+<div id="top"><a class="word" href="#view=home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="16" r="9"/><circle cx="21" cy="16" r="9"/><path d="M16 3V29"/></g></svg>Local Network</a><small data-local-workspace></small>
+<nav id="nav"></nav>
+<select aria-label="Visibility" id="scope"><option value="ordinary">Ordinary</option><option value="dating">Dating</option><option value="all">Including confidential</option></select>
+<select id="theme" aria-label="Appearance"><option>System</option><option>Light</option><option>Dark</option></select></div>
+<main>
+<div id="intro"></div>
+<div id="tools">
+<input type="search" id="q" aria-label="Search" placeholder="Search asks or people…" autocomplete="off">
+<select id="side" aria-label="Direction"><option value="">Any direction</option><option value="me">On me</option><option value="others">On others</option><option value="unknown">Unassigned</option></select>
+<select id="stage" aria-label="Status"></select>
+<select id="kind" aria-label="Type"><option value="">Asks &amp; to-dos</option><option value="ask">Asks</option><option value="task">To-dos</option><option value="offer">Offers</option><option value="introduction">Introductions</option><option value="all">All findings</option></select>
+<button id="reset">Reset</button>
+</div>
+<div id="result"></div>
+<div class="foot"><span>Local Network 3.3.3 · Local on this Mac</span><a href="People.html">People</a><a href="Review.html">Findings</a><a href="Goals.html">Goals</a><a href="../MarkTree/Collection.html#graph">Network map</a></div>
+</main>
+<dialog id="person-panel" aria-labelledby="person-name">
+<header><div><small id="person-board"></small><h2 id="person-name"></h2></div><form method="dialog"><button aria-label="Close person details">Close</button></form></header>
+<div id="person-body"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script type="application/json" id="entry-decisions">DECISIONS_JSON</script>
+<script type="application/json" id="model">MODEL_JSON</script>
+<script>/*SCRIPT*/</script>
+</body></html>

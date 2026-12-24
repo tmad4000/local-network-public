@@ -21,12 +21,17 @@ function environment(saved,failStorage=false,fixture=payload) {
 }
 assert.equal(payload.goals.length,6);assert.equal(new Set(payload.goals.map(g=>g.id)).size,6);
 assert(payload.goals.every(g=>g.links.length>=2));
-const first=environment();assert.equal(first.get('goals').children.length,6);
+const first=environment();
+const groups=first.get('goals').children;
+assert(groups.every(group=>group.className==='goal-group' && group.children[0].tagName==='H2'));
+const cards=groups.flatMap(group=>group.children.slice(1));
+assert.deepStrictEqual(cards.map(card=>card.id).sort(),payload.goals.map(g=>g.id).sort());
 const counted=environment(null,false,{goals:[{...payload.goals[0],id:'reconnect',match_count:1,tracking:'Conversation review',links:[],sections:[
   {label:'Introduction requests',links:[{label:'Cited finding',href:'Review.html#search=one'}]},
   {label:'Dropped introductions',links:[]}
 ]}]});
-assert.equal(counted.get('goals').children[0].textContent,'Review past conversations');
+assert.equal(counted.get('goals').children[0].children[0].textContent,'Staying in touch');
+assert.equal(counted.get('goals').children[0].children[1].id,'reconnect');
 const disclosure=counted.get('reconnect').children.flatMap(child=>child.children).find(child=>child.className==='goal-evidence');
 assert.equal(disclosure.children[0].textContent,'Reviewed matches · 1');
 assert.deepEqual(disclosure.children.filter(child=>child.tagName==='DETAILS').map(child=>child.children[0].textContent),['Introduction requests · 1']);

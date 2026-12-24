@@ -1,0 +1,47 @@
+"""Check the fictional HTML, including persistence, without private data or servers."""
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+from demo_dashboard import build
+
+def check():
+    demo=Path(__file__).resolve().with_name('Local-Network-Demo.html')
+    assert demo.read_text(encoding='utf-8')==build(), 'Rebuild with python3 demo_dashboard.py'
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch()
+        for width in [1400,390]:
+            tab=browser.new_page(viewport={'width':width,'height':840})
+            errors=[]
+            tab.on('pageerror',lambda e:errors.append(str(e)))
+            tab.on('request',lambda r:errors.append(r.url) if not r.url.startswith('file:') else None)
+            url=demo.as_uri()+'#view='
+            tab.goto(url+'home')
+            status=tab.locator('[data-id="a1"] select').first
+            expect(status).to_have_value('open')
+            status.select_option('waiting')
+            for view in ['board','list','people&pid=river','home']:
+                tab.goto(url+view)
+                tab.reload()
+                expect(status).to_have_value('waiting')
+                if view=='board':
+                    expect(tab.locator('[data-drop="waiting"] [data-id="a1"]')).to_have_count(1)
+                    tab.locator('[data-id="a1"] [data-profile]').first.click()
+                    expect(tab.locator('#person-panel')).to_contain_text('River Example')
+                    tab.keyboard.press('Escape')
+                assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),view
+            tab.goto(url+'pipelines')
+            stage=tab.locator('[data-row="river"] select')
+            stage.select_option('Confirmed')
+            tab.reload()
+            expect(stage).to_have_value('Confirmed')
+            tab.goto(url+'sources')
+            expect(tab.locator('#result')).to_contain_text('fictional')
+            tab.locator('#clear-demo').click()
+            tab.goto(url+'home')
+            expect(status).to_have_value('open')
+            assert not errors,errors
+            print('Offline demo checks passed at',width)
+            tab.close()
+        browser.close()
+
+if __name__=='__main__':
+    check()
