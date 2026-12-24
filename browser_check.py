@@ -31,9 +31,16 @@ def main():
             tab.goto(url+'list')
             status = tab.locator('[data-id="a1"] select').first
             expect(status).to_have_value('open')
+            tab.goto(url+'magnetize')
+            tab.locator('#wish').fill('Find a telescope <example>')
+            tab.locator('[data-save]').click()
+            expect(tab.locator('[data-match]')).to_have_text('Find a telescope <example>')
+            tab.reload()
+            tab.locator('[data-match]').click()
+            expect(tab.locator('#result')).to_contain_text('Shared words')
             status.select_option('waiting')
             expect(tab.locator('#notice')).to_contain_text('Saved')
-            for view in ['board','people&pid=p1','home','list']:
+            for view in ['board','people&pid=p1','home','list','magnetize']:
                 tab.goto(url+view)
                 tab.reload()
                 expect(status).to_have_value('waiting')

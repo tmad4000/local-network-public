@@ -43,5 +43,17 @@ globalThis.NetworkEntryStatus = (() => {
     next.cards[board+'/'+id]=stage;
     persist(next);
   }
-  return {initialize,get:id=>data.asks[id],save,move};
+  function intentions(op,fields){
+    const next=read();
+    const items=next.intentions||[];
+    if(op==='add')items.unshift({id:items.length+1,title:fields.title,done:false,revision:0});
+    if(op==='toggle'){
+      const item=items.find(t=>t.id===fields.id);
+      if(!item||item.revision!==fields.revision)throw Error('Refresh first');
+      item.revision++;item.done=!item.done;
+    }
+    if(op!=='list')persist({...next,intentions:items});
+    return items;
+  }
+  return {initialize,intentions,get:id=>data.asks[id],save,move};
 })();

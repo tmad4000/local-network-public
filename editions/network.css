@@ -63,3 +63,16 @@ h2{font-size:27px;line-height:1.2}h3{font-size:16px}small,.foot,.hint{font-size:
 #person-body .encounter{margin-top:14px;background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:12px}
 .encounter small{font-weight:600;color:var(--pine)}
 .event-link{font-size:13px;margin-left:auto}
+
+.magnet{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:26px;align-items:start;margin:22px 0}
+.magnet section{min-width:0;overflow-wrap:anywhere}
+.magnet section:first-child{background:var(--wash);border-radius:18px;padding:24px;display:grid;gap:14px}
+.magnet .eyebrow{margin:0}
+.magnet textarea{box-sizing:border-box;resize:vertical;width:100%;background:var(--card);font:inherit;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:10px}
+.save-wish{background:var(--pine);color:var(--paper);justify-self:start}
+.wish{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center}
+.wish .text{min-width:0;overflow-wrap:anywhere;text-align:left}
+.wish [aria-pressed=true]{font-weight:bold;text-decoration:underline}
+.magnet .tabs{display:flex;flex-wrap:wrap;margin-bottom:14px}
+.magnet summary{cursor:pointer}
+@media(max-width:840px){.magnet{grid-template-columns:minmax(0,1fr)}}

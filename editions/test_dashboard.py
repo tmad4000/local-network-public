@@ -52,6 +52,23 @@ class Dashboard(unittest.TestCase):
         self.assertNotIn('River <studio>', labeled)
         self.assertNotIn('River &lt;studio&gt;', self.render())
 
+    def test_intention_scope_and_revision(self):
+        self.assertEqual(400, self.status(dict(intentions='add', title=' '))[0])
+        added = self.status(dict(intentions='add', title='Borrow a telescope'))[1][0]
+        self.assertEqual({}, self.status()[1])
+        self.assertNotIn('Borrow a telescope', self.render())
+        folder = self.stage/'dating'
+        folder.mkdir(exist_ok=True)
+        (folder/'entry-ids.json').write_text('[]')
+        def other(op):
+            return status_request(self.stage, self.store, 'dating', op)
+        self.assertEqual((200, []), other(dict(intentions='list')))
+        toggle = dict(intentions='toggle', id=added['id'], revision=0)
+        self.assertEqual(409, other(toggle)[0])
+        self.assertTrue(self.status(toggle)[1][0]['done'])
+        self.assertEqual(409, self.status(toggle)[0])
+        self.assertFalse(self.status(dict(toggle, revision=1))[1][0]['done'])
+
     def test_render_and_reload(self):
         before = self.render()
         self.assertIn('Reserve the telescope', before)

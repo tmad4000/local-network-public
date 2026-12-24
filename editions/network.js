@@ -9,7 +9,7 @@ if(model.demo)store.initialize(model);
 const stages={not_set:'Review',open:'Open',in_progress:'In progress',waiting:'Waiting on',deferred:'Deferred',closed:'Done',knowledge:'Knowledge',archived:'Archived'};
 const activeStages=['open','in_progress','waiting'];
 const lanes=[...activeStages,'not_set','deferred','closed'];
-const labels={home:'Dashboard',list:'Asks',board:'Board',people:'People',pipelines:'Pipelines',sources:'Sources'};
+const labels={home:'Dashboard',list:'Asks',board:'Board',magnetize:'Magnetize',people:'People',pipelines:'Pipelines',sources:'Sources'};
 const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=n=>n.toLocaleString();
 const opts=(values,current)=>Object.entries(values).map(([k,v])=>'<option value="'+escape(k)+'" '+(current===k?'selected':'')+'>'+escape(v)+'</option>').join('');
@@ -237,10 +237,84 @@ function coverage(){
     (model.social||[]).map(i=>'<a rel="noreferrer" href="'+escape(i.url)+'">'+escape(i.title)+' <small>'+escape(i.group)+'</small></a>').join('')+'</div>';
   return html;
 }
+// Only a user action opens a private intention list. No contact, upload or automatic introduction.
+let intentions=null, loading=false, draft='', intentError=false;
+async function updateIntentions(op,fields={}){
+  if(loading)return;
+  loading=true;
+  try{
+    if(model.demo)intentions=store.intentions(op,fields);
+    else{
+      const endpoint=document.querySelector('meta[name="entry-status-endpoint"]').content;
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({intentions:op,...fields})});
+      if(!res.ok)throw Error();
+      const result=await res.json();
+      if(!Array.isArray(result))throw Error();
+      intentions=result;
+    }
+    if(op==='add')draft='';
+    intentError=false;
+  }catch{
+    intentError=true;
+    message('Could not verify the local list. Refresh before retrying.');
+  }finally{loading=false;if(view==='magnetize')draw()}
+}
+function magnetize(){
+  const feed=rows.filter(r=>r.active&&queryMatch(r.search));
+  const groups={help:['I can help',r=>r.on.includes('me')&&r.kind!=='offer'],
+    needs:['My requests',r=>r.on.includes('others')&&r.kind==='ask'],
+    offers:['Offers',r=>r.kind==='offer'],other:['Other open work',r=>r.kind!=='offer'&&!r.on.includes('me')&&!(r.on.includes('others')&&r.kind==='ask')]};
+  const active=Object.hasOwn(groups,state.tab)?state.tab:'help';
+  const tabs=Object.entries(groups).map(([id,[label,test]])=>link(label+' · '+feed.filter(test).length,
+    {view:'magnetize',tab:id,q:state.q},id===active?'aria-current="page"':'')).join('');
+  const panel='<div class="magnet"><section><div class="eyebrow">Only in this view</div><h2>My intentions</h2>'+
+    '<p class="hint">Save a wish privately. Select it to see open work with words in common.</p>';
+  let body='';
+  if(intentError)body='<button data-retry>Reload intentions</button>';
+  else if(!intentions){
+    body='<p>Loading local intentions…</p>';
+    if(!loading)queueMicrotask(()=>updateIntentions('list'));
+  }else{
+    const item=t=>'<div class="wish"><button class="text" data-match="'+t.id+'" aria-pressed="'+(state.wish===String(t.id))+'">'+escape(t.title)+'</button>'+
+        '<button data-toggle="'+t.id+'" data-version="'+t.revision+'">'+(t.done?'Reopen':'Happened')+'</button></div>';
+    const done=intentions.filter(t=>t.done);
+    body='<label for="wish">What would you like to happen?</label><textarea id="wish" maxlength="240" rows="3" placeholder="Find a place to host a salon">'+escape(draft)+'</textarea>'+
+      '<button class="save-wish" data-save>Save privately</button>'+intentions.filter(t=>!t.done).map(item).join('')+
+      (done.length?'<details><summary>Happened · '+done.length+'</summary>'+done.map(item).join('')+'</details>':'');
+  }
+  const selected=intentions?.find(t=>String(t.id)===state.wish&&!t.done);
+  let results='<div class="tabs">'+tabs+'</div>'+list(feed.filter(groups[active][1]));
+  if(selected){
+    const words=text=>new Set(text.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]);
+    const take=words(selected.title);
+    const stop=new Set('this that with from have want help like find would could someone looking about need more into there your some people'.split(' '));
+    const matches=feed.map(r=>[r,[...words(r.title)].filter(w=>take.has(w)&&!stop.has(w))])
+      .filter(([,terms])=>terms.length).sort((a,b)=>b[1].length-a[1].length);
+    results=heading('Possible connections',link('All open work',{view:'magnetize'}))+
+      '<p>'+escape(selected.title)+'</p>'+(matches.length?matches.slice(0,limit).map(([r,terms])=>
+      '<small>Shared words · '+escape(terms.join(', '))+'</small>'+card(r)).join('')+
+      (matches.length>limit?'<button data-more>Show more</button>':''):'<div class="empty">No shared keywords in the current open work.</div>');
+  }
+  return panel+body+'</section><section>'+results+'</section></div>';
+}
+$('result').addEventListener('input',e=>{if(e.target.id==='wish')draft=e.target.value});
+$('result').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-save')){
+    if(!draft.trim()){message('Add an intention first.');return}
+    updateIntentions('add',{title:draft.trim()});
+  }
+  if(b.hasAttribute('data-retry'))updateIntentions('list');
+  if(b.dataset.toggle)updateIntentions('toggle',{id:Number(b.dataset.toggle),revision:Number(b.dataset.version)});
+  if(b.dataset.match)location.hash=hash({view:'magnetize',wish:b.dataset.match});
+});
+
 function draw(){
   reconcile();
   state=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
   view=Object.hasOwn(labels,state.view)?state.view:'home';
+  if(view==='magnetize')for(const k of ['kind','stage','side','source'])delete state[k];
   if(view==='pipelines'&&state.roster&&!state.board){
     const roster=boards.find(b=>b.event);
     if(roster){
@@ -256,10 +330,10 @@ function draw(){
   $('tools').hidden=['home','sources'].includes(view);
   for(const key of ['stage','kind','side','q']){
     $(key).value=state[key]||'';
-    $(key).hidden=key!=='q'&&(directoryMode||view==='pipelines');
+    $(key).hidden=key!=='q'&&(directoryMode||view==='pipelines'||view==='magnetize');
   }
   $('q').placeholder=view==='pipelines'?'Search people, sources or events…':directoryMode?'Search people…':'Search asks or people…';
-  const details={home:'Review open asks and track progress across pipelines. Message history ends on '+escape(latest)+'. Newer replies may change what is open. '+link('See coverage',{view:'sources'}),sources:'What this snapshot includes and where edits live.',pipelines:'Use the visibility menu to switch boards. '+(mode==='ordinary'?'Ordinary shows names and stages. Change visibility in Including confidential.':'Each board appears only in its configured views.'),people:'Select a person to review their asks and to-dos.'};
+  const details={magnetize:'Private intentions and open work · No messages are sent. Results use the current workspace and filters.',home:'Review open asks and track progress across pipelines. Message history ends on '+escape(latest)+'. Newer replies may change what is open. '+link('See coverage',{view:'sources'}),sources:'What this snapshot includes and where edits live.',pipelines:'Use the visibility menu to switch boards. '+(mode==='ordinary'?'Ordinary shows names and stages. Change visibility in Including confidential.':'Each board appears only in its configured views.'),people:'Select a person to review their asks and to-dos.'};
   if(model.demo){
     details.home='Try moving “Reserve the telescope” to Waiting on. Find the same ask in People and Board.';
     details.pipelines='Select a name for details. Moving a person changes only this pipeline.';
@@ -270,7 +344,7 @@ function draw(){
     details[view]||count(items.length)+' matches'+(state.source==='archive'?' · October archive':'');
   description(person?person.name:labels[view],sub);
   const before=$('result').querySelector('.lanes')?.scrollLeft||0;
-  $('result').innerHTML=view==='home'?home():view==='sources'?coverage():view==='pipelines'?pipelines():directoryMode?directory():view==='board'?board(items):list(items);
+  $('result').innerHTML=view==='magnetize'?magnetize():view==='home'?home():view==='sources'?coverage():view==='pipelines'?pipelines():directoryMode?directory():view==='board'?board(items):list(items);
   if(before&&$('result').querySelector('.lanes'))$('result').querySelector('.lanes').scrollLeft=before;
 }
 async function change(id,status,revision){

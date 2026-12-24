@@ -1,6 +1,16 @@
 # Local Network
 
-## Try Local Network 3.3.4
+## Try Local Network 3.4.0
+
+Open **Magnetize** from the dashboard or use `Network.html#view=magnetize`.
+Save a private intention and select it to find shared words in active work.
+The current visibility view limits both the intention list and the results.
+Mark an intention **Happened** or reopen it. Ask status changes also appear
+in People, Asks and Board. The local server stores intentions in the same
+SQLite file as ask decisions. The offline demo uses browser storage.
+Nothing sends invitations or publishes intentions. Run `python3 browser_check.py`
+with Playwright and Chromium to exercise a temporary fictional workspace.
+
 
 Download this repository, extract it and open [Local-Network-Demo.html](Local-Network-Demo.html) in a browser.
 The sample uses fictional people and works offline. It does not import your contacts.
