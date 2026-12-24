@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {grouped,fold}=require('../src/browse/network-explorer.js');
+const network=name=>({kind:'network',name});
+const source=name=>({kind:'source_list',name});
+const circle=network('Example Circle'),cohort=source('Example Circle · Class 14');
+const other=source('Example Circle alumni'),personal={name:cohort.name,kind:'personal_list'};
+const rows=[circle,cohort,other,personal];
+const original=JSON.stringify(rows);
+const {children,parent}=grouped(rows);
+assert.deepEqual(children.get(circle),[cohort]);
+assert.equal(parent.size,1);
+assert.equal(parent.get(cohort),circle);
+assert.equal(grouped([...rows,network(circle.name)]).parent.size,0);
+assert.equal(fold(' Álex '),'alex');
+assert.equal(JSON.stringify(rows),original);
+console.log('Explorer grouping, ambiguity, private lists and accent search passed');

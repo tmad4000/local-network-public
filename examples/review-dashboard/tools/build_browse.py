@@ -52,6 +52,10 @@ def build_browse(root, data):
         if script:
             packed = json.dumps(payload, ensure_ascii=False).replace('<', r'\u003c')
             js = f'<script id="browse-data" type="application/json">{packed}</script>' + '<script>' + (assets / script).read_text() + '</script>'
+        if script == 'lists.js':
+            js += ('<style>' + (assets / 'network-explorer.css').read_text() + '</style>'
+                   + '<script>' + (assets / 'network-explorer.js').read_text() + '</script>'
+                   + '<script>' + (assets / 'network-explorer-demo.js').read_text() + '</script>')
         page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>{escape(title)} · My Network demo</title><style>{(assets / "browse.css").read_text()}</style></head><body>
