@@ -1,6 +1,6 @@
 # Local Network
 
-## Try Local Network 3.4.0
+## Try Local Network 3.4.1
 
 Open **Magnetize** from the dashboard or use `Network.html#view=magnetize`.
 Save a private intention and select it to find shared words in active work.

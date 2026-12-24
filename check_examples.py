@@ -24,7 +24,7 @@ for row in corrections:
 library=root/'skills/ideaflow-network-workflow/references/prompt-library.md'
 assert re.findall(r'^\*\*P(\d+) ', library.read_text(),re.M)==[f'{i:02}' for i in range(1,45)]
 readme=root/'README.md'
-intro=readme.read_text().split('## Try Local Network 3.4.0',1)[1].split('\n## ',1)[0]
+intro=readme.read_text().split('## Try Local Network 3.4.1',1)[1].split('\n## ',1)[0]
 for source, text in ((library, library.read_text()), (readme, intro)):
     for link in re.findall(r'\]\(([^)]+)\)',text):
         if '://' not in link and not link.startswith('#'):

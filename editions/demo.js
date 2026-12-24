@@ -12,7 +12,7 @@ globalThis.NetworkEntryStatus = (() => {
     data=next;
   }
   function initialize(model) {
-    const day=offset=>new Date(Date.now()-86400000*offset).toISOString().slice(0,10);
+    const day=offset=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now()-86400000*offset);
     for(const p of Object.values(model.people))p.latest=day(p.days);
     for(const r of model.rows){
       r.day=day(r.days);

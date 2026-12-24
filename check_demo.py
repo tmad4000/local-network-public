@@ -33,6 +33,8 @@ def check():
             tab.locator('[data-save]').click()
             tab.locator('[data-match]').click()
             expect(tab.locator('#result')).to_contain_text('Shared words')
+            assert tab.locator('nav').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+            assert tab.locator('[data-toggle]').evaluate('el=>el.offsetHeight<50')
             tab.locator('[data-toggle]').click()
             tab.reload()
             expect(tab.locator('summary').first).to_have_text('Happened · 1')

@@ -43,7 +43,7 @@ h2{font-size:27px;line-height:1.2}h3{font-size:16px}small,.foot,.hint{font-size:
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:10px;box-shadow:0 4px 26px #0002;z-index:5}
 [hidden]{display:none!important}
 @media(max-width:970px){nav{order:3;flex-basis:100%}.word{margin-right:auto}.split{grid-template-columns:1fr;gap:4px}}
-@media(max-width:630px){#top{gap:5px}#top select{padding:5px;font-size:12px;max-width:102px}.word{font-size:16px;gap:4px}.word svg{width:20px}nav{flex-wrap:nowrap;overflow:auto}nav a,.tabs a{padding:8px;font-size:13px;white-space:nowrap}main{margin:22px auto}.metrics{grid-template-columns:1fr 1fr;margin:16px 0}.metric{padding:11px 0}.metric b{font-size:32px}.card{display:block;padding:13px}.card select{margin-top:9px}.lane{flex-basis:82vw}#tools{gap:6px}#tools input{flex-basis:100%}#tools select{max-width:48%;padding:8px}#notice{width:90%}}
+@media(max-width:630px){#top{gap:5px}#top select{padding:5px;font-size:12px;max-width:102px}.word{font-size:16px;gap:4px}.word svg{width:20px}nav{flex-wrap:wrap;row-gap:0}nav a,.tabs a{padding:8px;font-size:13px;white-space:nowrap}main{margin:22px auto}.metrics{grid-template-columns:1fr 1fr;margin:16px 0}.metric{padding:11px 0}.metric b{font-size:32px}.card{display:block;padding:13px}.card select{margin-top:9px}.lane{flex-basis:82vw}#tools{gap:6px}#tools input{flex-basis:100%}#tools select{max-width:48%;padding:8px}#notice{width:90%}}
 
 .older{margin:16px 0 25px}
 .older summary{cursor:pointer;font-weight:600;color:var(--pine);padding:12px 16px;border-radius:10px;background:var(--wash)}
@@ -71,6 +71,7 @@ h2{font-size:27px;line-height:1.2}h3{font-size:16px}small,.foot,.hint{font-size:
 .magnet textarea{box-sizing:border-box;resize:vertical;width:100%;background:var(--card);font:inherit;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:10px}
 .save-wish{background:var(--pine);color:var(--paper);justify-self:start}
 .wish{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center}
+.wish [data-toggle]{flex:none;white-space:nowrap}
 .wish .text{min-width:0;overflow-wrap:anywhere;text-align:left}
 .wish [aria-pressed=true]{font-weight:bold;text-decoration:underline}
 .magnet .tabs{display:flex;flex-wrap:wrap;margin-bottom:14px}

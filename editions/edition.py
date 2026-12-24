@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent
-VERSION = '3.4.0'
+VERSION = '3.4.1'
 PEOPLE = Path('My Network')
 
 
